@@ -717,6 +717,17 @@ const UI = {
     ]});
   },
 
+  openGalaxyInfo(n){
+    const total = n * CFG.GALAXY_STARS;
+    const body = el('div');
+    body.innerHTML =
+      '<div class="stat-line"><span>银河</span><b>' + n + ' / ' + CFG.HIERARCHY.galaxiesPerUniverse + '</b></div>' +
+      '<div class="stat-line"><span>本银河</span><b>' + fmt(CFG.GALAXY_STARS) + ' 颗</b></div>' +
+      '<div class="stat-line"><span>累计</span><b>' + fmt(total) + ' 颗</b></div>' +
+      '<div class="stat-line"><span>占宇宙</span><b>' + (total / CFG.UNIVERSE_STARS * 100).toFixed(1) + '%</b></div>';
+    this.openModal({title:'银河 ' + n, sub:'ARCHIVED', body, actions:[{label:'关闭', close:true}]});
+  },
+
   openPrestige(){
     const S = G.S.data;
     const first = S.stats.prestiges === 0;

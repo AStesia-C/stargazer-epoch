@@ -208,10 +208,10 @@ const Renderer = {
   },
 
   clampCam(){
-    const lim = (Uni.maxR - 2) * S;
+    const lim = 3600;
     this.cam.x = U.clamp(this.cam.x, -lim, lim);
     this.cam.y = U.clamp(this.cam.y, -lim, lim);
-    this.cam.zoom = U.clamp(this.cam.zoom, .085, 5.5);
+    this.cam.zoom = U.clamp(this.cam.zoom, .05, 5.5);
   },
 
   tickCamera(dt){
@@ -311,7 +311,7 @@ const Renderer = {
   },
 
   zoomAt(sx, sy, zoom, instant){
-    zoom = U.clamp(zoom, .085, 5.5);
+    zoom = U.clamp(zoom, .05, 5.5);
     const before = this.world(sx, sy);
     this.cam.zoom = zoom;
     this.target.zoom = zoom;
@@ -326,6 +326,10 @@ const Renderer = {
 
   handleTap(sx, sy){
     const wp = this.world(sx, sy);
+    if(this.cam.zoom < .105){
+      if(this.onTap) this.onTap(wp.x, wp.y, sx, sy, null);
+      return;
+    }
     const sec = Uni.sectorAtWorld(wp.x, wp.y);
     if(!Uni.isUnlocked(sec.x, sec.y)){ this.addRipple(sx, sy, '#2f3a52'); return; }
     const near = Uni.nearestStar(wp.x, wp.y, 30 / this.cam.zoom);
@@ -531,20 +535,32 @@ const Renderer = {
     }
     this.galaxyPts = pts;
 
-    const uni = [];
-    for(let i=0;i<1900;i++){
-      const a = U.hash2(i, 13, 21) * Math.PI * 2;
-      const r = 900 + Math.pow(U.hash2(i, 13, 22), .62) * 4300;
-      uni.push({x: Math.cos(a)*r, y: Math.sin(a)*r*.76,
-        s: 8 + U.hash2(i,13,23)*26, a: .07 + U.hash2(i,13,24)*.26, rot: U.hash2(i,13,25)*Math.PI});
+    const dots = [];
+    const S = G.S.data, cur = Uni.galaxyIndex();
+    dots.push({i:cur - 1, x:0, y:0, cur:true});
+    const arch = [], fut = [];
+    for(let gi=1; gi<=CFG.HIERARCHY.galaxiesPerUniverse; gi++){
+      if(gi === cur) continue;
+      (gi < cur ? arch : fut).push(gi);
     }
-    this.uniGalaxies = uni;
+    const place = (arr, r0, r1)=>{
+      for(let k=0;k<arr.length;k++){
+        const t = arr.length > 1 ? k / (arr.length - 1) : .5;
+        const ang = -Math.PI/2 + t * Math.PI * 2;
+        const rad = r0 + (r1 - r0) * t;
+        dots.push({i:arr[k] - 1, x:Math.cos(ang)*rad, y:Math.sin(ang)*rad});
+      }
+    };
+    place(arch, 1400, 1950);
+    place(fut, 2150, 3050);
+    this.galaxyDots = dots;
+    this.galaxyDotsAt = cur;
   },
 
   drawGalaxy(ctx){
     const z = this.cam.zoom;
     if(z >= .26) return;
-    if(!this.galaxyPts) this.buildGalaxy();
+    if(!this.galaxyPts || this.galaxyDotsAt !== Uni.galaxyIndex()) this.buildGalaxy();
     const k = U.clamp((.26 - z) / .11, 0, 1);
     const um = 1 + 1.7 * this.pulseAmt('universe');
     const gm = 1 + 1.7 * this.pulseAmt('galaxy');
@@ -552,17 +568,31 @@ const Renderer = {
     const px = (wx)=> wx*z + cx - cam.x*z;
     const py = (wy)=> wy*z + cy - cam.y*z;
     ctx.globalCompositeOperation = 'lighter';
-    if(z < .13 && this.uniGalaxies){
-      const uk = U.clamp((.13 - z) / .04, 0, 1);
-      for(const g of this.uniGalaxies){
+    if(z < .105 && this.galaxyDots){
+      const cur = Uni.galaxyIndex();
+      const uk = U.clamp((.105 - z) / .035, 0, 1);
+      const t = this.time;
+      for(const g of this.galaxyDots){
         const x = px(g.x), y = py(g.y);
-        if(x < -90 || x > this.w+90 || y < -90 || y > this.h+90) continue;
-        const s = Math.max(3, g.s * z * 9) * (1 + (um-1)*.5);
-        ctx.globalAlpha = Math.min(.85, (.18 + g.a) * uk * um);
-        ctx.drawImage(g.a > .26 ? this.ringSprite : this.sectorGlow, x - s/2, y - s/2, s, s);
-        ctx.globalAlpha = Math.min(.85, (.18 + g.a * .8) * uk * um);
-        ctx.fillStyle = g.a > .3 ? '#ffe6b8' : '#dcebff';
-        ctx.beginPath(); ctx.ellipse(x, y, s*.8, s*.26, g.rot, 0, Math.PI*2); ctx.fill();
+        if(x < -60 || x > this.w+60 || y < -60 || y > this.h+60) continue;
+        const isCur = g.i + 1 === cur;
+        const done = g.i + 1 < cur;
+        const puls = isCur ? .86 + Math.sin(t * 2.2) * .14 : 1;
+        const r = (isCur ? 7.5 : done ? 5 : 3.2) * (1 + (um - 1) * .35) * puls;
+        ctx.globalAlpha = (isCur ? .95 : done ? .8 : .38) * uk;
+        ctx.drawImage(isCur || !done ? this.sectorGlow : this.ringSprite, x - r*2.6, y - r*2.6, r*5.2, r*5.2);
+        ctx.globalAlpha = (isCur ? 1 : done ? .95 : .55) * uk;
+        ctx.fillStyle = isCur ? '#eaf4ff' : done ? '#ffd36b' : '#9fb4d4';
+        ctx.beginPath(); ctx.arc(x, y, Math.max(1, r*.36), 0, Math.PI*2); ctx.fill();
+        if(isCur){
+          const pr = Uni.galaxyProgress();
+          ctx.globalAlpha = .8 * uk;
+          ctx.strokeStyle = '#ffd36b';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(x, y, r*1.15, -Math.PI/2, -Math.PI/2 + pr * Math.PI * 2);
+          ctx.stroke();
+        }
       }
     }
     const a0 = (.04 + .2*k) * U.clamp((z - .085) / .03, 0, 1) * gm;
@@ -584,6 +614,17 @@ const Renderer = {
     ctx.drawImage(this.sunSprite, c0.x-cr/2, c0.y-cr/2, cr, cr);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
+  },
+
+  universeAt(wx, wy){
+    if(this.cam.zoom >= .105 || !this.galaxyDots) return null;
+    const tol = 22 / this.cam.zoom;
+    let best = null, bd = tol;
+    for(const g of this.galaxyDots){
+      const d = Math.hypot(g.x - wx, g.y - wy);
+      if(d < bd){ bd = d; best = g; }
+    }
+    return best;
   },
 
   drawUniverseLabel(ctx){
@@ -619,7 +660,7 @@ const Renderer = {
       this.drawHeat(ctx, R);
     }
 
-    if(z >= .22){
+    if(z >= .16){
       const area = this.w * this.h;
       const budget = U.clamp(area / 120, 1600, 5200) * (this.quality < .8 ? .62 : 1);
       const maxStars = Math.min(z > .9 ? 4200 : 5200, Math.round(budget));
@@ -1073,6 +1114,7 @@ const Renderer = {
   },
 
   drawVisions(ctx){
+    if(this.cam.zoom < .105) return;
     const s = this.screen(0,0);
     const rad = this.visionRadius() * this.cam.zoom;
     const g = ctx.createRadialGradient(s.x, s.y, rad*.86, s.x, s.y, rad*1.10);

@@ -319,13 +319,15 @@ const Econ = {
       return {gain:0, crit, locked:true, combo:S.combo, comboMult, stars:0};
     }
     const layer = Uni.layerOf(G.Renderer ? G.Renderer.cam.zoom : .6);
-    if(layer.id === 'arm' || layer.id === 'galaxy' || layer.id === 'universe'){
+    if(layer.id === 'universe'){
       return {gain:0, crit:false, readonly:true, layer:layer.id, combo:S.combo, comboMult,
         stars:0, chain:[], chainMult:1, x:sec.x, y:sec.y};
     }
     const res = layer.id === 'const'
       ? Uni.observeConstellation(sec.x, sec.y, stars)
-      : Uni.observeAt(sec.x, sec.y, stars);
+      : layer.id === 'galaxy'
+        ? Uni.observeArea(sec.x, sec.y, stars, 1)
+        : Uni.observeAt(sec.x, sec.y, stars);
     if(res.added <= 0){
       this.recalc();
       return {gain:0, crit, locked:false, capped:true, combo:S.combo, comboMult, stars:0, dust:0,

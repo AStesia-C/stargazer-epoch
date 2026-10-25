@@ -104,6 +104,10 @@ const Game = {
       this.collectMeteor(met, sx, sy);
       return;
     }
+    if(R.cam.zoom < .105){
+      this.tapUniverse(wx, wy, sx, sy);
+      return;
+    }
     if(S.mode === 'extinguish' && S.dark.d1){
       this.extinguishTap(wx, wy, sx, sy);
       return;
@@ -160,6 +164,24 @@ const Game = {
         R.addFloat(sx + 10, sy + (res.crit ? 82 : 46), t.name + ' ×' + U.fmt(t.value), t.color, 10);
       }
     }
+  },
+
+  tapUniverse(wx, wy, sx, sy){
+    const g = R.universeAt(wx, wy);
+    if(!g){ R.addRipple(sx, sy, '#2f3a52'); return; }
+    const cur = Uni.galaxyIndex();
+    if(g.i + 1 === cur){
+      R.addShock(sx, sy, '#9fd0ff', 1.1);
+      R.flyTo(0, 0, .45, 760);
+      return;
+    }
+    if(g.i + 1 < cur){
+      R.addRipple(sx, sy, '#ffd36b');
+      R.addShock(sx, sy, '#ffd36b', .9);
+      UI.openGalaxyInfo(g.i + 1);
+      return;
+    }
+    R.addRipple(sx, sy, '#5b6b8c');
   },
 
   extinguishTap(wx, wy, sx, sy){

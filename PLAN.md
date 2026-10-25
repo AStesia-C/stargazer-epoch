@@ -177,7 +177,7 @@
 | 阶段 | 内容 | 主要文件 | 验收 | 估时 |
 |---|---|---|---|---|
 | **P0 数值骨架 ✅** | 整数阶梯；`sectorCap` 常量；地图改 50×50 / 2,500 格；`observed` 推导；`S.galaxy` 新档 | `config.js` `universe.js` `state.js` `economy.js` `ui.js` | 断言全绿；一屏 = 一个银河；归档后 4e9 不丢 | 3–4h |
-| **P1 分账与层** | 4 层语义、旋臂并层、`observeArea`、L4 银河可进入、标签实时化 | `config.js` `universe.js` `economy.js` `render.js` `game.js` | 每层「每点」= 真实值 | 3–4h |
+| **P1 分账与层 ✅** | 4 层语义、旋臂并层、`observeArea`、L4 银河可进入、标签实时化 | `config.js` `universe.js` `economy.js` `render.js` `game.js` | 每层「每点」= 真实值 | 3–4h |
 | **P2 六档母题** | 尘埃带 / 纤维 / 矮星系斑 / 裂口环 | `render.js` `config.js` | 六档截图可辨；帧率不降 | 3–4h |
 | **P3 重配平** | 建筑产出、科技倍率、里程碑覆盖率、归档换银河、星核给量、`sim3.js` | `config.js` `economy.js` `ui.js` | 首银河 75±12 分 | 3h |
 | **P4 文案与统计** | 档案页三层进度；成就阈值改覆盖率；清写死数字 | `ui.js` `config.js` | 全仓无 `1,130` / `133,333` | 1–2h |

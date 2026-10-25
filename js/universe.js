@@ -176,7 +176,7 @@ const Universe = {
     }
     this.cache.set(k, arr);
     this.cacheOrder.push(k);
-    if(this.cacheOrder.length > 460){
+    if(this.cacheOrder.length > 900){
       const old = this.cacheOrder.shift();
       if(old !== k) this.cache.delete(old);
     }
@@ -231,6 +231,33 @@ const Universe = {
       if(left <= 0) break;
     }
     return {added, overflow:Math.max(0, amount - added), completions, sector:{x:sx, y:sy}, constX:bx, constY:by};
+  },
+
+  observeArea(cx, cy, amount, r){
+    r = r == null ? 1 : r;
+    const list = [];
+    let totalRoom = 0;
+    for(let y=cy-r;y<=cy+r;y++) for(let x=cx-r;x<=cx+r;x++){
+      if(!this.isUnlocked(x, y)) continue;
+      const room = this.cap(x, y) - this.get(x, y);
+      if(room <= 1e-6) continue;
+      list.push({x, y, room});
+      totalRoom += room;
+    }
+    if(!list.length) return {added:0, overflow:amount, completions:[], capped:true};
+    const use = Math.min(amount, totalRoom);
+    let left = use, added = 0;
+    const completions = [];
+    for(let k=0;k<list.length;k++){
+      const it = list[k];
+      const share = k === list.length - 1 ? left : use * (it.room / totalRoom);
+      const res = this.observeAt(it.x, it.y, Math.min(share, it.room));
+      added += res.added;
+      left -= res.added;
+      if(res.completed) completions.push({x:it.x, y:it.y});
+      if(left <= 0) break;
+    }
+    return {added, overflow:Math.max(0, amount - added), completions};
   },
 
   lightNear(wx, wy, count, radius, minD, target, widen){
