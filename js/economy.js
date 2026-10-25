@@ -2,7 +2,7 @@
 const G = window.G, CFG = G.CFG, U = G.U, Uni = G.Universe, Bus = G.Bus;
 
 const AVG_VALUE = 2.6;
-const PRESTIGE_AT = 1e11;
+const PRESTIGE_AT = 4e9;
 const B_MILESTONES = [12,30,60,110,170,240,320];
 
 const Econ = {
@@ -17,6 +17,7 @@ const Econ = {
     if(!S.coreUpgrades) S.coreUpgrades = {};
     if(!S.anchors) S.anchors = [];
     this.recalc();
+    Uni.syncObserved();
     Uni.computeVisibleCap();
     Uni.rebuildIncomplete();
   },
@@ -80,7 +81,6 @@ const Econ = {
     const buffs = this.buffMult();
     const coreRate = S.coreUpgrades.u4 ? .08 : .05;
     const coreMult = 1 + (S.cores||0) * coreRate;
-    const vis = this.visionInfo();
     const dark = S.dark || {};
     const ratio = Uni.destroyedRatio();
     const backlashRed = dark.d2 ? .3 : 0;
@@ -90,7 +90,7 @@ const Econ = {
     const mvMod = (mv.mod && typeof mv.mod === 'object') ? mv.mod : {};
     const mvMult = mv.mult || 1;
     const global = techMult * facMult * coreMult * this.collectionBonus() * this.megaMult()
-      * vis.scale * buffs.mult * (1 - penalty) * darkGlobal * mvMult * (mvMod.global || 1);
+      * buffs.mult * (1 - penalty) * darkGlobal * mvMult * (mvMod.global || 1);
 
     let dps = 0;
     const perBuilding = {};
@@ -141,7 +141,7 @@ const Econ = {
     this.derived = {
       dps, dustPerSec: dps * AVG_VALUE * valueMult * facCut,
       global, techMult, coreMult, collection: this.collectionBonus(), mega: this.megaMult(),
-      visionScale: vis.scale, clickMul, clickPct, clickStars, critChance,
+      visionScale: 1, clickMul, clickPct, clickStars, critChance,
       valueMult, offlineEff, offlineHours, perBuilding, coreRate,
       areaStars, bounceTimes, bounceStars, resonance, chainMult,
       penalty, ratio, darkMatterMult: 5 * (dark.d7 ? 2 : 1) * (mvMod.dm || 1),
@@ -398,10 +398,6 @@ const Econ = {
       dustGain = applied * AVG_VALUE * d.valueMult;
       S.dust += dustGain;
     }
-    if(S.dark.d6){
-      S.observed += applied;
-      S.stats.totalObserved += applied;
-    }
 
     const chain = [];
     const area = Uni.extinguishNear(wx, wy, d.areaStars + 2, 62, 0, 26);
@@ -463,7 +459,7 @@ const Econ = {
         Bus.emit('warnStage', {stage:i+1, info:st, ratio});
       }
     }
-    if(S.observed >= 1e24 && ratio < .1 && !S.endings.door){
+    if(S.observed >= CFG.UNIVERSE_STARS && ratio < .1 && !S.endings.door){
       S.endings.door = true;
       Bus.emit('ending', {kind:'door'});
     }
@@ -501,8 +497,8 @@ const Econ = {
     S.vacuumAt = now + 300000;
     let left = Uni.visibleCap * .05, hit = 0;
     const R = Uni.visionRing();
-    for(let y=-R;y<=R && left > 1e-6;y++){
-      for(let x=-R;x<=R && left > 1e-6;x++){
+    for(let y=-Uni.maxR;y<Uni.maxR && left > 1e-6;y++){
+      for(let x=-Uni.maxR;x<Uni.maxR && left > 1e-6;x++){
         if(Uni.ring(x,y) > R) continue;
         const o = Uni.get(x,y);
         if(o <= 0) continue;
@@ -581,40 +577,37 @@ const Econ = {
   },
 
   coresFor(n){
-    if(n < PRESTIGE_AT) return 0;
-    return Math.floor(3 * Math.pow(n / PRESTIGE_AT, .5));
+    return Math.floor(3 + (n || 0) / 1e9);
   },
+  galaxiesArchived(){ return Uni.archivedCount(); },
   mvTarget(){
-    return 3e10;
+    return CFG.HIERARCHY.galaxiesPerUniverse;
   },
   mvRequirement(){
-    const mv = G.S.data.mv || {};
-    return mv.req || 10;
+    return CFG.HIERARCHY.galaxiesPerUniverse;
   },
   sealReady(){
-    const S = G.S.data;
-    return !!(S.mv && S.mv.on) && S.observed >= this.mvTarget();
+    return Uni.archivedCount() >= CFG.HIERARCHY.galaxiesPerUniverse;
   },
   mvCoverage(){
     return U.clamp(G.S.data.observed / (CFG.UNIVERSE_STARS || 2e11), 0, 1);
   },
   prestigeReady(){
     const S = G.S.data;
-    if(S.stats.prestiges === 0) return S.observed >= PRESTIGE_AT;
-    return ((S.mv && S.mv.lit) || 0) >= this.mvRequirement();
+    return S.vision >= CFG.VISIONS.length && Uni.galaxyFull();
   },
   rollMvMod(exclude){
     const mods = CFG.MV_MODS.filter(m=>!exclude || m.id !== exclude);
     return mods[Math.floor(Math.random()*mods.length)] || CFG.MV_MODS[0];
   },
-  softReset(keepBuildings){
+  softReset(keepBuildings, advanceGalaxy){
     const S = G.S.data;
     const keepTech = S.tech || {}, keepVision = S.vision || 1;
+    if(advanceGalaxy !== false) Uni.archiveGalaxy();
     Uni.resetRun();
     S.tech = keepTech;
     S.vision = keepVision;
     S.clickLit = {};
-    S.observed = 0;
     S.dust = 0;
     S.research = 0;
     S.milestones = {};
@@ -634,6 +627,7 @@ const Econ = {
     S.runStart = Date.now();
     Uni.computeVisibleCap();
     Uni.rebuildIncomplete();
+    Uni.syncObserved();
     this.recalc();
   },
   sealUniverse(){
@@ -644,7 +638,7 @@ const Econ = {
     S.mv.life = (S.mv.life || 0) + 1;
     S.mv.mult = (S.mv.mult || 1) * 1.15;
     S.cores += 1;
-    this.softReset(false);
+    this.softReset(false, false);
     S.mv.mod = mod;
     this.recalc();
     Bus.emit('universeSeal', {lit:S.mv.lit, mod});
@@ -654,8 +648,7 @@ const Econ = {
   doPrestige(factionId){
     const S = G.S.data;
     if(!this.prestigeReady()) return false;
-    const first = S.stats.prestiges === 0;
-    const cores = first ? this.coresFor(S.observed) : Math.max(3, Math.round(this.mvRequirement() * 2)) + Math.floor((S.mv.life || 0) * .5);
+    const cores = this.coresFor(Uni.currentObserved());
     S.cores += cores;
     S.stats.prestiges++;
     S.stats.runs++;
@@ -665,7 +658,7 @@ const Econ = {
     const keepTech = S.tech || {}, keepVision = S.vision || 1;
     const keepResearch = keepUpgrades.u6 ? Math.floor(S.research * .25) : 0;
     const keepMv = S.mv || {};
-    this.softReset(false);
+    this.softReset(false, true);
     S.logs = keepLogs;
     S.achievements = keepAch;
     S.stats = keepStats;
@@ -677,19 +670,12 @@ const Econ = {
     S.research = keepResearch;
     S.mv = keepMv;
     S.mv.on = true;
-    S.mv.lit = 0;
-    if(first){
-      S.mv.req = 10;
-    } else {
-      S.mv.req = 10 * Math.pow(10, S.stats.prestiges - 1);
-      S.mv.mult = (S.mv.mult || 1) * 2;
-      S.mv.cycles = (S.mv.cycles || 0) + 1;
-    }
     if(!S.mv.mod) S.mv.mod = this.rollMvMod();
     if(keepUpgrades.u2){ S.buildings.b1 = 10; S.buildings.b2 = 5; }
     if(keepUpgrades.u8){ S.megas.m1 = 1; S.anchors.push({m:'m1', x:0, y:0, born:Date.now()}); }
     Uni.computeVisibleCap();
     Uni.rebuildIncomplete();
+    Uni.syncObserved();
     this.recalc();
     Bus.emit('prestige', {cores});
     return {cores};

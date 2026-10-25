@@ -1,6 +1,7 @@
 (function(){
 const G = window.G, CFG = G.CFG;
-const SAVE_KEY = 'stargazer_epoch_save_v1';
+const SAVE_KEY = 'stargazer_epoch_save_v2';
+const OLD_KEYS = ['stargazer_epoch_save_v1'];
 
 function defaultState(){
   const buildings = {};
@@ -8,7 +9,7 @@ function defaultState(){
   const megas = {};
   CFG.MEGAS.forEach(m => megas[m.id] = 0);
   return {
-    v:1,
+    v:2,
     dust:0,
     observed:0,
     research:0,
@@ -18,8 +19,11 @@ function defaultState(){
     upgrades:{},
     tech:{},
     vision:1,
+    galaxy:1,
+    archived:[],
     sectors:{},
     sectorsD:{},
+    seenLayers:{},
     clickLit:{},
     clickDead:{},
     dark:{},
@@ -59,13 +63,20 @@ function defaultState(){
 const S = {
   data: null,
   init(){
+    this.dropOld();
     this.data = this.load() || defaultState();
     this.migrate(this.data);
     return this.data;
   },
+  dropOld(){
+    try{ OLD_KEYS.forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  },
   migrate(s){
     const d = defaultState();
     for(const k in d) if(!(k in s)) s[k] = d[k];
+    if(!Array.isArray(s.archived)) s.archived = [];
+    s.galaxy = G.U.clamp(s.galaxy|0 || 1, 1, CFG.HIERARCHY.galaxiesPerUniverse);
+    s.seenLayers = s.seenLayers && typeof s.seenLayers === 'object' ? s.seenLayers : {};
     for(const k in d.stats) if(!(k in s.stats)) s.stats[k] = d.stats[k];
     for(const k in d.settings) if(!(k in s.settings)) s.settings[k] = d.settings[k];
     CFG.BUILDINGS.forEach(b=>{ if(typeof s.buildings[b.id] !== 'number') s.buildings[b.id]=0; });
@@ -102,7 +113,7 @@ const S = {
       const raw = localStorage.getItem(SAVE_KEY);
       if(!raw) return null;
       const s = JSON.parse(raw);
-      if(!s || s.v !== 1) return null;
+      if(!s || s.v !== 2) return null;
       return s;
     }catch(e){ return null; }
   },

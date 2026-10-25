@@ -72,12 +72,12 @@ const COMBO = {
 };
 
 const VISIONS = [
-  {ring:3,  name:'邻域',   chapter:0, scale:1},
-  {ring:5,  name:'星野',   chapter:1, scale:14},
-  {ring:8,  name:'银河',   chapter:1, scale:160},
-  {ring:12, name:'本星系群',chapter:2, scale:1600},
-  {ring:16, name:'宇宙网', chapter:3, scale:12000},
-  {ring:24, name:'门扉',   chapter:4, scale:90000}
+  {ring:3,  name:'邻域',   chapter:0, cells:49},
+  {ring:6,  name:'星野',   chapter:1, cells:169},
+  {ring:10, name:'银河',   chapter:1, cells:441},
+  {ring:14, name:'本星系群',chapter:2, cells:841},
+  {ring:18, name:'宇宙',   chapter:3, cells:1369},
+  {ring:25, name:'门扉', chapter:4, cells:2500}
 ];
 
 const CHAPTERS = [
@@ -249,29 +249,31 @@ const WARN_STAGES = [
 const SHOP_TECH_ORDER = ['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13'];
 
 const UNIVERSE_STARS = 2e11;
+const GALAXY_STARS = 4e9;
+const CELL_STARS = 1.6e6;
+const CELL_DOTS = 100;
+const DOT_STARS = 16000;
 
 const LAYERS = [
-  {id:'sector',   name:'星区', sub:'单颗恒星可见', z:0.42},
-  {id:'const',    name:'星座', sub:'12 星区',      z:0.26},
-  {id:'arm',      name:'旋臂', sub:'625 星座',     z:0.16},
-  {id:'galaxy',   name:'银河', sub:'4 旋臂',       z:0.105},
-  {id:'universe', name:'宇宙', sub:'50 银河',      z:0}
+  {id:'sector',   name:'恒星', sub:'单点可见', z:0.42},
+  {id:'const',    name:'星座', sub:'一格',     z:0.26},
+  {id:'galaxy',   name:'银河', sub:'2,500 格', z:0.105},
+  {id:'universe', name:'宇宙', sub:'50 银河',  z:0}
 ];
 
 const HIERARCHY = {
-  dotsPerSector: 118,
-  sectorsPerConst: 12,
-  constsPerArm: 625,
-  armsPerGalaxy: 4,
+  dotsPerCell: CELL_DOTS,
+  starsPerCell: CELL_STARS,
+  cellsPerGalaxy: 2500,
   galaxiesPerUniverse: 50
 };
-HIERARCHY.sectorsPerUniverse = HIERARCHY.galaxiesPerUniverse * HIERARCHY.armsPerGalaxy *
-  HIERARCHY.constsPerArm * HIERARCHY.sectorsPerConst;
-HIERARCHY.starsPerSector = UNIVERSE_STARS / HIERARCHY.sectorsPerUniverse;
-HIERARCHY.starsPerDot = HIERARCHY.starsPerSector / HIERARCHY.dotsPerSector;
-HIERARCHY.starsPerConst = HIERARCHY.starsPerSector * HIERARCHY.sectorsPerConst;
-HIERARCHY.starsPerArm = HIERARCHY.starsPerConst * HIERARCHY.constsPerArm;
-HIERARCHY.starsPerGalaxy = HIERARCHY.starsPerArm * HIERARCHY.armsPerGalaxy;
+HIERARCHY.cellsPerUniverse = HIERARCHY.cellsPerGalaxy * HIERARCHY.galaxiesPerUniverse;
+HIERARCHY.starsPerDot = DOT_STARS;
+HIERARCHY.starsPerGalaxy = CELL_STARS * HIERARCHY.cellsPerGalaxy;
+HIERARCHY.starsPerUniverse = HIERARCHY.starsPerGalaxy * HIERARCHY.galaxiesPerUniverse;
+HIERARCHY.starsPerSector = CELL_STARS;
+HIERARCHY.starsPerConst = CELL_STARS;
+HIERARCHY.starsPerArm = CELL_STARS;
 
 
 const MV_MODS = [
@@ -283,14 +285,13 @@ const MV_MODS = [
   {id:'mv6', name:'暴烈的光',   icon:'✧', desc:'暴击率 +8%',          crit:.08}
 ];
 
-function sectorCap(ring){
-  return 120 * Math.pow(10, 0.95 * ring);
-}
+function sectorCap(){ return CELL_STARS; }
 function sectorResearch(ring){
-  return 1 + Math.floor(ring * 0.6);
+  return 1 + Math.floor((ring || 0) * .6);
 }
 
 G.CFG = {STAR_TYPES, BUILDINGS, CLICK_UPGRADES, TECH, VISIONS, CHAPTERS, MILESTONES,
   CORE_UPGRADES, FACTIONS, MEGAS, ACHIEVEMENTS, LOGS, sectorCap, sectorResearch, SHOP_TECH_ORDER,
-  DARK_TECH, WARN_STAGES, MV_MODS, UNIVERSE_STARS, LAYERS, HIERARCHY, COMBO};
+  DARK_TECH, WARN_STAGES, MV_MODS, UNIVERSE_STARS, GALAXY_STARS, CELL_STARS, CELL_DOTS, DOT_STARS,
+  LAYERS, HIERARCHY, COMBO};
 })();

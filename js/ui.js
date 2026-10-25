@@ -572,24 +572,24 @@ const UI = {
     const updP = ()=>{
       const S2 = G.S.data, mv = S2.mv || {};
       if(S2.stats.prestiges === 0){
-        const cores = G.Econ.coresFor(S2.observed);
+        const cores = G.Econ.coresFor(Uni.currentObserved());
         const ready = G.Econ.prestigeReady();
-        pTitle.textContent = '✦ 跃迁';
-        pDesc.textContent = '把观测数据压缩成星核，带上一份经验重新出发。设施、星尘、升级清零，科技与视野保留，星核与收集保留。';
-        pv.textContent = ready ? ('可获得 ' + fmt(cores) + ' 星核') : ('需观测 ' + fmt(G.PRESTIGE_AT) + ' 颗');
-        pb.textContent = '跃迁';
+        pTitle.textContent = '✦ 归档';
+        pDesc.textContent = '把本银河的星表压缩成星核，带上一份经验进入下一个银河。设施、星尘、升级清零，科技与视野保留，星核与收集保留。';
+        pv.textContent = ready ? ('可获得 ' + fmt(cores) + ' 星核') : ('需记录本银河 ' + fmt(CFG.GALAXY_STARS) + ' 颗');
+        pb.textContent = '归档';
         pb.style.opacity = ready ? 1 : .35;
         pb.onclick = ()=>{ if(ready) this.openPrestige(); };
         return;
       }
-      const req = G.Econ.mvRequirement();
+      const req = CFG.HIERARCHY.galaxiesPerUniverse;
       const seal = G.Econ.sealReady();
       const big = G.Econ.prestigeReady();
-      pTitle.textContent = '✦ 多元宇宙';
-      pDesc.textContent = '每闭合一个宇宙获得 1 枚星核，宇宙常数 ×1.15；点亮 ' + req + ' 个宇宙后可大坍缩。' +
+      pTitle.textContent = '✦ 宇宙';
+      pDesc.textContent = '每归档一个银河获得星核，宇宙常数 ×1.15；归档 ' + req + ' 个银河后可闭合宇宙。' +
         (mv.mod ? '当前修正：' + mv.mod.name + '（' + mv.mod.desc + '）' : '');
-      pv.textContent = '宇宙 ' + (mv.lit||0) + ' / ' + req + ' · 本宇宙 ' + fmt(S2.observed) + ' / ' + fmt(G.Econ.mvTarget());
-      pb.textContent = big ? '大坍缩' : (seal ? '闭合宇宙' : '尚未饱和');
+      pv.textContent = '银河 ' + Uni.archivedCount() + ' / ' + req + ' · 本银河 ' + fmt(Uni.currentObserved()) + ' / ' + fmt(CFG.GALAXY_STARS);
+      pb.textContent = big ? '归档本银河' : (seal ? '闭合宇宙' : '尚未填满');
       pb.style.opacity = (big || seal) ? 1 : .35;
       pb.onclick = ()=>{ if(big) this.openPrestige(); else if(seal) this.openSeal(); };
     };
@@ -696,7 +696,7 @@ const UI = {
     const S = G.S.data, mv = S.mv || {};
     const body = el('div');
     body.innerHTML =
-      '<div class="stat-line"><span>闭合后宇宙</span><b>' + ((mv.lit||0) + 1) + ' / ' + G.Econ.mvRequirement() + '</b></div>' +
+      '<div class="stat-line"><span>已归档银河</span><b>' + Uni.archivedCount() + ' / ' + CFG.HIERARCHY.galaxiesPerUniverse + '</b></div>' +
       '<div class="stat-line"><span>本宇宙观测</span><b>' + fmt(S.observed) + '</b></div>' +
       '<div class="stat-line"><span>宇宙常数</span><b>×' + (mv.mult||1).toFixed(2) + ' → ×' + ((mv.mult||1)*1.15).toFixed(2) + '</b></div>' +
       '<p style="margin-top:12px">闭合后，本宇宙的设施、星尘、星区与点击升级清空，<b>科技与视野保留</b>。<br>' +
@@ -720,8 +720,7 @@ const UI = {
   openPrestige(){
     const S = G.S.data;
     const first = S.stats.prestiges === 0;
-    const cores = first ? G.Econ.coresFor(S.observed)
-      : Math.max(3, Math.round(G.Econ.mvRequirement() * 2)) + Math.floor((S.mv.life || 0) * .5);
+    const cores = G.Econ.coresFor(Uni.currentObserved());
     const body = el('div');
     const facs = CFG.FACTIONS.filter(f=>!f.hidden);
     body.innerHTML =
@@ -772,7 +771,7 @@ const UI = {
       '「完整记录宇宙者，可叩问门扉。」</p>' +
       '<p style="font-size:11.5px;line-height:2;color:#aebadb">你是全天星表计划的首席观测官。<br>' +
       '你的起点，是一台旧望远镜，和一片看不清的夜空。</p>' +
-      '<div class="stat-line"><span>目标</span><b>记录 10²⁴ 颗恒星</b></div>';
+      '<div class="stat-line"><span>目标</span><b>记录 2,000 亿颗恒星</b></div>';
     this.openModal({title:'观星者纪元', sub:'STARGAZER EPOCH', body, actions:[
       {label:'开始观测', cls:'primary', close:true, onClick:()=>{
         G.Audio.resume();
@@ -929,17 +928,17 @@ const UI = {
         const canResearch = CFG.TECH.some(t=>!S.tech[t.id] && G.Econ.techAvailable(t) && S.research >= G.Econ.techCost(t));
         this.dom.research.parentElement.classList.toggle('ready', canResearch);
       }
-      let next = null;
-      for(const m of CFG.MILESTONES){ if(S.observed < m.n){ next = m; break; } }
-      const capv = next ? next.n : CFG.MILESTONES[CFG.MILESTONES.length-1].n;
-      const pct = U.clamp(S.observed / capv, 0, 1);
-      const saturated = Uni.ensureIncomplete().length === 0;
+      const capv = CFG.GALAXY_STARS;
+      const pct = U.clamp(Uni.currentObserved() / capv, 0, 1);
+      const saturated = Uni.galaxyFull();
       this.dom.bar.style.width = (saturated ? 100 : Math.max(.4, pct * 100)).toFixed(2) + '%';
       this.dom.bar.style.background = saturated
         ? 'linear-gradient(90deg,#ffb64d,#ffd36b)'
         : '';
-      this.dom.progress.textContent = saturated ? '饱和' : ((pct * 100 < 10 && pct > 0 ? (pct*100).toFixed(1) : Math.floor(pct*100)) + '%');
-      this.dom.progress.title = saturated ? '视野内星区已全部记录' : (next ? ('下一目标 ' + fmt(next.n) + ' 颗') : '全天星表完成');
+      const ppt = pct * 100;
+      this.dom.progress.textContent = saturated ? '满'
+        : (ppt <= 0 ? '0%' : ppt < 0.01 ? '<0.01%' : ppt < 1 ? ppt.toFixed(2) + '%' : Math.floor(ppt) + '%');
+      this.dom.progress.title = saturated ? '本银河星表已完成' : '本银河星表 ' + fmt(Uni.currentObserved()) + ' / ' + fmt(capv);
       this.dom.vision.textContent = '视野 ' + ROMAN[S.vision-1] + ' · ' + G.Econ.visionInfo().name;
       const li = G.Renderer.layerInfo();
       this.dom.layerName.textContent = li.layer.name;
@@ -958,9 +957,10 @@ const UI = {
       const mv = S.mv || {};
       if(mv.on){
         this.dom.mvLine.style.display = '';
-        const req = G.Econ.mvRequirement();
+        const req = CFG.HIERARCHY.galaxiesPerUniverse;
+        const lit = Uni.archivedCount();
         const ready = G.Econ.sealReady();
-        this.dom.mvCount.textContent = '宇宙 ' + (mv.lit||0) + ' / ' + req;
+        this.dom.mvCount.textContent = '宇宙 ' + lit + ' / ' + req;
         this.dom.mvLine.classList.toggle('ready', ready);
         this.dom.mvMod.textContent = ready ? '可闭合 · 点此' : (mv.mod ? (mv.mod.icon + ' ' + mv.mod.name) : '宇宙常数 ×' + (mv.mult||1).toFixed(2));
       } else {

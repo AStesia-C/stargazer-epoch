@@ -497,7 +497,7 @@ const Game = {
   checkDarkUnlock(){
     const S = G.S.data;
     if(S.darkUnlocked || S.darkEventShown) return;
-    if(S.observed < 1e13) return;
+    if(S.observed < 2e9) return;
     S.darkEventShown = true;
     S.darkUnlocked = true;
     S.fragments += 1;
@@ -554,8 +554,12 @@ const Game = {
       }
     };
     d.querySelector('#dbg-obs').onclick = ()=>{
-      const S = G.S.data;
-      S.observed *= 100; S.stats.totalObserved += S.observed;
+      const S = G.S.data, R = Uni.visionRing();
+      for(let y=-Uni.maxR;y<Uni.maxR;y++) for(let x=-Uni.maxR;x<Uni.maxR;x++){
+        if(Uni.ring(x,y) <= R) S.sectors[Uni.key(x,y)] = CFG.CELL_STARS;
+      }
+      Uni.incomplete = null;
+      Uni.syncObserved();
       Econ.checkMilestones();
     };
     d.querySelector('#dbg-wipe').onclick = ()=>{

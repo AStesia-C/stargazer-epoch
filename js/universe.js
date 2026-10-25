@@ -9,36 +9,40 @@ const Bus = {
 G.Bus = Bus;
 
 const SECTOR = 100;
-const STAR_DENSITY = 118;
-const MAX_R = 24;
+const STAR_DENSITY = 100;
+const GRID = 50;
+const HALF = GRID / 2;
 
 const Universe = {
   sector: SECTOR,
-  maxR: MAX_R,
+  grid: GRID,
+  maxR: HALF,
   cache: new Map(),
   cacheOrder: [],
   visibleCap: 0,
   incomplete: null,
   incompleteAt: 0,
 
-  ring(x, y){ return Math.ceil(Math.hypot(x, y) - 1e-9); },
-  cap(x, y){ return CFG.sectorCap(this.ring(x, y)); },
+  ring(x, y){ return Math.max(Math.abs(x), Math.abs(y)); },
+  inBounds(x, y){ return x >= -HALF && x < HALF && y >= -HALF && y < HALF; },
+  cap(){ return CFG.CELL_STARS; },
   visionRing(){ return CFG.VISIONS[G.S.data.vision - 1].ring; },
-  isUnlocked(x, y){ return this.ring(x, y) <= this.visionRing(); },
+  isUnlocked(x, y){ return this.inBounds(x, y) && this.ring(x, y) <= this.visionRing(); },
   layerOf(z){
     const L = CFG.LAYERS;
     for(let i=0;i<L.length;i++) if(z >= L[i].z) return L[i];
     return L[L.length-1];
   },
   layerAt(z){ return this.layerOf(z).id; },
-  pointUnit(x, y){ return this.cap(x, y) / STAR_DENSITY; },
+  pointUnit(){ return CFG.DOT_STARS; },
+  cellUnit(){ return CFG.CELL_STARS; },
+  galaxyUnit(){ return CFG.GALAXY_STARS; },
   layerUnitLabel(layer){
     const H = CFG.HIERARCHY, f = G.U.fmt;
-    if(layer.id === 'sector') return '每点 ' + f(Math.round(H.starsPerDot)) + ' 颗';
-    if(layer.id === 'const') return '12 星区 · ' + f(H.starsPerConst);
-    if(layer.id === 'arm') return '625 星座 · ' + f(H.starsPerArm);
-    if(layer.id === 'galaxy') return '4 旋臂 · ' + f(H.starsPerGalaxy);
-    return '50 银河 · ' + f(CFG.UNIVERSE_STARS);
+    if(layer.id === 'sector') return '每点 ' + f(H.starsPerDot) + ' 颗';
+    if(layer.id === 'const') return '1 格 · ' + f(H.starsPerCell) + ' 颗';
+    if(layer.id === 'galaxy') return f(H.cellsPerGalaxy) + ' 格 · ' + f(H.starsPerGalaxy);
+    return H.galaxiesPerUniverse + ' 银河 · ' + f(H.starsPerUniverse);
   },
   key(x, y){ return x + ',' + y; },
   get(x, y){
@@ -54,28 +58,21 @@ const Universe = {
   countUnlocked(){
     const R = this.visionRing();
     let n = 0;
-    for(let y=-MAX_R;y<=MAX_R;y++) for(let x=-MAX_R;x<=MAX_R;x++){
+    for(let y=-HALF;y<HALF;y++) for(let x=-HALF;x<HALF;x++){
       if(this.ring(x,y) <= R) n++;
     }
     return n;
   },
   computeVisibleCap(){
-    const R = this.visionRing();
-    let total = 0;
-    for(let y=-MAX_R;y<=MAX_R;y++) for(let x=-MAX_R;x<=MAX_R;x++){
-      if(this.ring(x,y) <= R) total += CFG.sectorCap(this.ring(x,y));
-    }
-    this.visibleCap = total;
-    return total;
+    this.visibleCap = this.countUnlocked() * CFG.CELL_STARS;
+    return this.visibleCap;
   },
   rebuildIncomplete(){
     const R = this.visionRing();
     const out = [];
-    for(let y=-MAX_R;y<=MAX_R;y++) for(let x=-MAX_R;x<=MAX_R;x++){
-      const ring = this.ring(x,y);
-      if(ring > R) continue;
-      const cap = CFG.sectorCap(ring);
-      if(this.get(x,y) < cap - 1e-6) out.push({x, y, ring, cap});
+    for(let y=-HALF;y<HALF;y++) for(let x=-HALF;x<HALF;x++){
+      if(this.ring(x,y) > R) continue;
+      if(this.get(x,y) < CFG.CELL_STARS - 1e-6) out.push({x, y, ring:this.ring(x,y), cap:CFG.CELL_STARS});
     }
     this.incomplete = out;
     this.incompleteAt = U.now();
@@ -87,12 +84,37 @@ const Universe = {
     }
     return this.incomplete;
   },
-  visibleObserved(){
+  archivedCount(){
+    const a = G.S.data.archived || [];
+    let n = 0;
+    for(let i=0;i<a.length;i++) if(a[i]) n++;
+    return n;
+  },
+  currentObserved(){
     let total = 0;
     const s = G.S.data.sectors;
     for(const k in s) total += s[k];
     return total;
   },
+  observedTotal(){
+    return this.archivedCount() * CFG.GALAXY_STARS + this.currentObserved();
+  },
+  syncObserved(){
+    const S = G.S.data;
+    const t = this.observedTotal();
+    const prev = S._obs || 0;
+    if(t > prev) S.stats.totalObserved += t - prev;
+    S._obs = t;
+    S.observed = t;
+    return t;
+  },
+  galaxyProgress(){
+    return U.clamp(this.currentObserved() / CFG.GALAXY_STARS, 0, 1);
+  },
+  galaxyFull(){
+    return this.currentObserved() >= CFG.GALAXY_STARS - 1e-6;
+  },
+  galaxyIndex(){ return U.clamp(G.S.data.galaxy|0 || 1, 1, CFG.HIERARCHY.galaxiesPerUniverse); },
 
   generate(x, y){
     const k = this.key(x, y);
@@ -169,8 +191,7 @@ const Universe = {
     const added = Math.min(amount, cap - cur);
     cur += added;
     S.sectors[k] = cur;
-    S.observed += added;
-    S.stats.totalObserved += added;
+    this.syncObserved();
     let completed = false;
     if(cur >= cap - 1e-6){
       S.sectors[k] = cap;
@@ -306,9 +327,7 @@ const Universe = {
     if(added <= 0) return 0;
     S.sectors[k] = o - added;
     S.sectorsD[k] = d + added;
-    if(!S.dark.d6){
-      S.observed = Math.max(0, S.observed - added);
-    }
+    this.syncObserved();
     return added;
   },
 
@@ -372,8 +391,7 @@ const Universe = {
       delete S.sectorsD[k];
     }
     S.clickDead = {};
-    S.observed += restored;
-    S.stats.totalObserved += restored;
+    this.syncObserved();
     this.cache.clear();
     this.cacheOrder.length = 0;
     return restored;
@@ -394,8 +412,7 @@ const Universe = {
       S.sectors[k] = (S.sectors[k] || 0) + give;
       left -= give; back += give;
     }
-    S.observed += back;
-    S.stats.totalObserved += back;
+    this.syncObserved();
     this.cache.clear();
     this.cacheOrder.length = 0;
     return back;
@@ -484,9 +501,27 @@ const Universe = {
     return {x:st.wx, y:st.wy, star:st, ring:this.ring(pick.x,pick.y)};
   },
 
+  archiveGalaxy(){
+    const S = G.S.data, H = CFG.HIERARCHY;
+    S.archived = S.archived || [];
+    const i = this.galaxyIndex() - 1;
+    S.archived[i] = true;
+    S.galaxy = Math.min(H.galaxiesPerUniverse, i + 2);
+    S.sectors = {};
+    S.sectorsD = {};
+    S.clickLit = {};
+    S.clickDead = {};
+    this.cache.clear();
+    this.cacheOrder.length = 0;
+    this.incomplete = null;
+    this.syncObserved();
+    this.computeVisibleCap();
+    this.rebuildIncomplete();
+    return S.galaxy;
+  },
+
   resetRun(){
     const S = G.S.data;
-    S.observed = 0;
     S.dust = 0;
     S.research = 0;
     S.sectors = {};
