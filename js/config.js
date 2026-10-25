@@ -72,12 +72,12 @@ const COMBO = {
 };
 
 const VISIONS = [
-  {ring:3,  name:'邻域',   chapter:0, cells:49},
-  {ring:6,  name:'星野',   chapter:1, cells:169},
-  {ring:10, name:'银河',   chapter:1, cells:441},
-  {ring:14, name:'本星系群',chapter:2, cells:841},
-  {ring:18, name:'宇宙',   chapter:3, cells:1369},
-  {ring:25, name:'门扉', chapter:4, cells:2500}
+  {ring:3,  name:'邻域',   chapter:0, cells:49,  motif:'eyepiece'},
+  {ring:6,  name:'星野',   chapter:1, cells:169, motif:'constellation', meteor:1.5},
+  {ring:10, name:'银河',   chapter:1, cells:441, motif:'dust', starMix:1.4},
+  {ring:14, name:'本星系群',chapter:2, cells:841, motif:'dwarfs'},
+  {ring:18, name:'宇宙',   chapter:3, cells:1369, motif:'filament'},
+  {ring:25,   name:'门扉',   chapter:4, cells:2500, motif:'rift'}
 ];
 
 const CHAPTERS = [

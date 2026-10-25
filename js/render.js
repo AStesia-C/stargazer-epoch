@@ -197,6 +197,143 @@ const Renderer = {
     const l = Uni.layerOf(this.cam.zoom);
     return {layer:l, unit:Uni.layerUnitLabel(l)};
   },
+  motif(){
+    const v = G.Econ && G.Econ.visionInfo ? G.Econ.visionInfo() : null;
+    return (v && v.motif) || '';
+  },
+
+  drawMotifLow(ctx){
+    const z = this.cam.zoom;
+    if(z >= .16) return;
+    const m = this.motif();
+    const t = this.time;
+    const k = U.clamp((.16 - z) / .05, 0, 1);
+    const s = this.screen(0, 0);
+    const zz = z;
+    ctx.save();
+    if(m === 'dwarfs'){
+      ctx.globalCompositeOperation = 'lighter';
+      for(let i=0;i<7;i++){
+        const ang = U.hash2(i, 61, 3) * Math.PI * 2;
+        const rad = (700 + U.hash2(i, 61, 5) * 1200) * zz;
+        const x = s.x + Math.cos(ang) * rad;
+        const y = s.y + Math.sin(ang) * rad * .8;
+        const sz = (10 + U.hash2(i, 61, 7) * 22) * (1 + Math.sin(t * .4 + i) * .04);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, sz * 2.4);
+        g.addColorStop(0, 'rgba(220,235,255,' + (.16 * k).toFixed(3) + ')');
+        g.addColorStop(.35, 'rgba(150,190,240,' + (.07 * k).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(110,150,220,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.ellipse(x, y, sz * 2.2, sz, ang, 0, Math.PI*2); ctx.fill();
+        ctx.globalAlpha = .55 * k;
+        ctx.fillStyle = '#eaf2ff';
+        ctx.beginPath(); ctx.arc(x, y, Math.max(.8, sz * .06), 0, Math.PI*2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    } else if(m === 'filament'){
+      ctx.globalCompositeOperation = 'source-over';
+      for(let i=0;i<6;i++){
+        const a = i / 6 * Math.PI * 2 + (U.hash2(i, 41, 3) - .5) * .5;
+        const bend = (U.hash2(i, 41, 11) - .5) * .7;
+        const r0 = (220 + U.hash2(i, 41, 19) * 460) * zz;
+        const x0 = s.x + Math.cos(a) * r0, y0 = s.y + Math.sin(a) * r0;
+        const x1 = s.x + Math.cos(a + .2) * 2400 * zz, y1 = s.y + Math.sin(a + .2) * 2400 * zz;
+        ctx.globalAlpha = .12 * k;
+        ctx.strokeStyle = '#8fb0e8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(s.x + Math.cos(a + bend) * 900 * zz, s.y + Math.sin(a + bend) * 900 * zz,
+          s.x + Math.cos(a - bend) * 1700 * zz, s.y + Math.sin(a - bend) * 1700 * zz, x1, y1);
+        ctx.stroke();
+        ctx.globalAlpha = .5 * k;
+        ctx.fillStyle = '#dfeaff';
+        for(let q=0;q<34;q++){
+          const u = q / 33;
+          const rr = U.lerp(r0 / zz + 40, 2350, u) * zz;
+          const aa = a + Math.sin(u * 3.4 + i) * .22 - bend * (u - .5);
+          const x = s.x + Math.cos(aa) * rr, y = s.y + Math.sin(aa) * rr;
+          const sz = .8 + U.hash2(i, q, 13) * 1.4;
+          ctx.globalAlpha = (.18 + U.hash2(i, q, 17) * .4) * k;
+          ctx.fillRect(x, y, sz, sz);
+        }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      for(let i=0;i<4;i++){
+        const a = U.hash2(i, 51, 23) * Math.PI * 2;
+        const rad = (500 + U.hash2(i, 51, 29) * 900) * zz;
+        const x = s.x + Math.cos(a) * rad, y = s.y + Math.sin(a) * rad;
+        const rr = (90 + U.hash2(i, 51, 31) * 130) * zz;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+        g.addColorStop(0, 'rgba(2,3,10,' + (.55 * k).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(2,3,10,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, rr, 0, Math.PI*2); ctx.fill();
+      }
+    } else if(m === 'rift'){
+      const rr = (900 + Math.sin(t * .6) * 50) * zz;
+      ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(s.x, s.y, rr * .9, s.x, s.y, rr * 1.02);
+      g.addColorStop(0, 'rgba(255,90,120,0)');
+      g.addColorStop(.7, 'rgba(255,110,130,' + (.22 * k).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(255,60,90,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(s.x, s.y, rr * 1.02, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,120,140,' + (.35 * k).toFixed(3) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 9]);
+      ctx.beginPath(); ctx.arc(s.x, s.y, rr, 0, Math.PI*2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = .5 * k;
+      ctx.strokeStyle = 'rgba(255,200,210,.5)';
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y - rr);
+      ctx.lineTo(s.x + rr * .06, s.y + rr);
+      ctx.stroke();
+    }
+    ctx.restore();
+  },
+
+  drawDustLanes(ctx){
+    if(this.motif() !== 'dust') return;
+    const z = this.cam.zoom;
+    if(z < .16) return;
+    const s = this.screen(0, 0);
+    const rad = Math.max(30, this.visionRadius() * z);
+    const t = this.time;
+    ctx.save();
+    ctx.translate(s.x, s.y);
+    for(let i=0;i<3;i++){
+      const a = -.46 + i * .16 + Math.sin(t * .03 + i) * .015;
+      ctx.save();
+      ctx.rotate(a);
+      const h = rad * (.85 - i * .12);
+      const w = rad * (.5 + i * .1);
+      const g = ctx.createLinearGradient(-w, 0, w, 0);
+      g.addColorStop(0, 'rgba(4,5,14,0)');
+      g.addColorStop(.35, 'rgba(4,5,14,' + (.34 - i * .06).toFixed(3) + ')');
+      g.addColorStop(.62, 'rgba(6,7,18,' + (.5 - i * .08).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(4,5,14,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(0, i * h * .22, w, rad * (.09 + i * .015), 0, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.globalCompositeOperation = 'lighter';
+    for(let i=0;i<2;i++){
+      ctx.globalAlpha = .05 + i * .03;
+      ctx.fillStyle = i ? '#ffb98a' : '#9fb4e8';
+      ctx.beginPath();
+      ctx.ellipse(s.x + (i ? 40 : -60) * z, s.y + (i ? -30 : 50) * z,
+        rad * .55, rad * .06, -.5 + i * .2, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  },
+
 
   flyTo(x, y, zoom, dur){
     this.target.x = x; this.target.y = y; this.target.zoom = zoom;
@@ -466,7 +603,7 @@ const Renderer = {
     for(const [k,t] of this.clickMarks) if(now - t > 1400) this.clickMarks.delete(k);
 
 
-    if(!G.S.data.settings.reduceFx && this.quality > .75 && Math.random() < Math.min(.5, Math.log10(1 + G.Econ.d.dps) * .035) * Math.min(1, dt*60)){
+    if(!G.S.data.settings.reduceFx && this.quality > .75 && Math.random() < Math.min(.75, Math.log10(1 + G.Econ.d.dps) * .035 * (CFG.VISIONS[G.S.data.vision-1].meteor || 1)) * Math.min(1, dt*60)){
       const dens = G.Econ.d.dps;
       const n = dens > 1e9 ? 2 : 1;
       for(let i=0;i<n;i++) this.effects.dust.push({
@@ -502,8 +639,10 @@ const Renderer = {
 
     this.checkLayerIntro();
     this.drawFirstNudge(ctx);
+    this.drawMotifLow(ctx);
     this.drawGalaxy(ctx);
     this.drawUniverse(ctx);
+    this.drawDustLanes(ctx);
     this.drawVisions(ctx);
     this.drawReveal(ctx);
     this.drawUniverseLabel(ctx);
@@ -657,7 +796,7 @@ const Renderer = {
     if(z < .30){
       this.heatFade = U.clamp((.30 - z) / .10, 0, 1);
       this.drawArms(ctx, z);
-      this.drawHeat(ctx, R);
+      if(z >= .16) this.drawHeat(ctx, R);
     }
 
     if(z >= .16){
@@ -666,12 +805,13 @@ const Renderer = {
       const maxStars = Math.min(z > .9 ? 4200 : 5200, Math.round(budget));
       let drawn = 0;
       let litDrawn = 0;
-      const step = z < .34 ? 4 : z < .5 ? 2 : 1;
+      const step = z < .22 ? 9 : z < .3 ? 6 : z < .42 ? 4 : z < .6 ? 2 : 1;
       const nowMs = this.time * 1000;
       const arr = Uni.generate(0,0);
       const spriteCache = this.sprites;
       const level = z < .42 ? 0 : 1;
       const dim = this.quality < .8;
+      const blueBoost = this.motif() === 'dust' ? 1.3 : 1;
       ctx.globalCompositeOperation = 'lighter';
       for(let sy=sy0; sy<=sy1; sy++){
         for(let sx=sx0; sx<=sx1; sx++){
@@ -722,7 +862,7 @@ const Renderer = {
               continue;
             }
             const tw = .84 + Math.sin(tick*1.7 + st.ph)*.16;
-            const size = (type.size * (.82 + Math.sqrt(z)*1.38) * st.sz) * tw;
+            const size = (type.size * (.82 + Math.sqrt(z)*1.38) * st.sz) * tw * (st.type === 2 ? blueBoost : 1);
             if(z < .3 || dim || litDrawn > maxStars * (z < .68 ? .34 : 1)){
               ctx.globalAlpha = z < .3 ? .62 : .92;
               ctx.fillStyle = type.color;
@@ -852,7 +992,7 @@ const Renderer = {
     if(z < .24 || z > .62) return;
     const k = U.clamp(Math.min((z - .24) / .05, (.62 - z) / .14), 0, 1);
     if(k <= .01) return;
-    const pm = 1 + 1.6 * this.pulseAmt('const');
+    const pm = (1 + 1.6 * this.pulseAmt('const')) * (this.motif() === 'constellation' ? 1.5 : 1);
     const cam = this.cam, w = this.w, h = this.h;
     const now = U.now();
     if(!this.constIndex || now - this.constIndexAt > 900) this.buildConstIndex();
@@ -1136,6 +1276,33 @@ const Renderer = {
     ctx.strokeStyle = 'rgba(120,190,255,.16)';
     ctx.beginPath(); ctx.arc(s.x, s.y, rad*1.06, 0, Math.PI*2); ctx.stroke();
     ctx.setLineDash([]);
+    const m = this.motif();
+    if(m === 'eyepiece'){
+      ctx.strokeStyle = 'rgba(180,215,255,.22)';
+      ctx.lineWidth = 1;
+      for(let i=0;i<4;i++){
+        const a = i * Math.PI / 2 + Math.PI / 4;
+        const c = Math.cos(a), sn = Math.sin(a);
+        ctx.beginPath();
+        ctx.moveTo(s.x + c * rad * .9, s.y + sn * rad * .9);
+        ctx.lineTo(s.x + c * rad * .97, s.y + sn * rad * .97);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = .16;
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad * .62, 0, Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    } else if(m === 'rift'){
+      ctx.strokeStyle = 'rgba(255,122,140,.30)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([1, 7]);
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad * .985, 0, Math.PI*2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = .12;
+      ctx.strokeStyle = 'rgba(255,70,110,.9)';
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad * .985, 0, Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     ctx.globalCompositeOperation = 'source-over';
   },
 
