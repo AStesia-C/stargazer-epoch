@@ -539,6 +539,7 @@ const Econ = {
     if(U.now() - this.lastMilestoneCheck > 400){
       this.lastMilestoneCheck = U.now();
       this.checkMilestones();
+      this.checkEndings();
       if(S.settings.autoBuy && S.coreUpgrades.u5) this.autoBuy(dt);
     }
     return {added, overflow};
@@ -564,22 +565,25 @@ const Econ = {
   checkMilestones(){
     const S = G.S.data;
     S.milestones = S.milestones || {};
+    const cov = Uni.galaxyProgress();
+    const cur = Uni.currentObserved();
     for(const m of CFG.MILESTONES){
-      if(S.observed >= m.n && !S.milestones[m.n]){
-        S.milestones[m.n] = true;
-        if(m.r){
-          S.research += m.r;
-          S.stats.researchEarned += m.r;
-        }
-        if(m.log && !S.logs.includes(m.log)) S.logs.push(m.log);
-        Bus.emit('milestone', m);
-        if(m.prestige) Bus.emit('prestigeUnlock', m);
+      if(S.milestones[m.id]) continue;
+      const hit = m.pct != null ? cov >= m.pct - 1e-9 : cur >= (m.n || 0);
+      if(!hit) continue;
+      S.milestones[m.id] = true;
+      if(m.r){
+        S.research += m.r;
+        S.stats.researchEarned += m.r;
       }
+      if(m.log && !S.logs.includes(m.log)) S.logs.push(m.log);
+      Bus.emit('milestone', m);
+      if(m.prestige) Bus.emit('prestigeUnlock', m);
     }
   },
 
   coresFor(n){
-    return Math.floor(3 + (n || 0) / 1e9);
+    return Math.floor(7 + (n || 0) / 5e8);
   },
   galaxiesArchived(){ return Uni.archivedCount(); },
   mvTarget(){
@@ -595,8 +599,7 @@ const Econ = {
     return U.clamp(G.S.data.observed / (CFG.UNIVERSE_STARS || 2e11), 0, 1);
   },
   prestigeReady(){
-    const S = G.S.data;
-    return S.vision >= CFG.VISIONS.length && Uni.galaxyFull();
+    return Uni.galaxyFull();
   },
   rollMvMod(exclude){
     const mods = CFG.MV_MODS.filter(m=>!exclude || m.id !== exclude);
@@ -641,6 +644,9 @@ const Econ = {
     S.mv.mult = (S.mv.mult || 1) * 1.15;
     S.cores += 1;
     this.softReset(false, false);
+    S.archived = [];
+    S.galaxy = 1;
+    Uni.syncObserved();
     S.mv.mod = mod;
     this.recalc();
     Bus.emit('universeSeal', {lit:S.mv.lit, mod});

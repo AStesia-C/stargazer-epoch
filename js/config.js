@@ -46,12 +46,12 @@ const TECH = [
   {id:'t5', name:'星际中继',   cost:90,   vis:1, desc:'视野扩展 · 银河', req:['t2'], col:2, row:2},
   {id:'t6', name:'离线优化',   cost:20,   offline:.8, desc:'离线上限 8 小时，效率 80%', req:['t5'], col:3, row:5},
   {id:'t7', name:'巨构：戴森球', cost:50, mega:'ring', desc:'解锁戴森环与戴森球', req:['t4'], col:4, row:2},
-  {id:'t8', name:'引力透镜望远镜', cost:80, vis:1, pres:1, desc:'视野扩展 · 本星系群（需跃迁 1 次）', req:['t5'], col:2, row:1},
+  {id:'t8', name:'引力透镜望远镜', cost:80, vis:1, desc:'视野扩展 · 本星系群', req:['t5'], col:2, row:1},
   {id:'t9', name:'时间折叠',   cost:120,  g:4,   desc:'全局产出 ×4', req:['t8'], col:3, row:1},
   {id:'t10',name:'巨构：星系驯化', cost:250, mega:'galaxy', desc:'解锁星系驯化', req:['t9'], col:4, row:1},
-  {id:'t11',name:'量子纠缠网络', cost:400, vis:1, pres:2, desc:'视野扩展 · 宇宙网（需跃迁 2 次）', req:['t10'], col:5, row:2},
+  {id:'t11',name:'量子纠缠网络', cost:400, vis:1, desc:'视野扩展 · 宇宙网', req:['t10'], col:5, row:2},
   {id:'t12',name:'维度观测',   cost:800,  g:12,  desc:'全局产出 ×12', req:['t11'], col:5, row:1},
-  {id:'t13',name:'视界展开',   cost:2000, vis:1, g:6, pres:3, desc:'视野扩展 · 门扉，全局 ×6（需跃迁 3 次）', req:['t12'], col:5, row:0},
+  {id:'t13',name:'视界展开',   cost:2000, vis:1, g:6, desc:'视野扩展 · 门扉，全局 ×6', req:['t12'], col:5, row:0},
   {id:'t14',name:'范围点亮',   cost:6,    area:5, click:1.5, desc:'点击时同时点亮周围 5 颗星，点击 ×1.5', col:0, row:2},
   {id:'t15',name:'弹射观测',   cost:25,   bounce:{times:1, stars:3}, desc:'点亮后向邻近恒星弹射 1 次，每次 3 颗', req:['t14'], col:1, row:1},
   {id:'t16',name:'弹射强化',   cost:120,  bounce:{times:2, stars:6}, desc:'弹射 2 次，每次 6 颗，点击产出大幅提升', req:['t15'], col:2, row:0},
@@ -89,35 +89,27 @@ const CHAPTERS = [
 ];
 
 const MILESTONES = [
-  {n:1,    name:'第一颗',      r:1,  log:1},
-  {n:100,  name:'星表初成',    r:2,  log:2},
-  {n:1e3,  name:'邻域概览',    r:3,  log:3},
-  {n:1e4,  name:'万星之始',    r:4,  log:4},
-  {n:1e5,  name:'百万人手',    r:5},
-  {n:1e6,  name:'行星际测绘',  r:8,  log:6},
-  {n:1e7,  name:'星野',        r:9},
-  {n:1e8,  name:'亿星',        r:12, log:9},
-  {n:1e9,  name:'旋臂边缘',    r:15, log:12},
-  {n:1e10, name:'银河深处',    r:18},
-  {n:1e11, name:'银河系完成',  r:30, log:16, prestige:true},
-  {n:1e13, name:'仙女座的光',  r:40, log:20},
-  {n:1e15, name:'本星系群',    r:55, log:24},
-  {n:1e18, name:'宇宙网',      r:80, log:30},
-  {n:1e21, name:'视界边缘',    r:120,log:36},
-  {n:1e24, name:'全天星表',    r:200,log:42, ending:true}
+  {id:'m1',  n:1,    name:'第一颗',      r:1,  log:1},
+  {id:'m2',  pct:.01, name:'星表初成',   r:3,  log:2},
+  {id:'m3',  pct:.05, name:'邻域概览',   r:5,  log:3},
+  {id:'m4',  pct:.15, name:'星野展开',   r:8,  log:4},
+  {id:'m5',  pct:.30, name:'三成天区',   r:12, log:6},
+  {id:'m6',  pct:.50, name:'半程',       r:18, log:9},
+  {id:'m7',  pct:.75, name:'银河深处',   r:25, log:12},
+  {id:'m8',  pct:1,   name:'银河系完成', r:40, log:16, prestige:true, big:true}
 ];
 
 const CORE_UPGRADES = [
   {id:'u1', name:'老练的眼睛', cost:2,   desc:'开局点击 ×10'},
   {id:'u2', name:'遗留设备',   cost:5,   desc:'开局赠送望远镜与天文台'},
-  {id:'u3', name:'档案继承',   cost:12,  desc:'开局视野等级 2'},
-  {id:'u4', name:'星核共振',   cost:30,  desc:'每个星核 +5% → +8%'},
-  {id:'u5', name:'自动采购',   cost:60,  desc:'解锁设施自动购买'},
-  {id:'u6', name:'研究传承',   cost:120, desc:'跃迁时保留 25% 研究点'},
-  {id:'u7', name:'流星牵引',   cost:250, desc:'流星出现频率 ×2'},
-  {id:'u8', name:'巨构蓝图',   cost:600, desc:'开局获得 1 座戴森环'},
-  {id:'u9', name:'时间压缩',   cost:1500,desc:'离线效率 +15%'},
-  {id:'u10',name:'第二视角',   cost:4000,desc:'跃迁后可选择两个流派'}
+  {id:'u3', name:'档案继承',   cost:10,  desc:'开局视野等级 2'},
+  {id:'u4', name:'星核共振',   cost:18,  desc:'每个星核 +5% → +8%'},
+  {id:'u5', name:'自动采购',   cost:30,  desc:'解锁设施自动购买'},
+  {id:'u6', name:'研究传承',   cost:50,  desc:'跃迁时保留 25% 研究点'},
+  {id:'u7', name:'流星牵引',   cost:75,  desc:'流星出现频率 ×2'},
+  {id:'u8', name:'巨构蓝图',   cost:110, desc:'开局获得 1 座戴森环'},
+  {id:'u9', name:'时间压缩',   cost:170, desc:'离线效率 +15%'},
+  {id:'u10',name:'第二视角',   cost:250, desc:'跃迁后可选择两个流派'}
 ];
 
 const FACTIONS = [
@@ -158,7 +150,7 @@ const ACHIEVEMENTS = [
   {id:'a13',name:'第二次开始', cond:s=>s.stats.prestiges>=1, desc:'完成第一次跃迁'},
   {id:'a14',name:'全能', cond:s=>Object.keys(s.stats.factionsUsed||{}).length>=1, desc:'完成一次选择流派的跃迁'},
   {id:'a15',name:'深夜观测者', cond:s=>{const h=new Date().getHours();return s.stats.totalObserved>1e6&&(h>=2&&h<4);}, desc:'凌晨两点后仍在观测'},
-  {id:'a16',name:'一切', cond:s=>s.stats.totalObserved>=1e24, desc:'观测 10²⁴ 颗恒星'},
+  {id:'a16',name:'一切', cond:s=>s.stats.totalObserved>=2e11, desc:'观测 2,000 亿颗恒星'},
   {id:'a17',name:'手不必抖', cond:s=>s.stats.crits>=100, desc:'暴击 100 次'},
   {id:'a18',name:'越数越快', cond:s=>s.stats.prestiges>=3, desc:'完成三次跃迁'},
   {id:'a19',name:'熄灯人', cond:s=>s.stats.extinguished>=1e6, desc:'熄灭 100 万颗恒星'},
@@ -168,7 +160,7 @@ const ACHIEVEMENTS = [
   {id:'a23',name:'回声', cond:s=>s.endings.echo, desc:'完成两种结局'},
   {id:'a24',name:'另一个天空', cond:s=>s.mv && s.mv.life>=1, desc:'闭合第一个宇宙'},
   {id:'a25',name:'十重宇宙', cond:s=>s.mv && s.mv.life>=10, desc:'闭合 10 个宇宙'},
-  {id:'a26',name:'坍缩', cond:s=>s.stats.prestiges>=2, desc:'完成一次大坍缩'},
+  {id:'a26',name:'再次启程', cond:s=>s.stats.prestiges>=2, desc:'完成两次跃迁'},
   {id:'a27',name:'百宇', cond:s=>s.mv && s.mv.life>=100, desc:'闭合 100 个宇宙'}
 ];
 

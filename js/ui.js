@@ -543,14 +543,16 @@ const UI = {
       const done = totalSectors - Uni.ensureIncomplete().length;
       grid.innerHTML =
         stat('历史总观测', fmt(S2.stats.totalObserved)) +
-        stat('本轮观测', fmt(S2.observed)) +
+        stat('累计观测', fmt(S2.observed)) +
+        stat('本银河', fmt(Uni.currentObserved()) + ' / ' + fmt(CFG.GALAXY_STARS)) +
         stat('星核', fmt(S2.cores), true) +
         stat('研究点', fmt(S2.research)) +
         stat('视野', ROMAN[S2.vision-1] + ' · ' + G.Econ.visionInfo().name) +
         stat('星区完成', done + ' / ' + totalSectors) +
         stat('收集加成', '×' + G.Econ.collectionBonus().toFixed(2), true) +
         stat('跃迁次数', String(S2.stats.prestiges)) +
-        (S2.mv && S2.mv.on ? stat('宇宙', (S2.mv.lit||0) + ' / ' + G.Econ.mvRequirement(), true) : '') +
+        (S2.mv && S2.mv.on ? stat('已归档银河', Uni.archivedCount() + ' / ' + G.Econ.mvRequirement(), true) : '') +
+        (S2.mv && S2.mv.on ? stat('闭合宇宙', String(S2.mv.life||0), true) : '') +
         (S2.mv && S2.mv.on ? stat('宇宙常数', '×' + (S2.mv.mult||1).toFixed(2), true) : '') +
         stat('宇宙总量', '2,000 亿 · 已观测 ' + (G.Econ.mvCoverage()*100).toFixed(3) + '%') +
         (S2.darkUnlocked ? stat('暗物质', fmt(S2.darkMatter)) : '') +
@@ -574,10 +576,10 @@ const UI = {
       if(S2.stats.prestiges === 0){
         const cores = G.Econ.coresFor(Uni.currentObserved());
         const ready = G.Econ.prestigeReady();
-        pTitle.textContent = '✦ 归档';
+        pTitle.textContent = '✦ 跃迁';
         pDesc.textContent = '把本银河的星表压缩成星核，带上一份经验进入下一个银河。设施、星尘、升级清零，科技与视野保留，星核与收集保留。';
         pv.textContent = ready ? ('可获得 ' + fmt(cores) + ' 星核') : ('需记录本银河 ' + fmt(CFG.GALAXY_STARS) + ' 颗');
-        pb.textContent = '归档';
+        pb.textContent = '跃迁';
         pb.style.opacity = ready ? 1 : .35;
         pb.onclick = ()=>{ if(ready) this.openPrestige(); };
         return;
@@ -759,15 +761,15 @@ const UI = {
       }
     };
     renderF();
-    this.openModal({title: first ? '跃迁' : '大坍缩', sub: first ? 'STAR CORE COMPRESSION' : 'COSMIC COLLAPSE', body, actions:[
+    this.openModal({title:'跃迁', sub:'STAR CORE COMPRESSION', body, actions:[
       {label:'放弃', close:true},
-      {label: first ? '确认跃迁' : '确认坍缩', cls:'primary', onClick:()=>{
+      {label:'确认跃迁', cls:'primary', onClick:()=>{
         const res = G.Econ.doPrestige(chosen);
         this.closeModal();
         this.buildTab(this.tab);
         this.updateChapter(true);
         G.Renderer.setVision();
-        this.cinema({big: first ? '跃 迁' : '大 坍 缩', small:'获得 ' + fmt(res.cores) + ' 枚星核', dur:3600});
+        this.cinema({big:'跃 迁', small:'归档第 ' + Uni.archivedCount() + ' 个银河 · 获得 ' + fmt(res.cores) + ' 枚星核', dur:3600});
         G.Audio.prestige();
       }}
     ]});

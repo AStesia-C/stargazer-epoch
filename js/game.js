@@ -48,19 +48,12 @@ const Game = {
       UI.cinema({big:'回 声', small:'真结局 · 门后是上一轮的自己', dur:6000});
     });
     G.Bus.on('milestone', (m)=>{
-      if(m.ending){
-        UI.toast('里程碑 · 全天星表', 'gold');
-        UI.flash();
-        return;
-      }
       const label = m.name;
       UI.toast(label + (m.r ? '  +' + m.r + ' 研究' : ''), 'gold');
       G.Audio.milestone();
       UI.flash();
-      if(!m.prestige && [1e6,1e9,1e11,1e15,1e18,1e21].includes(m.n)){
-        UI.cinema({big:m.name, small:fmtNum(m.n) + ' 颗恒星已记录', dur:3000});
-      }
-      if(m.prestige) UI.toast('跃迁解锁', 'gold');
+      if(m.big) UI.cinema({big:m.name, small:'本银河 ' + fmtNum(CFG.GALAXY_STARS) + ' 颗恒星已记录', dur:3200});
+      if(m.prestige) UI.toast('本银河已记录完毕 · 可归档', 'gold');
     });
     G.Bus.on('sectorComplete', (c)=>{
       const now = U.now();
