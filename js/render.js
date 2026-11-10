@@ -796,7 +796,7 @@ const Renderer = {
     if(z < .30){
       this.heatFade = U.clamp((.30 - z) / .10, 0, 1);
       this.drawArms(ctx, z);
-      if(z >= .16) this.drawHeat(ctx, R);
+      this.drawCellGlow(ctx, R);
     }
 
     if(z >= .16){
@@ -923,8 +923,8 @@ const Renderer = {
   },
 
   drawArms(ctx, z){
-    if(z < .14 || z > .34) return;
-    const k = U.clamp(1 - Math.abs(z - .21) / .13, 0, 1);
+    if(z < .12 || z > .34) return;
+    const k = U.clamp(1 - Math.abs(z - .2) / .15, 0, 1);
     if(k <= .01) return;
     const pm = 1 + 1.6 * this.pulseAmt('arm');
     const cam = this.cam;
@@ -943,7 +943,7 @@ const Renderer = {
           const x = px(Math.cos(a)*r), y = py(Math.sin(a)*r*1.02);
           if(i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = U.rgba(tint, Math.min(.18, (pass ? .022 : .045) * k * pm));
+        ctx.strokeStyle = U.rgba(tint, Math.min(.22, (pass ? .03 : .07) * k * pm));
         ctx.lineWidth = (pass ? 70 : 26) * Math.max(.6, Math.sqrt(z * 3.2));
         ctx.stroke();
       }
@@ -958,14 +958,13 @@ const Renderer = {
     const hit = this.constCache.get(key);
     if(hit) return hit;
     const rng = U.mulberry32((bx*374761393 ^ by*668265263 ^ 0x2f6b1a3)|0);
+    const arr = Uni.generate(bx, by);
     const pts = [];
-    for(let i=0;i<8;i++){
-      const sx = bx*3 + (i % 3), sy = by*4 + (Math.floor(i/3) % 4);
-      const arr = Uni.generate(sx, sy);
+    for(let i=0;i<7;i++){
       const st = arr[Math.floor(rng()*arr.length)];
-      if(st) pts.push({wx:st.wx, wy:st.wy, sx, sy, t:st.t, type:st.type});
+      if(st) pts.push({wx:st.wx, wy:st.wy, sx:bx, sy:by, t:st.t, type:st.type});
     }
-    const cx = (bx*3 + 1.5)*S, cy = (by*4 + 2)*S;
+    const cx = bx*S, cy = by*S;
     pts.sort((a,b)=> Math.atan2(a.wy-cy, a.wx-cx) - Math.atan2(b.wy-cy, b.wx-cx));
     const v = {pts, cx, cy};
     if(this.constCache.size > 1200) this.constCache.clear();
@@ -975,45 +974,40 @@ const Renderer = {
 
   constIndex:null, constIndexAt:0,
   buildConstIndex(){
-    const seen = new Set(), out = [];
+    const out = [];
     for(const key in G.S.data.sectors){
       const ci = key.indexOf(',');
       const sx = +key.slice(0, ci), sy = +key.slice(ci+1);
-      const bx = Math.floor(sx/3), by = Math.floor(sy/4);
-      const bk = bx + ',' + by;
-      if(seen.has(bk)) continue;
-      seen.add(bk);
-      out.push({bx, by, wx:(bx*3 + 1.5)*S, wy:(by*4 + 2)*S});
+      out.push({bx:sx, by:sy, wx:sx*S, wy:sy*S});
     }
     this.constIndex = out;
     this.constIndexAt = U.now();
   },
   drawConstellations(ctx, z){
-    if(z < .24 || z > .62) return;
-    const k = U.clamp(Math.min((z - .24) / .05, (.62 - z) / .14), 0, 1);
+    if(z < .24 || z > .46) return;
+    const k = U.clamp(Math.min((z - .24) / .05, (.46 - z) / .06), 0, 1);
     if(k <= .01) return;
     const pm = (1 + 1.6 * this.pulseAmt('const')) * (this.motif() === 'constellation' ? 1.5 : 1);
     const cam = this.cam, w = this.w, h = this.h;
     const now = U.now();
     if(!this.constIndex || now - this.constIndexAt > 900) this.buildConstIndex();
     let blocks = 0;
-    const blockCap = this.quality < .8 ? 170 : 320;
+    const blockCap = this.quality < .8 ? 240 : 520;
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
-    const lw = Math.max(.65, 1.3*Math.sqrt(z));
+    const lw = Math.max(.6, 1.2*Math.sqrt(z));
     for(const blk of this.constIndex){
       const px = blk.wx*z + this.cx - cam.x*z, py = blk.wy*z + this.cy - cam.y*z;
       if(px < -120 || px > w+120 || py < -120 || py > h+120) continue;
       if(++blocks > blockCap) break;
+      const p = Uni.progress(blk.bx, blk.by);
+      if(p <= .02) continue;
       const fig = this.constFigure(blk.bx, blk.by);
-      let sum = 0;
-      for(const p of fig.pts) sum += Uni.progress(p.sx, p.sy);
-      const avg = sum / Math.max(1, fig.pts.length);
       const sp = [];
       for(const f of fig.pts){
         const x = f.wx*z + this.cx - cam.x*z;
         const y = f.wy*z + this.cy - cam.y*z;
-        sp.push({x, y, on: f.t < Uni.progress(f.sx, f.sy)});
+        sp.push({x, y, on: f.t < p});
       }
       ctx.lineWidth = lw;
       ctx.strokeStyle = '#9fd0ff';
@@ -1022,15 +1016,15 @@ const Renderer = {
         if(a.x < -20 || a.x > w+20 || a.y < -20 || a.y > h+20) continue;
         if(b.x < -20 || b.x > w+20 || b.y < -20 || b.y > h+20) continue;
         const on = a.on && b.on;
-        ctx.globalAlpha = Math.min(1, (on ? (.09 + .30*avg) : .03) * k * pm);
+        ctx.globalAlpha = Math.min(1, (on ? (.10 + .34*p) : .03) * k * pm);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       }
       for(const f of sp){
         if(!f.on) continue;
         if(f.x < -20 || f.x > w+20 || f.y < -20 || f.y > h+20) continue;
-        ctx.globalAlpha = Math.min(1, (.28 + .45*avg) * k * pm);
+        ctx.globalAlpha = Math.min(1, (.3 + .5*p) * k * pm);
         ctx.fillStyle = '#dff0ff';
-        ctx.beginPath(); ctx.arc(f.x, f.y, Math.max(.9, 1.4*Math.sqrt(z)), 0, Math.PI*2); ctx.fill()
+        ctx.beginPath(); ctx.arc(f.x, f.y, Math.max(.9, 1.4*Math.sqrt(z)), 0, Math.PI*2); ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
@@ -1038,81 +1032,38 @@ const Renderer = {
     ctx.lineCap = 'butt';
   },
 
-  heatCells:null, heatMap:null, heatR:-1, heatAt:0,
-  heatBuild(R){
-    const G3 = 4;
-    const maxG = Math.ceil((Uni.maxR + 1) / G3);
-    const cells = [];
-    for(let gy=-maxG; gy<=maxG; gy++){
-      for(let gx=-maxG; gx<=maxG; gx++){
-        let sum = 0, n = 0, dsum = 0;
-        for(let oy=0; oy<G3; oy++) for(let ox=0; ox<G3; ox++){
-          const x = gx*G3+ox, y = gy*G3+oy;
-          if(Uni.ring(x,y) > R) continue;
-          sum += Uni.progress(x,y); dsum += Uni.deadRatio(x,y); n++;
-        }
-        if(!n) continue;
-        const p = sum / n;
-        const dpp = dsum / n;
-        if(p < .004 && dpp < .004) continue;
-        const jx = (U.hash2(gx, gy, 7) - .5) * S * 2.2;
-        const jy = (U.hash2(gx, gy, 19) - .5) * S * 2.2;
-        cells.push({gx, gy, p, dp: dpp,
-          wx: (gx*G3 + 1.5) * S + jx,
-          wy: (gy*G3 + 1.5) * S + jy,
-          gm: .8 + U.hash2(gx,gy,23) * 1.7});
-      }
-    }
-    this.heatCells = cells;
-    this.heatR = R;
-    this.heatAt = U.now();
-    this.heatMap = new Map();
-    for(const c of cells) this.heatMap.set(c.gx + ',' + c.gy, c);
-  },
-  drawHeat(ctx, R){
+  drawCellGlow(ctx, R){
     const z = this.cam.zoom, cam = this.cam;
-    const hf = this.heatFade == null ? 1 : this.heatFade;
-    const now = U.now();
-    if(!this.heatCells || this.heatR !== R || now - this.heatAt > 420) this.heatBuild(R);
-    const cells = this.heatCells, map = this.heatMap;
-    const ox = this.cx - cam.x*z, oy = this.cy - cam.y*z;
-    for(const c of cells){
-      c.px = c.wx*z + ox; c.py = c.wy*z + oy;
-      c.gs = S * 4 * z * c.gm;
-    }
+    if(z < .1) return;
+    const size = Math.max(3, S * z * .9);
+    const half = size * 2.2;
+    const left = cam.x - this.cx/z, right = cam.x + this.cx/z;
+    const top = cam.y - this.cy/z, bot = cam.y + (this.h - this.cy)/z;
+    const x0 = Math.floor(left/S) - 1, x1 = Math.ceil(right/S) + 1;
+    const y0 = Math.floor(top/S) - 1, y1 = Math.ceil(bot/S) + 1;
     ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = CFG.CHAPTERS[G.Econ.chapterIndex()].tint;
-    for(const c of cells){
-      if(c.p < .45 || c.px + c.gs < 0 || c.px - c.gs > this.w || c.py + c.gs < 0 || c.py - c.gs > this.h) continue;
-      const nb = [map.get((c.gx+1) + ',' + c.gy), map.get(c.gx + ',' + (c.gy+1))];
-      for(const b of nb){
-        if(!b || b.p < .45) continue;
-        const a = Math.min(c.p, b.p);
-        ctx.globalAlpha = Math.min(.16, a * .16) * hf;
-        ctx.lineWidth = Math.max(1, 18 * z * a);
-        ctx.beginPath(); ctx.moveTo(c.px, c.py); ctx.lineTo(b.px, b.py); ctx.stroke();
-      }
-    }
-    for(const c of cells){
-      if(c.px + c.gs < 0 || c.px - c.gs > this.w || c.py + c.gs < 0 || c.py - c.gs > this.h) continue;
-      if(c.p > .004){
-        ctx.globalAlpha = Math.min(.38, .02 + Math.pow(c.p, .62) * .46) * hf;
-        ctx.drawImage(this.sectorGlow, c.px - c.gs/2, c.py - c.gs/2, c.gs, c.gs);
-        if(c.p > .6 && this.quality >= 1){
-          ctx.globalAlpha = (c.p - .6) * .5 * hf;
-          const gs2 = c.gs * .5;
-          ctx.drawImage(this.sectorGlow, c.px - gs2/2, c.py - gs2/2, gs2, gs2);
+    for(let sy=y0; sy<=y1; sy++){
+      for(let sx=x0; sx<=x1; sx++){
+        if(Uni.ring(sx,sy) > R) continue;
+        const p = Uni.progress(sx,sy);
+        const d = Uni.deadRatio(sx,sy);
+        if(p <= .01 && d <= .01) continue;
+        const x = sx*S*z + this.cx - cam.x*z;
+        const y = sy*S*z + this.cy - cam.y*z;
+        if(x < -half || x > this.w + half || y < -half || y > this.h + half) continue;
+        if(p > .01){
+          ctx.globalAlpha = .05 + p * .26;
+          ctx.drawImage(this.sectorGlow, x - size, y - size, size*2, size*2);
         }
-      }
-      if(c.dp > .004){
-        ctx.globalAlpha = Math.min(.42, .03 + Math.pow(c.dp, .6) * .5) * hf;
-        ctx.drawImage(this.sectorGlowRed, c.px - c.gs/2, c.py - c.gs/2, c.gs, c.gs);
+        if(d > .01){
+          ctx.globalAlpha = .04 + d * .2;
+          const ds = size * 1.3;
+          ctx.drawImage(this.sectorGlowRed, x - ds, y - ds, ds*2, ds*2);
+        }
       }
     }
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
-    ctx.lineCap = 'butt';
   },
 
   drawClickMarks(ctx, z){
