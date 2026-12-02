@@ -1,5 +1,5 @@
 (function(){
-const G = window.G, CFG = G.CFG, U = G.U;
+const G = window.G, CFG = G.CFG, U = G.U, Sky = G.Sky;
 
 const Bus = {
   map:{},
@@ -8,96 +8,68 @@ const Bus = {
 };
 G.Bus = Bus;
 
-const SECTOR = 100;
-const STAR_DENSITY = 100;
-const GRID = 50;
-const HALF = GRID / 2;
-
+/* Universe = Sky 的适配层。
+ * 对外保留旧 API 的名字，内部全部走新的「稀疏树账本」。 */
 const Universe = {
-  sector: SECTOR,
-  grid: GRID,
-  maxR: HALF,
-  cache: new Map(),
-  cacheOrder: [],
+  sector: Sky.RAD,
+  grid: 0,
+  maxR: 1,
   visibleCap: 0,
   incomplete: null,
   incompleteAt: 0,
 
-  ring(x, y){ return Math.max(Math.abs(x), Math.abs(y)); },
-  inBounds(x, y){ return x >= -HALF && x < HALF && y >= -HALF && y < HALF; },
-  cap(){ return CFG.CELL_STARS; },
-  visionRing(){ return CFG.VISIONS[G.S.data.vision - 1].ring; },
-  isUnlocked(x, y){ return this.inBounds(x, y) && this.ring(x, y) <= this.visionRing(); },
-  layerOf(z){
+  get view(){ return Sky.view; },
+  get data(){ return G.S.data; },
+
+  /* ── 层 ─────────────────────────────────────────────────── */
+  layer(id){ return Sky.layerDef(id); },
+  layerOf(){ return Sky.layerDef(); },
+  layerIndex(id){ return Sky.layerIndex(id || Sky.view.layer); },
+  deeper(id){ return Sky.deeper(id); },
+  shallower(id){ return Sky.shallower(id); },
+  children(id){ return Sky.children(id); },
+
+  /* 观测深度随科技解锁：层 → 需要的视野等级 */
+  LAYER_VISION:{ cluster:1, sea:2, galaxy:4, universe:6 },
+  layerUnlocked(id){
+    return true;
+  },
+  viewLocked(){ return false; },   // 一张画布上没有「未解锁的层」了
+  nextLayerLock(){
     const L = CFG.LAYERS;
-    for(let i=0;i<L.length;i++) if(z >= L[i].z) return L[i];
-    return L[L.length-1];
+    for(let i=L.length-1;i>=0;i--){
+      if(!this.layerUnlocked(L[i].id)) return { id:L[i].id, see:L[i].see, need:this.LAYER_VISION[L[i].id] };
+    }
+    return null;
   },
-  layerAt(z){ return this.layerOf(z).id; },
-  pointUnit(){ return CFG.DOT_STARS; },
-  cellUnit(){ return CFG.CELL_STARS; },
-  galaxyUnit(){ return CFG.GALAXY_STARS; },
+
+  layerName(id){
+    const L = Sky.layerDef(id);
+    return L.see;
+  },
+  layerWho(id){
+    const L = Sky.layerDef(id);
+    return L.inWho;
+  },
   layerUnitLabel(layer){
-    const H = CFG.HIERARCHY, f = G.U.fmt;
-    if(layer.id === 'sector') return '每点 ' + f(H.starsPerDot) + ' 颗';
-    if(layer.id === 'const') return '1 格 · ' + f(H.starsPerCell) + ' 颗';
-    if(layer.id === 'galaxy') return f(H.cellsPerGalaxy) + ' 格 · ' + f(H.starsPerGalaxy);
-    return H.galaxiesPerUniverse + ' 银河 · ' + f(H.starsPerUniverse);
+    const id = (layer && layer.id) || Sky.view.layer;
+    const f = G.U.fmt;
+    if(id === 'universe') return '1 星系 = ' + f(CFG.GALAXY_STARS) + ' 颗';
+    if(id === 'galaxy')   return '1 星海 = ' + f(CFG.SEA_STARS) + ' 颗';
+    if(id === 'sea')      return '1 星团 = ' + f(CFG.STARS_PER_CLUSTER) + ' 颗';
+    return '1 光点 = 1 颗';
   },
-  key(x, y){ return x + ',' + y; },
-  get(x, y){
-    const v = G.S.data.sectors[this.key(x, y)];
-    return v == null ? 0 : v;
-  },
-  progress(x, y){
-    return U.clamp(this.get(x, y) / this.cap(x, y), 0, 1);
-  },
-  sectorAtWorld(wx, wy){
-    return { x: Math.round(wx / SECTOR), y: Math.round(wy / SECTOR) };
-  },
-  countUnlocked(){
-    const R = this.visionRing();
-    let n = 0;
-    for(let y=-HALF;y<HALF;y++) for(let x=-HALF;x<HALF;x++){
-      if(this.ring(x,y) <= R) n++;
-    }
-    return n;
-  },
-  computeVisibleCap(){
-    this.visibleCap = this.countUnlocked() * CFG.CELL_STARS;
-    return this.visibleCap;
-  },
-  rebuildIncomplete(){
-    const R = this.visionRing();
-    const out = [];
-    for(let y=-HALF;y<HALF;y++) for(let x=-HALF;x<HALF;x++){
-      if(this.ring(x,y) > R) continue;
-      if(this.get(x,y) < CFG.CELL_STARS - 1e-6) out.push({x, y, ring:this.ring(x,y), cap:CFG.CELL_STARS});
-    }
-    this.incomplete = out;
-    this.incompleteAt = U.now();
-    return out;
-  },
-  ensureIncomplete(){
-    if(!this.incomplete || U.now() - this.incompleteAt > 700 || this.incomplete.length === 0){
-      this.rebuildIncomplete();
-    }
-    return this.incomplete;
-  },
-  archivedCount(){
-    const a = G.S.data.archived || [];
-    let n = 0;
-    for(let i=0;i<a.length;i++) if(a[i]) n++;
-    return n;
+
+  /* ── 账本 ───────────────────────────────────────────────── */
+  observedTotal(){
+    const S = G.S.data;
+    const bonus = (S && S.dark && S.dark.d6) ? this.destroyedTotal() : 0;
+    return Math.min(CFG.UNIVERSE_STARS, Sky.totals().universe + bonus);
   },
   currentObserved(){
-    let total = 0;
-    const s = G.S.data.sectors;
-    for(const k in s) total += s[k];
-    return total;
-  },
-  observedTotal(){
-    return this.archivedCount() * CFG.GALAXY_STARS + this.currentObserved();
+    const S = G.S.data;
+    const bonus = (S && S.dark && S.dark.d6) ? this.destroyedTotal() : 0;
+    return Math.min(CFG.GALAXY_STARS, Sky.galaxyTotal() + bonus);
   },
   syncObserved(){
     const S = G.S.data;
@@ -108,452 +80,242 @@ const Universe = {
     S.observed = t;
     return t;
   },
-  galaxyProgress(){
-    return U.clamp(this.currentObserved() / CFG.GALAXY_STARS, 0, 1);
-  },
-  galaxyFull(){
-    return this.currentObserved() >= CFG.GALAXY_STARS - 1e-6;
-  },
-  galaxyIndex(){ return U.clamp(G.S.data.galaxy|0 || 1, 1, CFG.HIERARCHY.galaxiesPerUniverse); },
+  archivedCount(){ return Sky.archivedCount(); },
+  galaxyIndex(){ return Sky.galaxyIndex(); },
+  galaxyProgress(){ return Sky.galaxyProgress(); },
+  galaxyProgressAt(g){ return Sky.galaxyProgressAt(g); },
+  galaxyFull(){ return Sky.galaxyRemain() <= 0; },
+  galaxyRemain(){ return Sky.galaxyRemain(); },
+  seaRemain(s){ return Sky.seaRemain(s); },
+  starsLeft(){ return CFG.GALAXY_STARS - Sky.galaxyTotal(); },
 
-  generate(x, y){
-    const k = this.key(x, y);
-    let arr = this.cache.get(k);
-    if(arr) return arr;
-    const ring = this.ring(x, y);
-    const n = STAR_DENSITY;
-    const rng = U.mulberry32((x * 73856093 ^ y * 19349663 ^ 0x9e3779b9) | 0);
-    const clusters = 2 + Math.floor(rng() * 3);
-    const cs = [];
-    for(let c=0;c<clusters;c++){
-      cs.push({x:(rng()-.5)*SECTOR*.82, y:(rng()-.5)*SECTOR*.82, s:SECTOR*(.10+rng()*.26), w:.5+rng()});
+  visionFrac(){ return Sky.visionFrac(); },
+  progress(i){ return Sky.childProgress(i); },
+  childProgress(i){ return Sky.childProgress(i); },
+  clusterProgress(s,c){ return Sky.clusterProgress(s,c); },
+  seaProgress(s){ return Sky.seaProgress(s); },
+  childRemain(i){ return Sky.childRemain(i); },
+  stars(sea, cluster){ return Sky.stars(sea, cluster); },
+  litStars(sea, cluster){ return Sky.litStars(sea, cluster); },
+
+  countUnlocked(){ return CFG.CLUSTERS_PER_SEA; },
+
+  /* 视野里一次最多能看见多少颗（决定 clickPct 这类"按可见量"的系数） */
+  computeVisibleCap(){
+    const reach = Sky.reachRadius();
+    const cells = Math.max(1, Math.PI * (reach / (G.World ? G.World.CELL_C : 2222)) ** 2);
+    this.visibleCap = Math.min(CFG.CLUSTERS_PER_SEA, cells) * CFG.STARS_PER_CLUSTER;
+    return this.visibleCap;
+  },
+
+  /* 离点击点最近的一颗星（"红矮星 ×5"这种浮动提示用） */
+  nearestStar(wx, wy, maxDist){
+    const loc = G.World.locate(wx, wy);
+    if(!loc.liveGalaxy) return null;
+    const arr = Sky.stars(loc.si, loc.ci);
+    let best = -1, bd = (maxDist == null ? 1e9 : maxDist) ** 2;
+    for(let i=0;i<arr.length;i++){
+      const dx = loc.cx + arr[i].x - wx, dy = loc.cy + arr[i].y - wy;
+      const d = dx*dx + dy*dy;
+      if(d < bd){ bd = d; best = i; }
     }
-    const types = CFG.STAR_TYPES;
-    const weighted = [];
-    types.forEach(t=>{ weighted.push(t); });
-    arr = new Array(n);
-    for(let i=0;i<n;i++){
-      const useCluster = rng() < .72;
-      let lx, ly;
-      if(useCluster){
-        const c = cs[Math.floor(rng()*cs.length)];
-        const ang = rng()*Math.PI*2;
-        const rad = Math.pow(rng(), 1.9) * c.s * 2.6;
-        lx = c.x + Math.cos(ang)*rad;
-        ly = c.y + Math.sin(ang)*rad;
-        if(Math.abs(lx) > SECTOR*.5 || Math.abs(ly) > SECTOR*.5){
-          lx = (rng()-.5)*SECTOR*.92; ly = (rng()-.5)*SECTOR*.92;
-        }
-      } else {
-        lx = (rng()-.5)*SECTOR*.94;
-        ly = (rng()-.5)*SECTOR*.94;
+    if(best < 0) return null;
+    const st = arr[best];
+    return { i:best, star:{ wx:loc.cx + st.x, wy:loc.cy + st.y, type:st.type }, dist:Math.sqrt(bd) };
+  },
+
+  /* 观测点附近一颗已经点亮的星（用于"看哪儿"的视觉锚点） */
+  randomLitStar(cx, cy, spread){
+    const loc = G.World.locate(cx || 0, cy || 0);
+    if(!loc.liveGalaxy) return null;
+    const arr = Sky.stars(loc.si, loc.ci);
+    const indices = arr.map((_,i)=>i).filter(i=>Sky.starLit(loc.si,loc.ci,i));
+    if(!indices.length) return null;
+    const st = arr[indices[(Math.random() * indices.length) | 0]];
+    return { x:loc.cx + st.x, y:loc.cy + st.y };
+  },
+
+  /* 本星海里还没满的星团。用来判"这一片星海是不是都记录完了" */
+  ensureIncomplete(){
+    if(!this.incomplete || U.now() - this.incompleteAt > 500){
+      const sea = Sky.view.sea | 0;
+      const out = [];
+      for(let i=0;i<CFG.CLUSTERS_PER_SEA;i++){
+        if(Sky.clusterProgress(sea, i) < 1 - 1e-9) out.push(i);
       }
-      let r = rng(), ti = 0, acc = 0;
-      for(let t=0;t<types.length;t++){ acc += types[t].w; if(r <= acc){ ti = t; break; } }
-      arr[i] = {
-        wx: x*SECTOR + lx,
-        wy: y*SECTOR + ly,
-        type: ti,
-        t: (i + rng()*.85) / n,
-        sz: .78 + rng()*.5,
-        ph: rng()*Math.PI*2
-      };
+      this.incomplete = out;
+      this.incompleteAt = U.now();
     }
-    arr.sort((a,b)=>a.t-b.t);
-    const cl = G.S.data.clickLit && G.S.data.clickLit[k];
-    if(cl && cl.length){
-      for(let n2=0;n2<cl.length;n2++){
-        const i2 = cl[n2];
-        if(arr[i2]) arr[i2].t = Math.min(arr[i2].t, 1e-4);
+    return this.incomplete;
+  },
+  rebuildIncomplete(){ this.incomplete = null; return this.ensureIncomplete(); },
+
+  /* 记录：唯一入口。返回 hits，供视觉层使用 */
+  record(wx, wy, amount, opts){
+    const before = this.observedTotal();
+    const res = Sky.recordNear(wx, wy, amount, opts);
+    if(res.added > 0){
+      this.syncObserved();
+      if(G.Econ) G.Econ.noteObserved();
+      res.completions = this.afterRecord();
+      if(Sky.galaxyRemain() <= 0) Bus.emit('galaxyFull');
+    }
+    res.before = before;
+    return res;
+  },
+
+  /* 完成度只用于纪录与反馈；研究改由历史登记里程碑发放 */
+  afterRecord(){
+    const S = this.data;
+    const paid = S.completion || (S.completion = {clusters:{}, seas:{}});
+    const before = paid.count || 0;
+    let clusters = 0, seas = 0, last = null;
+    for(const key in S.nodes){
+      const [sea, cluster] = key.split(':').map(Number);
+      if(paid.seas[sea] || paid.clusters[key] || S.nodes[key] < CFG.STARS_PER_CLUSTER) continue;
+      paid.clusters[key] = true; clusters++;
+      last = {sea, cluster};
+    }
+    for(let sea=0;sea<CFG.SEAS_PER_GALAXY;sea++){
+      if(paid.seas[sea] || Sky.seaRemain(sea) > 0) continue;
+      let credited = 0;
+      for(const key in paid.clusters){
+        if(+key.split(':')[0] !== sea) continue;
+        credited++; delete paid.clusters[key];
       }
+      clusters += CFG.CLUSTERS_PER_SEA - credited;
+      paid.seas[sea] = true; seas++;
     }
-    const cd = G.S.data.clickDead && G.S.data.clickDead[k];
-    if(cd && cd.length){
-      for(let n2=0;n2<cd.length;n2++){
-        const i2 = cd[n2];
-        if(arr[i2]) arr[i2].dead = true;
-      }
+    paid.count = before + clusters;
+    if(clusters){
+      const p = last ? G.World.clusterPos(last.sea, last.cluster) : Sky.observer;
+      Bus.emit(seas ? 'seaComplete' : 'clusterComplete', {count:clusters, seas, x:p.x, y:p.y});
     }
-    this.cache.set(k, arr);
-    this.cacheOrder.push(k);
-    if(this.cacheOrder.length > 900){
-      const old = this.cacheOrder.shift();
-      if(old !== k) this.cache.delete(old);
-    }
-    return arr;
+    return {clusters, seas, research:0};
   },
 
-  observeAt(x, y, amount){
-    if(!this.isUnlocked(x,y)) return {added:0, completed:false, overflow:amount};
-    const S = G.S.data, k = this.key(x,y), cap = this.cap(x,y);
-    let cur = S.sectors[k] || 0;
-    if(cur >= cap) return {added:0, completed:false, capped:true, overflow:amount};
-    const added = Math.min(amount, cap - cur);
-    cur += added;
-    S.sectors[k] = cur;
-    this.syncObserved();
-    let completed = false;
-    if(cur >= cap - 1e-6){
-      S.sectors[k] = cap;
-      completed = true;
-      const r = CFG.sectorResearch(this.ring(x,y));
-      S.research += r;
-      S.stats.researchEarned += r;
-      Bus.emit('sectorComplete', {x, y, research:r, ring:this.ring(x,y)});
-      this.incomplete = null;
-    }
-    return {added, completed, overflow: Math.max(0, amount - added)};
+  /* 兼容旧调用：observeAt 等 */
+  observeAt(x, y, amount){ return this.record(x, y, amount); },
+  observeConstellation(x, y, amount){ return this.record(x, y, amount); },
+  observeArea(x, y, amount){ return this.record(x, y, amount); },
+  lightNear(){ return []; },
+
+  /* 被动产出：往镜头附近的子单元落 */
+  allocate(dps, dt, cx, cy){
+    if(dps <= 0 || dt <= 0) return { added:0, overflow:0, completions:[] };
+    const S = this.data;
+    const budget = dps * dt + (S.passiveCarry || 0);
+    const amount = Math.floor(budget + 1e-9);
+    S.passiveCarry = Math.max(0, budget - amount);
+    if(!amount) return {added:0, overflow:0, completions:[]};
+    let p = {x:cx || 0, y:cy || 0};
+    if(!G.World.locate(p.x,p.y).liveGalaxy) p = G.World.clusterPos(0,0);
+    const res = this.record(p.x, p.y, amount, {child:true, passive:true});
+    return {added:res.added, overflow:res.overflow || 0, completions:[], hits:res.hits};
+  },
+  deepestUnlocked(){
+    const L = CFG.LAYERS;
+    for(let i=L.length-1;i>=0;i--) if(this.layerUnlocked(L[i].id)) return L[i].id;
+    return 'cluster';
   },
 
-  observeConstellation(sx, sy, amount){
-    const bx = Math.floor(sx / 3), by = Math.floor(sy / 4);
-    const list = [];
-    let totalRoom = 0;
-    for(let j=0;j<4;j++) for(let i=0;i<3;i++){
-      const x = bx*3 + i, y = by*4 + j;
-      if(!this.isUnlocked(x, y)) continue;
-      const room = this.cap(x, y) - this.get(x, y);
-      if(room <= 1e-6) continue;
-      list.push({x, y, room});
-      totalRoom += room;
-    }
-    if(!list.length) return {added:0, overflow:amount, completions:[], capped:true, sector:{x:sx, y:sy}, constX:bx, constY:by};
-    const use = Math.min(amount, totalRoom);
-    let left = use, added = 0;
-    const completions = [];
-    for(let k=0;k<list.length;k++){
-      const it = list[k];
-      const share = k === list.length - 1 ? left : use * (it.room / totalRoom);
-      const r = this.observeAt(it.x, it.y, Math.min(share, it.room));
-      added += r.added;
-      left -= r.added;
-      if(r.completed) completions.push({x:it.x, y:it.y});
-      if(left <= 0) break;
-    }
-    return {added, overflow:Math.max(0, amount - added), completions, sector:{x:sx, y:sy}, constX:bx, constY:by};
-  },
-
-  observeArea(cx, cy, amount, r){
-    r = r == null ? 1 : r;
-    const list = [];
-    let totalRoom = 0;
-    for(let y=cy-r;y<=cy+r;y++) for(let x=cx-r;x<=cx+r;x++){
-      if(!this.isUnlocked(x, y)) continue;
-      const room = this.cap(x, y) - this.get(x, y);
-      if(room <= 1e-6) continue;
-      list.push({x, y, room});
-      totalRoom += room;
-    }
-    if(!list.length) return {added:0, overflow:amount, completions:[], capped:true};
-    const use = Math.min(amount, totalRoom);
-    let left = use, added = 0;
-    const completions = [];
-    for(let k=0;k<list.length;k++){
-      const it = list[k];
-      const share = k === list.length - 1 ? left : use * (it.room / totalRoom);
-      const res = this.observeAt(it.x, it.y, Math.min(share, it.room));
-      added += res.added;
-      left -= res.added;
-      if(res.completed) completions.push({x:it.x, y:it.y});
-      if(left <= 0) break;
-    }
-    return {added, overflow:Math.max(0, amount - added), completions};
-  },
-
-  lightNear(wx, wy, count, radius, minD, target, widen){
-    if(count <= 0) return [];
-    const S = G.S.data;
-    S.clickLit = S.clickLit || {};
-    minD = minD || 0;
-    target = target || 0;
-    const c = this.sectorAtWorld(wx, wy);
-    const collect = (r)=>{
-      const cands = [];
-      for(let oy=-1;oy<=1;oy++) for(let ox=-1;ox<=1;ox++){
-        const x = c.x+ox, y = c.y+oy;
-        if(!this.isUnlocked(x,y)) continue;
-        const p = this.progress(x,y);
-        if(p <= 1e-9) continue;
-        const arr = this.generate(x,y);
-        for(let i=0;i<arr.length;i++){
-          const st = arr[i];
-          if(st.dead) continue;
-          if(st.t < p) continue;
-          const d = Math.hypot(st.wx-wx, st.wy-wy);
-          if(d > r || d < minD) continue;
-          cands.push({x, y, i, st, d, p});
-        }
-      }
-      return cands;
-    };
-    let cands = collect(radius);
-    if(!cands.length && widen !== false){
-      cands = collect(radius*1.9);
-      if(!cands.length) cands = collect(radius*3.2);
-    }
-    if(!cands.length) return [];
-    if(target > 0) cands.sort((a,b)=>Math.abs(a.d-target)-Math.abs(b.d-target));
-    else cands.sort((a,b)=>a.d-b.d);
-    const picked = [];
-    for(const cd of cands){
-      if(picked.length >= count) break;
-      const ang = Math.atan2(cd.st.wy-wy, cd.st.wx-wx);
-      let ok = true;
-      for(let q=0;q<picked.length;q++){
-        let dd = Math.abs(ang - picked[q].ang);
-        if(dd > Math.PI) dd = Math.PI*2 - dd;
-        if(dd < .5){ ok = false; break; }
-      }
-      if(!ok) continue;
-      cd.ang = ang;
-      picked.push(cd);
-    }
-    for(const cd of cands){
-      if(picked.length >= count) break;
-      if(picked.indexOf(cd) < 0) picked.push(cd);
-    }
-    const out = [];
-    for(let k=0;k<picked.length;k++){
-      const cd = picked[k];
-      cd.st.t = Math.min(cd.st.t, Math.max(1e-9, cd.p * .97));
-      cd.st.fx = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 700;
-      const key = this.key(cd.x, cd.y);
-      let list = S.clickLit[key];
-      if(!list){ list = S.clickLit[key] = []; }
-      if(list.length < 24 && list.indexOf(cd.i) < 0) list.push(cd.i);
-      out.push({x:cd.st.wx, y:cd.st.wy, type:cd.st.type, d:cd.d});
-    }
-    const keys = Object.keys(S.clickLit);
-    if(keys.length > 500) delete S.clickLit[keys[0]];
-    return out;
-  },
-
-  getD(x, y){
-    const v = G.S.data.sectorsD[this.key(x, y)];
-    return v == null ? 0 : v;
-  },
+  /* ── 熄灭（暗科技） ─────────────────────────────────────── */
   destroyedTotal(){
-    const s = G.S.data.sectorsD;
+    const d = G.S.data.dead || {};
     let t = 0;
-    for(const k in s) t += s[k];
+    for(const k in d) t += d[k] | 0;
     return t;
   },
   destroyedRatio(){
-    return this.visibleCap > 0 ? U.clamp(this.destroyedTotal() / this.visibleCap, 0, 1) : 0;
+    const alive = this.currentObserved();
+    const dead = this.destroyedTotal();
+    return U.clamp(dead / Math.max(1e-9, alive + dead), 0, 1);
   },
-  deadRatio(x, y){
-    return U.clamp(this.getD(x, y) / this.cap(x, y), 0, 1);
+  deadRatio(i){
+    const S = G.S.data;
+    const v = Sky.view, L = Sky.layerDef();
+    if(L.id === 'sea') return U.clamp(((S.dead||{})[v.sea + ':' + i] | 0) / CFG.STARS_PER_CLUSTER, 0, 1);
+    if(L.id === 'galaxy'){
+      let t = 0;
+      const d = S.dead || {};
+      const pre = i + ':';
+      for(const k in d) if(k.slice(0, k.indexOf(':')) === String(i)) t += d[k] | 0;
+      return U.clamp(t / CFG.SEA_STARS, 0, 1);
+    }
+    if(L.id === 'cluster') return U.clamp(((S.dead||{})[v.sea + ':' + v.cluster] | 0) / CFG.STARS_PER_CLUSTER, 0, 1);
+    return 0;
   },
-
-  extinguishAt(x, y, amount){
-    if(!this.isUnlocked(x,y)) return 0;
-    const S = G.S.data, k = this.key(x,y), cap = this.cap(x,y);
-    const o = this.get(x,y), d = this.getD(x,y);
-    const room = Math.max(0, cap - d);
-    const added = Math.min(amount, room, o);
-    if(added <= 0) return 0;
-    S.sectors[k] = o - added;
-    S.sectorsD[k] = d + added;
+  extinguishAt(sea, cluster, amount){
+    const S = G.S.data;
+    if(amount <= 0) return 0;
+    Sky.materialize(sea, cluster);
+    const take = Math.min(Math.floor(amount), Sky.clusterOwn(sea, cluster));
+    if(take <= 0) return 0;
+    const key = sea + ':' + cluster;
+    S.dead = S.dead || {};
+    S.dead[key] = (S.dead[key] | 0) + take;
+    let left = take;
+    for(let i=CFG.STARS_PER_CLUSTER-1;i>=0 && left>0;i--){
+      if(Sky.starLit(sea,cluster,i) && Sky.unmarkStar(sea,cluster,i)) left--;
+    }
     this.syncObserved();
-    return added;
+    return take;
   },
-
-  extinguishNear(wx, wy, count, radius, minD, target){
-    if(count <= 0) return [];
-    const S = G.S.data;
-    S.clickDead = S.clickDead || {};
-    minD = minD || 0;
-    target = target || 0;
-    const c = this.sectorAtWorld(wx, wy);
-    const cands = [];
-    for(let oy=-1;oy<=1;oy++) for(let ox=-1;ox<=1;ox++){
-      const x = c.x+ox, y = c.y+oy;
-      if(!this.isUnlocked(x,y)) continue;
-      const p = this.progress(x,y);
-      if(p <= 1e-9) continue;
-      const arr = this.generate(x,y);
-      for(let i=0;i<arr.length;i++){
-        const st = arr[i];
-        if(st.dead) continue;
-        if(st.t >= p) continue;
-        const d = Math.hypot(st.wx-wx, st.wy-wy);
-        if(d > radius || d < minD) continue;
-        cands.push({x, y, i, st, d, p});
-      }
-    }
-    if(!cands.length) return [];
-    if(target > 0) cands.sort((a,b)=>Math.abs(a.d-target)-Math.abs(b.d-target));
-    else cands.sort((a,b)=>a.d-b.d);
-    const out = [];
-    for(let k=0;k<cands.length && out.length<count;k++){
-      const cd = cands[k];
-      cd.st.dead = true;
-      cd.st.fx = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 700;
-      const key = this.key(cd.x, cd.y);
-      let list = S.clickDead[key];
-      if(!list){ list = S.clickDead[key] = []; }
-      if(list.length < 30 && list.indexOf(cd.i) < 0) list.push(cd.i);
-      out.push({x:cd.st.wx, y:cd.st.wy, type:cd.st.type, d:cd.d});
-    }
-    const keys = Object.keys(S.clickDead);
-    if(keys.length > 500) delete S.clickDead[keys[0]];
-    return out;
-  },
-
-  reviveAll(){
-    const S = G.S.data;
-    let restored = 0;
-    for(const k in S.sectorsD){
-      const v = S.sectorsD[k] || 0;
-      if(!v) continue;
-      const parts = k.split(',');
-      const x = +parts[0], y = +parts[1];
-      const cap = this.cap(x, y);
-      const o = S.sectors[k] || 0;
-      const give = Math.min(v, cap - o);
-      if(give > 0){
-        S.sectors[k] = o + give;
-        restored += give;
-      }
-      delete S.sectorsD[k];
-    }
-    S.clickDead = {};
-    this.syncObserved();
-    this.cache.clear();
-    this.cacheOrder.length = 0;
-    return restored;
-  },
-
-  reviveSome(amount){
-    const S = G.S.data;
-    let left = amount, back = 0;
-    for(const k in S.sectorsD){
+  extinguishNear(wx, wy, amount){
+    const W = G.World;
+    const loc = W.locate(wx, wy);
+    if(!loc.liveGalaxy) return [];
+    const hits = [];
+    let left = amount;
+    const list = Sky.orderedClusters(loc.si, loc.sx, loc.sy, wx - loc.sx, wy - loc.sy, -1);
+    for(const i of list){
       if(left <= 0) break;
-      const v = S.sectorsD[k] || 0;
-      if(!v) continue;
-      const parts = k.split(',');
-      const x = +parts[0], y = +parts[1];
-      const give = Math.min(v, left);
-      S.sectorsD[k] = v - give;
-      if(S.sectorsD[k] <= 0) delete S.sectorsD[k];
-      S.sectors[k] = (S.sectors[k] || 0) + give;
-      left -= give; back += give;
+      if(Sky.clusterStars(loc.si, i) <= 0) continue;
+      const got = this.extinguishAt(loc.si, i, left);
+      if(got > 0){
+        const p = W.clusterPos(loc.si, i);
+        hits.push({ i, x:p.x, y:p.y, d:got, type:i % CFG.STAR_TYPES.length });
+        left -= got;
+      }
     }
-    this.syncObserved();
-    this.cache.clear();
-    this.cacheOrder.length = 0;
+    return hits;
+  },
+  reviveAll(){ return this.reviveSome(this.destroyedTotal()); },
+  reviveSome(amount){
+    const S = G.S.data, d = S.dead || {};
+    let left = Math.max(0,Math.floor(amount)), back = 0;
+    for(const k in d){
+      if(left <= 0) break;
+      const [sea, cluster] = k.split(':').map(Number);
+      const take = Sky.addCluster(sea,cluster,Math.min(d[k],left));
+      d[k] -= take;
+      if(d[k] <= 0) delete d[k];
+      back += take; left -= take;
+    }
+    if(back > 0) this.syncObserved();
     return back;
   },
 
-  starThreshold(x, y, i){
-    return this.generate(x,y)[i] ? this.generate(x,y)[i].t : 1;
-  },
-  litCount(x, y){
-    const arr = this.generate(x,y);
-    const p = this.progress(x,y);
-    if(p >= 1) return arr.length;
-    return Math.ceil(p * arr.length);
-  },
-
-  allocate(dps, dt, cx, cy){
-    if(dps <= 0 || dt <= 0) return {added:0, overflow:0, completions:[]};
-    let budget = dps * dt;
-    const wanted = budget;
-    const cands = this.ensureIncomplete();
-    const cc = this.sectorAtWorld(cx, cy);
-    const picked = [];
-    let radius = 5;
-    while(picked.length < 7 && radius <= 30){
-      picked.length = 0;
-      for(let i=0;i<cands.length;i++){
-        const c = cands[i];
-        if(Math.abs(c.x - cc.x) <= radius && Math.abs(c.y - cc.y) <= radius) picked.push(c);
-      }
-      radius += 3;
-    }
-    if(picked.length === 0){
-      for(let i=0;i<cands.length && i<8;i++) picked.push(cands[i]);
-    }
-    let wsum = 0;
-    const ws = [];
-    for(let i=0;i<picked.length;i++){
-      const d = Math.hypot(picked[i].x - cc.x, picked[i].y - cc.y);
-      const w = 1 / (1 + d * d * .55);
-      ws.push(w); wsum += w;
-    }
-    const completions = [];
-    let addedTotal = 0;
-    for(let i=0;i<picked.length;i++){
-      const share = budget * (ws[i]/wsum);
-      const res = this.observeAt(picked[i].x, picked[i].y, share);
-      addedTotal += res.added;
-      if(res.completed) completions.push(res);
-    }
-    if(addedTotal < budget * .02 && cands.length === 0){ /* all full */ }
-    return {added:addedTotal, overflow: Math.max(0, wanted - addedTotal), completions};
-  },
-
-  nearestStar(wx, wy, maxDist){
-    const c = this.sectorAtWorld(wx, wy);
-    let best = null, bd = maxDist || 26;
-    for(let oy=-1;oy<=1;oy++) for(let ox=-1;ox<=1;ox++){
-      const sx = c.x+ox, sy = c.y+oy;
-      if(!this.isUnlocked(sx,sy)) continue;
-      const arr = this.generate(sx,sy);
-      for(let i=0;i<arr.length;i++){
-        const st = arr[i];
-        const d = Math.hypot(st.wx - wx, st.wy - wy);
-        if(d < bd){ bd = d; best = {sx, sy, i, star:st, dist:d}; }
-      }
-    }
-    return best;
-  },
-
-  randomLitStar(cx, cy, spread){
-    spread = spread || 2;
-    const c = this.sectorAtWorld(cx, cy);
-    const pool = [];
-    for(let oy=-spread;oy<=spread;oy++) for(let ox=-spread;ox<=spread;ox++){
-      const x=c.x+ox, y=c.y+oy;
-      if(!this.isUnlocked(x,y)) continue;
-      const p = this.progress(x,y);
-      if(p <= 0.02) continue;
-      pool.push({x,y,p});
-    }
-    if(!pool.length) return null;
-    const pick = pool[Math.floor(Math.random()*pool.length)];
-    const arr = this.generate(pick.x, pick.y);
-    const maxI = Math.max(1, Math.floor(pick.p * arr.length));
-    const st = arr[Math.floor(Math.random()*maxI)];
-    return {x:st.wx, y:st.wy, star:st, ring:this.ring(pick.x,pick.y)};
-  },
+  /* ── 星系 / 存档 ────────────────────────────────────────── */
+  visionRing(){ return Sky.visionFrac(); },
+  ring(x, y){ return 0; },
+  cap(){ return CFG.STARS_PER_CLUSTER; },
+  get(i){ return Sky.childProgress(i) * CFG.STARS_PER_CLUSTER; },
+  key(x, y){ return x + ',' + y; },
+  sectorAtWorld(wx, wy){ return { x: Sky.nearest(wx, wy, 1e9), y:0 }; },
 
   archiveGalaxy(){
-    const S = G.S.data, H = CFG.HIERARCHY;
-    S.archived = S.archived || [];
-    const i = this.galaxyIndex() - 1;
-    S.archived[i] = true;
-    S.galaxy = Math.min(H.galaxiesPerUniverse, i + 2);
-    S.sectors = {};
-    S.sectorsD = {};
-    S.clickLit = {};
-    S.clickDead = {};
-    this.cache.clear();
-    this.cacheOrder.length = 0;
+    Sky.archiveGalaxy();
     this.incomplete = null;
-    this.syncObserved();
     this.computeVisibleCap();
-    this.rebuildIncomplete();
-    return S.galaxy;
+    this.syncObserved();
+    return G.S.data.galaxy;
   },
-
   resetRun(){
     const S = G.S.data;
     S.dust = 0;
     S.research = 0;
-    S.sectors = {};
-    S.sectorsD = {};
-    S.clickDead = {};
+    S.dead = {};
     S.darkMatter = 0;
     S.warnStage = 0;
     S.vision = 1;
@@ -565,10 +327,15 @@ const Universe = {
     S.buffs = [];
     S.combo = 0;
     S.comboT = 0;
-    this.cache.clear(); this.cacheOrder.length = 0;
+    S.dead = {};
+    Sky.resetGalaxy();
+    Sky.view.sea = 0;
+    Sky.view.cluster = 0;
+    Sky._layout.clear();
     this.computeVisibleCap();
-    this.rebuildIncomplete();
-  }
+    this.syncObserved();
+  },
+  enterGalaxy(){ Sky.enterGalaxy(); this.incomplete = null; }
 };
 
 G.Universe = Universe;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
 <title>观星者纪元 · Stargazer Epoch</title>
-<link rel="stylesheet" href="css/style.css?v=20261026-9">
+<link rel="stylesheet" href="css/style.css?v=20261201-01">
 </head>
 <body>
 <div id="app">
@@ -16,7 +16,7 @@
     <button id="btn-menu" class="icon-btn" aria-label="菜单">☰</button>
     <div id="chapter-wrap">
       <div id="chapter-sub">全天星表计划</div>
-      <div id="chapter">第一章 · 回声</div>
+      <div id="chapter">第一章 · 开站</div>
     </div>
     <button id="btn-sound" class="icon-btn" aria-label="声音">♪</button>
   </header>
@@ -31,20 +31,27 @@
         <span class="dot"></span><span id="rate">0</span><span class="rate-unit">/秒</span>
       </div>
     </div>
-    <div class="bar"><i id="barfill"></i><b id="bar-shine"></b></div>
+    <div class="bar-row">
+      <div class="bar"><i id="barfill"></i><b id="bar-shine"></b></div>
+      <span id="progress-label">0%</span>
+    </div>
     <div class="hud-sub">
       <span id="vision">视野 I · 邻域</span>
       <span id="layer-line" class="layer-line">
         <b id="layer-name">星区</b>
         <span id="layer-unit">1 点 ≈ 1 颗</span>
+        <span id="grain" class="grain"></span>
         <em id="combo-chip" style="display:none">连击 ×1</em>
       </span>
-      <span id="progress-label">0%</span>
     </div>
     <div id="wallet" class="wallet">
       <div class="w" data-tab="buildings"><i>✦</i><span>星尘</span><b id="dust">0</b><em id="dust-rate">+0/秒</em></div>
       <div class="w" data-tab="tech"><i>◈</i><span>研究</span><b id="research">0</b></div>
     </div>
+    <button id="observation" class="observation" type="button">
+      <strong id="observation-title">观测发现</strong>
+      <span id="observation-detail">暂无新记录</span>
+    </button>
     <div id="mv-line" class="mv-line" style="display:none">
       <span id="mv-count">宇宙 0 / 10</span>
       <span id="mv-mod" class="mod"></span>
@@ -54,17 +61,20 @@
   <div id="buffbar"></div>
   <div id="toasts"></div>
 
-
-  <div id="minimap"><canvas id="minimap-canvas" width="132" height="132"></canvas><i id="minimap-ring"></i></div>
+  <aside id="cam-dock" aria-label="视角控制">
+    <button id="btn-zoom-in" class="cam-btn" type="button" title="推近视角" aria-label="推近">＋</button>
+    <button id="btn-zoom-home" class="cam-btn" type="button" title="回到当前星团" aria-label="回中">⌖</button>
+    <button id="btn-zoom-out" class="cam-btn" type="button" title="拉远视角" aria-label="拉远">－</button>
+  </aside>
 
   <section id="sheet" class="collapsed">
-    <div id="sheet-handle"><i></i></div>
+    <div id="sheet-handle" title="点击或拖动展开/收起"><i></i></div>
     <nav id="tabs">
-      <button class="tab active" data-tab="buildings"><span class="tico">⌬</span><em>设施</em></button>
-      <button class="tab" data-tab="upgrades"><span class="tico">✦</span><em>升级</em></button>
-      <button class="tab" data-tab="tech"><span class="tico">◈</span><em>科技</em></button>
-      <button class="tab" data-tab="mega"><span class="tico">⬡</span><em>巨构</em></button>
-      <button class="tab" data-tab="archive"><span class="tico">▤</span><em>档案</em></button>
+      <button class="tab active" data-tab="buildings"><span class="tico">⌬</span><em>设施</em><i class="badge"></i></button>
+      <button class="tab" data-tab="upgrades"><span class="tico">✦</span><em>升级</em><i class="badge"></i></button>
+      <button class="tab" data-tab="tech"><span class="tico">◈</span><em>科技</em><i class="badge"></i></button>
+      <button class="tab" data-tab="mega"><span class="tico">⬢</span><em>巨构</em><i class="badge"></i></button>
+      <button class="tab" data-tab="archive"><span class="tico">▤</span><em>档案</em><i class="badge"></i></button>
     </nav>
     <div id="tab-body"></div>
   </section>
@@ -73,14 +83,17 @@
   <div id="cinema"></div>
   <div id="flash"></div>
 </div>
-<script src="js/util.js?v=20261026-9"></script>
-<script src="js/config.js?v=20261026-9"></script>
-<script src="js/state.js?v=20261026-9"></script>
-<script src="js/universe.js?v=20261026-9"></script>
-<script src="js/economy.js?v=20261026-9"></script>
-<script src="js/audio.js?v=20261026-9"></script>
-<script src="js/render.js?v=20261026-9"></script>
-<script src="js/ui.js?v=20261026-9"></script>
-<script src="js/game.js?v=20261026-9"></script>
+<script src="js/util.js?v=20261201-01"></script>
+<script src="js/config.js?v=20261201-01"></script>
+<script src="js/state.js?v=20261201-01"></script>
+<script src="js/world.js?v=20261201-01"></script>
+<script src="js/sky.js?v=20261201-01"></script>
+<script src="js/universe.js?v=20261201-01"></script>
+<script src="js/economy.js?v=20261201-01"></script>
+<script src="js/observatory.js?v=20261201-01"></script>
+<script src="js/audio.js?v=20261201-01"></script>
+<script src="js/render.js?v=20261201-01"></script>
+<script src="js/ui.js?v=20261201-01"></script>
+<script src="js/game.js?v=20261201-01"></script>
 </body>
 </html>

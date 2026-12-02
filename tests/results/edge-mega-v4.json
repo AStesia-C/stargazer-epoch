@@ -1,0 +1,590 @@
+{
+  "version": "20261114-17",
+  "results": [
+    {
+      "label": "portrait",
+      "width": 500,
+      "height": 900,
+      "checks": [
+        {
+          "name": "old save removed ",
+          "pass": true
+        },
+        {
+          "name": "old save removed _backup",
+          "pass": true
+        },
+        {
+          "name": "old save removed _pre_tech_v2",
+          "pass": true
+        },
+        {
+          "name": "unrelated storage preserved",
+          "pass": true
+        },
+        {
+          "name": "old progress cleared",
+          "pass": true
+        },
+        {
+          "name": "six construction cards",
+          "pass": true
+        },
+        {
+          "name": "locked card states missing research",
+          "pass": true
+        },
+        {
+          "name": "unaffordable construction disabled",
+          "pass": true
+        },
+        {
+          "name": "build enabled m1",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m1",
+          "pass": true
+        },
+        {
+          "name": "build enabled m2",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m2",
+          "pass": true
+        },
+        {
+          "name": "build enabled m3",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m3",
+          "pass": true
+        },
+        {
+          "name": "build enabled m4",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m4",
+          "pass": true
+        },
+        {
+          "name": "build enabled m5",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m5",
+          "pass": true
+        },
+        {
+          "name": "build enabled m6",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m6",
+          "pass": true
+        },
+        {
+          "name": "six marked structures",
+          "pass": true
+        },
+        {
+          "name": "facilities x70; click base unchanged",
+          "pass": true
+        },
+        {
+          "name": "built cards show status",
+          "pass": true
+        },
+        {
+          "name": "locate centers real anchor",
+          "pass": true
+        },
+        {
+          "name": "locate reveals the map",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m1",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m2",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m3",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m4",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m5",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m6",
+          "pass": true
+        },
+        {
+          "name": "six distinct structure shapes",
+          "pass": true
+        },
+        {
+          "name": "drawing preserves ledger",
+          "pass": true
+        },
+        {
+          "name": "v4 save succeeds",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "cards fit available width",
+          "pass": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "pass": true
+        },
+        {
+          "name": "old save removed ",
+          "pass": true
+        },
+        {
+          "name": "old save removed _backup",
+          "pass": true
+        },
+        {
+          "name": "old save removed _pre_tech_v2",
+          "pass": true
+        },
+        {
+          "name": "unrelated storage preserved",
+          "pass": true
+        },
+        {
+          "name": "v4 survives cold boot",
+          "pass": true
+        },
+        {
+          "name": "six structures and anchors survive",
+          "pass": true
+        },
+        {
+          "name": "multiplier survives without legacy effects",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "cards fit available width",
+          "pass": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "label": "desktop",
+      "width": 1280,
+      "height": 900,
+      "checks": [
+        {
+          "name": "old save removed ",
+          "pass": true
+        },
+        {
+          "name": "old save removed _backup",
+          "pass": true
+        },
+        {
+          "name": "old save removed _pre_tech_v2",
+          "pass": true
+        },
+        {
+          "name": "unrelated storage preserved",
+          "pass": true
+        },
+        {
+          "name": "old progress cleared",
+          "pass": true
+        },
+        {
+          "name": "six construction cards",
+          "pass": true
+        },
+        {
+          "name": "locked card states missing research",
+          "pass": true
+        },
+        {
+          "name": "unaffordable construction disabled",
+          "pass": true
+        },
+        {
+          "name": "build enabled m1",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m1",
+          "pass": true
+        },
+        {
+          "name": "build enabled m2",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m2",
+          "pass": true
+        },
+        {
+          "name": "build enabled m3",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m3",
+          "pass": true
+        },
+        {
+          "name": "build enabled m4",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m4",
+          "pass": true
+        },
+        {
+          "name": "build enabled m5",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m5",
+          "pass": true
+        },
+        {
+          "name": "build enabled m6",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m6",
+          "pass": true
+        },
+        {
+          "name": "six marked structures",
+          "pass": true
+        },
+        {
+          "name": "facilities x70; click base unchanged",
+          "pass": true
+        },
+        {
+          "name": "built cards show status",
+          "pass": true
+        },
+        {
+          "name": "locate centers real anchor",
+          "pass": true
+        },
+        {
+          "name": "locate reveals the map",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m1",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m2",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m3",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m4",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m5",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m6",
+          "pass": true
+        },
+        {
+          "name": "six distinct structure shapes",
+          "pass": true
+        },
+        {
+          "name": "drawing preserves ledger",
+          "pass": true
+        },
+        {
+          "name": "v4 save succeeds",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "cards fit available width",
+          "pass": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "pass": true
+        },
+        {
+          "name": "old save removed ",
+          "pass": true
+        },
+        {
+          "name": "old save removed _backup",
+          "pass": true
+        },
+        {
+          "name": "old save removed _pre_tech_v2",
+          "pass": true
+        },
+        {
+          "name": "unrelated storage preserved",
+          "pass": true
+        },
+        {
+          "name": "v4 survives cold boot",
+          "pass": true
+        },
+        {
+          "name": "six structures and anchors survive",
+          "pass": true
+        },
+        {
+          "name": "multiplier survives without legacy effects",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "cards fit available width",
+          "pass": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "label": "narrow",
+      "width": 500,
+      "height": 900,
+      "checks": [
+        {
+          "name": "old save removed ",
+          "pass": true
+        },
+        {
+          "name": "old save removed _backup",
+          "pass": true
+        },
+        {
+          "name": "old save removed _pre_tech_v2",
+          "pass": true
+        },
+        {
+          "name": "unrelated storage preserved",
+          "pass": true
+        },
+        {
+          "name": "old progress cleared",
+          "pass": true
+        },
+        {
+          "name": "six construction cards",
+          "pass": true
+        },
+        {
+          "name": "locked card states missing research",
+          "pass": true
+        },
+        {
+          "name": "unaffordable construction disabled",
+          "pass": true
+        },
+        {
+          "name": "build enabled m1",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m1",
+          "pass": true
+        },
+        {
+          "name": "build enabled m2",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m2",
+          "pass": true
+        },
+        {
+          "name": "build enabled m3",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m3",
+          "pass": true
+        },
+        {
+          "name": "build enabled m4",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m4",
+          "pass": true
+        },
+        {
+          "name": "build enabled m5",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m5",
+          "pass": true
+        },
+        {
+          "name": "build enabled m6",
+          "pass": true
+        },
+        {
+          "name": "repeat click does not spend m6",
+          "pass": true
+        },
+        {
+          "name": "six marked structures",
+          "pass": true
+        },
+        {
+          "name": "facilities x70; click base unchanged",
+          "pass": true
+        },
+        {
+          "name": "built cards show status",
+          "pass": true
+        },
+        {
+          "name": "locate centers real anchor",
+          "pass": true
+        },
+        {
+          "name": "locate reveals the map",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m1",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m2",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m3",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m4",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m5",
+          "pass": true
+        },
+        {
+          "name": "visible structure pixels m6",
+          "pass": true
+        },
+        {
+          "name": "six distinct structure shapes",
+          "pass": true
+        },
+        {
+          "name": "drawing preserves ledger",
+          "pass": true
+        },
+        {
+          "name": "v4 save succeeds",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "cards fit available width",
+          "pass": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "pass": true
+        },
+        {
+          "name": "old save removed ",
+          "pass": true
+        },
+        {
+          "name": "old save removed _backup",
+          "pass": true
+        },
+        {
+          "name": "old save removed _pre_tech_v2",
+          "pass": true
+        },
+        {
+          "name": "unrelated storage preserved",
+          "pass": true
+        },
+        {
+          "name": "v4 survives cold boot",
+          "pass": true
+        },
+        {
+          "name": "six structures and anchors survive",
+          "pass": true
+        },
+        {
+          "name": "multiplier survives without legacy effects",
+          "pass": true
+        },
+        {
+          "name": "no page horizontal overflow",
+          "pass": true
+        },
+        {
+          "name": "cards fit available width",
+          "pass": true
+        },
+        {
+          "name": "no browser runtime errors",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

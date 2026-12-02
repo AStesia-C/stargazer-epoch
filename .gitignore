@@ -5,3 +5,8 @@ Thumbs.db
 *.tmp
 *.bak
 .shots/
+
+.claude/
+.tmp/
+edgetest.html
+shot.html

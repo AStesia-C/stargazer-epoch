@@ -1,0 +1,5942 @@
+{
+  "version": "20261114-17",
+  "saveVersion": 4,
+  "command": "node tests/balance-v4.cjs",
+  "note": "Fixed policy and seed. No discoveries, meteors or achievements. First run has no faction; later runs use the specified faction. Not human play time.",
+  "results": [
+    {
+      "cps": 0,
+      "minutes": 480,
+      "policy": "all",
+      "faction": "f1",
+      "stop": "prestige",
+      "landmarksMinutes": {
+        "首设施": 0,
+        "首科技": 1.73,
+        "首设施升级": 3.62,
+        "首星团": 5.09,
+        "视野II": 5.1,
+        "首星海": 35.99,
+        "首巨构": 42.77,
+        "可跃迁": 90.16,
+        "首星系": 136.16
+      },
+      "runs": [
+        {
+          "run": 1,
+          "minute": 90.16,
+          "durationMinutes": 90.16,
+          "observed": 184632100,
+          "bestObserved": 184632100,
+          "prodTotal": 600047804,
+          "dust": 13958937,
+          "coresPending": 1,
+          "research": 136,
+          "vision": 4,
+          "dustPerSec": 494254,
+          "megaMultiplier": 2,
+          "megas": {
+            "m1": 1,
+            "m2": 0,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 2,
+          "minute": 144.13,
+          "durationMinutes": 53.97,
+          "observed": 553793300,
+          "bestObserved": 553793300,
+          "prodTotal": 2400181938,
+          "dust": 33847410,
+          "coresPending": 1,
+          "research": 395,
+          "vision": 4,
+          "dustPerSec": 3306387,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 3,
+          "minute": 181.05,
+          "durationMinutes": 36.92,
+          "observed": 1322912981,
+          "bestObserved": 1322912981,
+          "prodTotal": 5400070181,
+          "dust": 22919930,
+          "coresPending": 1,
+          "research": 1395,
+          "vision": 5,
+          "dustPerSec": 6741361,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        }
+      ],
+      "archived": 6,
+      "observed": 1322912981,
+      "bestObserved": 1322912981,
+      "prodTotal": 5400070181,
+      "dust": 22919930,
+      "coresPending": 1,
+      "research": 1395,
+      "vision": 5,
+      "dustPerSec": 6741361,
+      "megaMultiplier": 4,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 0,
+        "m4": 0,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r13",
+        "r4",
+        "r5",
+        "r7",
+        "r14",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r15",
+        "r16",
+        "r11"
+      ],
+      "facilityUpgrades": 14,
+      "buildings": {
+        "b1": 105,
+        "b2": 93,
+        "b3": 79,
+        "b4": 64,
+        "b5": 49,
+        "b6": 35,
+        "b7": 18,
+        "b8": 1,
+        "b9": 0,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 1.73,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 7,
+          "dustPerSecAfter": 7
+        },
+        {
+          "minute": 3.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 20,
+          "dustPerSecAfter": 27
+        },
+        {
+          "minute": 5.1,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 50,
+          "dustPerSecAfter": 50
+        },
+        {
+          "minute": 7.92,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 97,
+          "dustPerSecAfter": 124
+        },
+        {
+          "minute": 8.92,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 139,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 8.92,
+          "run": 1,
+          "kind": "tech",
+          "id": "r13",
+          "costDust": 0,
+          "costResearch": 12,
+          "dustPerSecBefore": 174,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 9.27,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 181,
+          "dustPerSecAfter": 207
+        },
+        {
+          "minute": 18.47,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 663,
+          "dustPerSecAfter": 768
+        },
+        {
+          "minute": 18.72,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 768,
+          "dustPerSecAfter": 932
+        },
+        {
+          "minute": 19.28,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 19.28,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 34.55,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5387,
+          "dustPerSecAfter": 5471
+        },
+        {
+          "minute": 36,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5996,
+          "dustPerSecAfter": 5996
+        },
+        {
+          "minute": 36.85,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 6471,
+          "dustPerSecAfter": 7257
+        },
+        {
+          "minute": 37.4,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 7323,
+          "dustPerSecAfter": 7834
+        },
+        {
+          "minute": 42.77,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9617,
+          "dustPerSecAfter": 19234
+        },
+        {
+          "minute": 50.35,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50156,
+          "dustPerSecAfter": 50843
+        },
+        {
+          "minute": 53.18,
+          "run": 1,
+          "kind": "tech",
+          "id": "r14",
+          "costDust": 0,
+          "costResearch": 55,
+          "dustPerSecBefore": 66838,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 53.18,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 56.72,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 103412
+        },
+        {
+          "minute": 57.15,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 103545,
+          "dustPerSecAfter": 108849
+        },
+        {
+          "minute": 70.6,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 179984,
+          "dustPerSecAfter": 179984
+        },
+        {
+          "minute": 70.6,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 179984,
+          "dustPerSecAfter": 224980
+        },
+        {
+          "minute": 77.58,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334776,
+          "dustPerSecAfter": 339136
+        },
+        {
+          "minute": 91.5,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 51,
+          "dustPerSecAfter": 67
+        },
+        {
+          "minute": 92.97,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 242,
+          "dustPerSecAfter": 303
+        },
+        {
+          "minute": 93.73,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 375,
+          "dustPerSecAfter": 428
+        },
+        {
+          "minute": 97.95,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 1347,
+          "dustPerSecAfter": 1681
+        },
+        {
+          "minute": 98.07,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 1681,
+          "dustPerSecAfter": 1889
+        },
+        {
+          "minute": 105.95,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 10987,
+          "dustPerSecAfter": 11161
+        },
+        {
+          "minute": 107.08,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 13261,
+          "dustPerSecAfter": 14931
+        },
+        {
+          "minute": 107.5,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 14968,
+          "dustPerSecAfter": 16037
+        },
+        {
+          "minute": 109.37,
+          "run": 2,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 19335,
+          "dustPerSecAfter": 38669
+        },
+        {
+          "minute": 112.92,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 101060,
+          "dustPerSecAfter": 102428
+        },
+        {
+          "minute": 116.17,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 160234,
+          "dustPerSecAfter": 208330
+        },
+        {
+          "minute": 116.68,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 208757,
+          "dustPerSecAfter": 219445
+        },
+        {
+          "minute": 127.75,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 533446,
+          "dustPerSecAfter": 540393
+        },
+        {
+          "minute": 135.17,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 781433,
+          "dustPerSecAfter": 1011892
+        },
+        {
+          "minute": 135.87,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1015751,
+          "dustPerSecAfter": 1169657
+        },
+        {
+          "minute": 136.17,
+          "run": 2,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 266,
+          "dustPerSecBefore": 1213745,
+          "dustPerSecAfter": 1218395
+        },
+        {
+          "minute": 136.17,
+          "run": 2,
+          "kind": "tech",
+          "id": "r15",
+          "costDust": 0,
+          "costResearch": 350,
+          "dustPerSecBefore": 1218395,
+          "dustPerSecAfter": 1218395
+        },
+        {
+          "minute": 136.17,
+          "run": 2,
+          "kind": "tech",
+          "id": "r16",
+          "costDust": 0,
+          "costResearch": 490,
+          "dustPerSecBefore": 1218395,
+          "dustPerSecAfter": 1218395
+        },
+        {
+          "minute": 138.97,
+          "run": 2,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1309001,
+          "dustPerSecAfter": 2618002
+        },
+        {
+          "minute": 144.92,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 74,
+          "dustPerSecAfter": 98
+        },
+        {
+          "minute": 145.78,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 342,
+          "dustPerSecAfter": 440
+        },
+        {
+          "minute": 146.17,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 556,
+          "dustPerSecAfter": 637
+        },
+        {
+          "minute": 149.03,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 2149,
+          "dustPerSecAfter": 2489
+        },
+        {
+          "minute": 149.1,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 2489,
+          "dustPerSecAfter": 3020
+        },
+        {
+          "minute": 153.88,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 17464,
+          "dustPerSecAfter": 17740
+        },
+        {
+          "minute": 154.58,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 21078,
+          "dustPerSecAfter": 22735
+        },
+        {
+          "minute": 154.77,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 22820,
+          "dustPerSecAfter": 25474
+        },
+        {
+          "minute": 156.22,
+          "run": 3,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 31029,
+          "dustPerSecAfter": 62059
+        },
+        {
+          "minute": 158.15,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 157542,
+          "dustPerSecAfter": 159682
+        },
+        {
+          "minute": 160.1,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 254095,
+          "dustPerSecAfter": 330543
+        },
+        {
+          "minute": 160.28,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 331138,
+          "dustPerSecAfter": 347702
+        },
+        {
+          "minute": 167.1,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 847670,
+          "dustPerSecAfter": 858543
+        },
+        {
+          "minute": 171.98,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 1242081,
+          "dustPerSecAfter": 1608394
+        },
+        {
+          "minute": 172.13,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1608394,
+          "dustPerSecAfter": 1846911
+        },
+        {
+          "minute": 174.33,
+          "run": 3,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2072704,
+          "dustPerSecAfter": 4145407
+        },
+        {
+          "minute": 178.05,
+          "run": 3,
+          "kind": "tech",
+          "id": "r11",
+          "costDust": 0,
+          "costResearch": 560,
+          "dustPerSecBefore": 5438870,
+          "dustPerSecAfter": 5438870
+        }
+      ]
+    },
+    {
+      "cps": 3,
+      "minutes": 480,
+      "policy": "all",
+      "faction": "f1",
+      "stop": "prestige",
+      "landmarksMinutes": {
+        "首设施": 0.02,
+        "首科技": 0.35,
+        "首设施升级": 0.62,
+        "首星团": 1.58,
+        "视野II": 1.58,
+        "首星海": 26.5,
+        "首巨构": 32.17,
+        "可跃迁": 72.26,
+        "首星系": 90.38
+      },
+      "runs": [
+        {
+          "run": 1,
+          "minute": 72.26,
+          "durationMinutes": 72.26,
+          "observed": 184612366,
+          "bestObserved": 184612366,
+          "prodTotal": 600005201,
+          "dust": 9880041,
+          "coresPending": 1,
+          "research": 136,
+          "vision": 4,
+          "dustPerSec": 494254,
+          "megaMultiplier": 2,
+          "megas": {
+            "m1": 1,
+            "m2": 0,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 2,
+          "minute": 92.62,
+          "durationMinutes": 20.36,
+          "observed": 554085118,
+          "bestObserved": 554085118,
+          "prodTotal": 2401591580,
+          "dust": 25294927,
+          "coresPending": 1,
+          "research": 430,
+          "vision": 4,
+          "dustPerSec": 6687043,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 3,
+          "minute": 116.75,
+          "durationMinutes": 24.13,
+          "observed": 1322192625,
+          "bestObserved": 1322192625,
+          "prodTotal": 5400008130,
+          "dust": 8552425,
+          "coresPending": 1,
+          "research": 940,
+          "vision": 5,
+          "dustPerSec": 4527778,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        }
+      ],
+      "archived": 6,
+      "observed": 1322192625,
+      "bestObserved": 1322192625,
+      "prodTotal": 5400008130,
+      "dust": 8552425,
+      "coresPending": 1,
+      "research": 940,
+      "vision": 5,
+      "dustPerSec": 4527778,
+      "megaMultiplier": 4,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 0,
+        "m4": 0,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r13",
+        "r4",
+        "r5",
+        "r7",
+        "r14",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r15",
+        "r16",
+        "r11"
+      ],
+      "facilityUpgrades": 15,
+      "buildings": {
+        "b1": 105,
+        "b2": 93,
+        "b3": 79,
+        "b4": 64,
+        "b5": 49,
+        "b6": 34,
+        "b7": 18,
+        "b8": 1,
+        "b9": 0,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 0.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.37,
+          "run": 1,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 16,
+          "dustPerSecAfter": 21
+        },
+        {
+          "minute": 1.58,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 56,
+          "dustPerSecAfter": 56
+        },
+        {
+          "minute": 3.33,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 96,
+          "dustPerSecAfter": 122
+        },
+        {
+          "minute": 3.77,
+          "run": 1,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 129,
+          "dustPerSecAfter": 129
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 139,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r13",
+          "costDust": 0,
+          "costResearch": 12,
+          "dustPerSecBefore": 174,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.48,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 181,
+          "dustPerSecAfter": 207
+        },
+        {
+          "minute": 11.45,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 660,
+          "dustPerSecAfter": 763
+        },
+        {
+          "minute": 11.67,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 763,
+          "dustPerSecAfter": 926
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 13.22,
+          "run": 1,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1018,
+          "dustPerSecAfter": 1018
+        },
+        {
+          "minute": 14.85,
+          "run": 1,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1090,
+          "dustPerSecAfter": 1090
+        },
+        {
+          "minute": 25.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5388,
+          "dustPerSecAfter": 5474
+        },
+        {
+          "minute": 26.5,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 27.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 6504,
+          "dustPerSecAfter": 7323
+        },
+        {
+          "minute": 27.87,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 7323,
+          "dustPerSecAfter": 7834
+        },
+        {
+          "minute": 32.17,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9548,
+          "dustPerSecAfter": 19095
+        },
+        {
+          "minute": 39.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50156,
+          "dustPerSecAfter": 50843
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r14",
+          "costDust": 0,
+          "costResearch": 55,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.65,
+          "run": 1,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 68061,
+          "dustPerSecAfter": 68061
+        },
+        {
+          "minute": 45.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 103412
+        },
+        {
+          "minute": 45.92,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 103545,
+          "dustPerSecAfter": 108849
+        },
+        {
+          "minute": 53.32,
+          "run": 1,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 143554,
+          "dustPerSecAfter": 143554
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 179930
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 224913
+        },
+        {
+          "minute": 63.08,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334803,
+          "dustPerSecAfter": 339163
+        },
+        {
+          "minute": 72.28,
+          "run": 2,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 72.47,
+          "run": 2,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 32,
+          "dustPerSecAfter": 32
+        },
+        {
+          "minute": 72.55,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 72,
+          "dustPerSecAfter": 86
+        },
+        {
+          "minute": 72.8,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 232,
+          "dustPerSecAfter": 286
+        },
+        {
+          "minute": 73.33,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 1413,
+          "dustPerSecAfter": 1480
+        },
+        {
+          "minute": 74.72,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 2667,
+          "dustPerSecAfter": 3083
+        },
+        {
+          "minute": 74.88,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 3132,
+          "dustPerSecAfter": 3800
+        },
+        {
+          "minute": 74.93,
+          "run": 2,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 3800,
+          "dustPerSecAfter": 3800
+        },
+        {
+          "minute": 75.5,
+          "run": 2,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 4366,
+          "dustPerSecAfter": 4366
+        },
+        {
+          "minute": 78,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 21761,
+          "dustPerSecAfter": 22103
+        },
+        {
+          "minute": 78.78,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 26576,
+          "dustPerSecAfter": 28713
+        },
+        {
+          "minute": 78.85,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 28713,
+          "dustPerSecAfter": 32053
+        },
+        {
+          "minute": 79.8,
+          "run": 2,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 38936,
+          "dustPerSecAfter": 77872
+        },
+        {
+          "minute": 81.05,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 197460,
+          "dustPerSecAfter": 200153
+        },
+        {
+          "minute": 82.07,
+          "run": 2,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 274787,
+          "dustPerSecAfter": 274787
+        },
+        {
+          "minute": 82.53,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 315872,
+          "dustPerSecAfter": 336179
+        },
+        {
+          "minute": 82.8,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 341394,
+          "dustPerSecAfter": 437586
+        },
+        {
+          "minute": 84.48,
+          "run": 2,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 567498,
+          "dustPerSecAfter": 567498
+        },
+        {
+          "minute": 86.97,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 1057808,
+          "dustPerSecAfter": 1071488
+        },
+        {
+          "minute": 89.8,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 1543917,
+          "dustPerSecAfter": 1986398
+        },
+        {
+          "minute": 89.98,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1986826,
+          "dustPerSecAfter": 2286943
+        },
+        {
+          "minute": 90.38,
+          "run": 2,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 266,
+          "dustPerSecBefore": 2437756,
+          "dustPerSecAfter": 2437756
+        },
+        {
+          "minute": 90.38,
+          "run": 2,
+          "kind": "tech",
+          "id": "r15",
+          "costDust": 0,
+          "costResearch": 350,
+          "dustPerSecBefore": 2437756,
+          "dustPerSecAfter": 2437756
+        },
+        {
+          "minute": 90.83,
+          "run": 2,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2579356,
+          "dustPerSecAfter": 5158713
+        },
+        {
+          "minute": 92.63,
+          "run": 3,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 92.65,
+          "run": 3,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 92.68,
+          "run": 3,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2,
+          "dustPerSecAfter": 2
+        },
+        {
+          "minute": 92.72,
+          "run": 3,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 6,
+          "dustPerSecAfter": 6
+        },
+        {
+          "minute": 92.92,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 38,
+          "dustPerSecAfter": 45
+        },
+        {
+          "minute": 92.95,
+          "run": 3,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 48,
+          "dustPerSecAfter": 96
+        },
+        {
+          "minute": 93.2,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 4324,
+          "dustPerSecAfter": 4380
+        },
+        {
+          "minute": 93.68,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 23268,
+          "dustPerSecAfter": 23552
+        },
+        {
+          "minute": 93.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 47820,
+          "dustPerSecAfter": 47890
+        },
+        {
+          "minute": 94.3,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 74205,
+          "dustPerSecAfter": 75621
+        },
+        {
+          "minute": 94.47,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 88917,
+          "dustPerSecAfter": 89200
+        },
+        {
+          "minute": 94.82,
+          "run": 3,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 116048,
+          "dustPerSecAfter": 116048
+        },
+        {
+          "minute": 94.98,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 120861,
+          "dustPerSecAfter": 122277
+        },
+        {
+          "minute": 95.22,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 137142,
+          "dustPerSecAfter": 175875
+        },
+        {
+          "minute": 95.72,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 208578,
+          "dustPerSecAfter": 216223
+        },
+        {
+          "minute": 96.12,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 226535,
+          "dustPerSecAfter": 226818
+        },
+        {
+          "minute": 96.43,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 242419,
+          "dustPerSecAfter": 243551
+        },
+        {
+          "minute": 100.03,
+          "run": 3,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 300678,
+          "dustPerSecAfter": 300678
+        },
+        {
+          "minute": 104,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 564547,
+          "dustPerSecAfter": 571796
+        },
+        {
+          "minute": 108.3,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 818286,
+          "dustPerSecAfter": 1052726
+        },
+        {
+          "minute": 108.57,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1072263,
+          "dustPerSecAfter": 1231274
+        },
+        {
+          "minute": 110.62,
+          "run": 3,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1389946,
+          "dustPerSecAfter": 2779891
+        },
+        {
+          "minute": 114.07,
+          "run": 3,
+          "kind": "tech",
+          "id": "r16",
+          "costDust": 0,
+          "costResearch": 490,
+          "dustPerSecBefore": 3625913,
+          "dustPerSecAfter": 3625913
+        },
+        {
+          "minute": 114.07,
+          "run": 3,
+          "kind": "tech",
+          "id": "r11",
+          "costDust": 0,
+          "costResearch": 560,
+          "dustPerSecBefore": 3625913,
+          "dustPerSecAfter": 3625913
+        },
+        {
+          "minute": 116.6,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_3",
+          "costDust": 76226253,
+          "costResearch": 0,
+          "dustPerSecBefore": 4454565,
+          "dustPerSecAfter": 4527323
+        }
+      ]
+    },
+    {
+      "cps": 8,
+      "minutes": 480,
+      "policy": "all",
+      "faction": "f1",
+      "stop": "prestige",
+      "landmarksMinutes": {
+        "首设施": 0.02,
+        "首科技": 0.07,
+        "首设施升级": 0.3,
+        "首星团": 0.34,
+        "视野II": 0.35,
+        "首星海": 13.35,
+        "首巨构": 17.43,
+        "可跃迁": 41.16,
+        "首星系": 49.83
+      },
+      "runs": [
+        {
+          "run": 1,
+          "minute": 41.16,
+          "durationMinutes": 41.16,
+          "observed": 184612706,
+          "bestObserved": 184612706,
+          "prodTotal": 600017874,
+          "dust": 9359197,
+          "coresPending": 1,
+          "research": 136,
+          "vision": 4,
+          "dustPerSec": 640010,
+          "megaMultiplier": 2,
+          "megas": {
+            "m1": 1,
+            "m2": 0,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 2,
+          "minute": 50.84,
+          "durationMinutes": 9.68,
+          "observed": 550350957,
+          "bestObserved": 550350957,
+          "prodTotal": 2400033310,
+          "dust": 14541124,
+          "coresPending": 1,
+          "research": 430,
+          "vision": 4,
+          "dustPerSec": 3573221,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 3,
+          "minute": 54.86,
+          "durationMinutes": 4.02,
+          "observed": 1315473799,
+          "bestObserved": 1315473799,
+          "prodTotal": 5400103955,
+          "dust": 660043914,
+          "coresPending": 1,
+          "research": 940,
+          "vision": 5,
+          "dustPerSec": 16864882,
+          "megaMultiplier": 7,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 1,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        }
+      ],
+      "archived": 6,
+      "observed": 1315473799,
+      "bestObserved": 1315473799,
+      "prodTotal": 5400103955,
+      "dust": 660043914,
+      "coresPending": 1,
+      "research": 940,
+      "vision": 5,
+      "dustPerSec": 16864882,
+      "megaMultiplier": 7,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 1,
+        "m4": 0,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r13",
+        "r4",
+        "r5",
+        "r7",
+        "r14",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r15",
+        "r16",
+        "r11"
+      ],
+      "facilityUpgrades": 16,
+      "buildings": {
+        "b1": 45,
+        "b2": 42,
+        "b3": 37,
+        "b4": 32,
+        "b5": 34,
+        "b6": 26,
+        "b7": 18,
+        "b8": 7,
+        "b9": 0,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 0.03,
+          "run": 1,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 0.07,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 0.17,
+          "run": 1,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 5,
+          "dustPerSecAfter": 5
+        },
+        {
+          "minute": 0.3,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 14,
+          "dustPerSecAfter": 17
+        },
+        {
+          "minute": 0.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 18,
+          "dustPerSecAfter": 18
+        },
+        {
+          "minute": 0.55,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 45,
+          "dustPerSecAfter": 56
+        },
+        {
+          "minute": 1.03,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 198,
+          "dustPerSecAfter": 211
+        },
+        {
+          "minute": 1.07,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 213,
+          "dustPerSecAfter": 266
+        },
+        {
+          "minute": 1.07,
+          "run": 1,
+          "kind": "tech",
+          "id": "r13",
+          "costDust": 0,
+          "costResearch": 12,
+          "dustPerSecBefore": 266,
+          "dustPerSecAfter": 266
+        },
+        {
+          "minute": 4.57,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 654,
+          "dustPerSecAfter": 756
+        },
+        {
+          "minute": 4.72,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 756,
+          "dustPerSecAfter": 913
+        },
+        {
+          "minute": 5.37,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 979,
+          "dustPerSecAfter": 979
+        },
+        {
+          "minute": 5.37,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 979,
+          "dustPerSecAfter": 979
+        },
+        {
+          "minute": 5.95,
+          "run": 1,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1031,
+          "dustPerSecAfter": 1031
+        },
+        {
+          "minute": 6.77,
+          "run": 1,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1123,
+          "dustPerSecAfter": 1123
+        },
+        {
+          "minute": 12.7,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5388,
+          "dustPerSecAfter": 5474
+        },
+        {
+          "minute": 13.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 13.75,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 5999,
+          "dustPerSecAfter": 6510
+        },
+        {
+          "minute": 14.28,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 7015,
+          "dustPerSecAfter": 7834
+        },
+        {
+          "minute": 17.43,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9574,
+          "dustPerSecAfter": 19148
+        },
+        {
+          "minute": 22.55,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50093,
+          "dustPerSecAfter": 50769
+        },
+        {
+          "minute": 24.78,
+          "run": 1,
+          "kind": "tech",
+          "id": "r14",
+          "costDust": 0,
+          "costResearch": 55,
+          "dustPerSecBefore": 67768,
+          "dustPerSecAfter": 68034
+        },
+        {
+          "minute": 24.78,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 68034,
+          "dustPerSecAfter": 68034
+        },
+        {
+          "minute": 25.27,
+          "run": 1,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 68194,
+          "dustPerSecAfter": 68194
+        },
+        {
+          "minute": 27.05,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 84715
+        },
+        {
+          "minute": 27.2,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 84715,
+          "dustPerSecAfter": 108583
+        },
+        {
+          "minute": 32.18,
+          "run": 1,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 143288,
+          "dustPerSecAfter": 143288
+        },
+        {
+          "minute": 34.13,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 184274,
+          "dustPerSecAfter": 184274
+        },
+        {
+          "minute": 34.13,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 184274,
+          "dustPerSecAfter": 230342
+        },
+        {
+          "minute": 36.7,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334776,
+          "dustPerSecAfter": 339136
+        },
+        {
+          "minute": 41.07,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 494247,
+          "dustPerSecAfter": 640010
+        },
+        {
+          "minute": 41.18,
+          "run": 2,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 41.2,
+          "run": 2,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 41.28,
+          "run": 2,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 41.38,
+          "run": 2,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 19,
+          "dustPerSecAfter": 19
+        },
+        {
+          "minute": 41.45,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 36,
+          "dustPerSecAfter": 43
+        },
+        {
+          "minute": 41.73,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 2040,
+          "dustPerSecAfter": 2067
+        },
+        {
+          "minute": 42.2,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 6370,
+          "dustPerSecAfter": 6504
+        },
+        {
+          "minute": 42.25,
+          "run": 2,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 6584,
+          "dustPerSecAfter": 13168
+        },
+        {
+          "minute": 42.47,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 19396,
+          "dustPerSecAfter": 19463
+        },
+        {
+          "minute": 42.8,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 51591,
+          "dustPerSecAfter": 52927
+        },
+        {
+          "minute": 42.98,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 74693,
+          "dustPerSecAfter": 74960
+        },
+        {
+          "minute": 43.35,
+          "run": 2,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 109514,
+          "dustPerSecAfter": 109514
+        },
+        {
+          "minute": 43.53,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 123275,
+          "dustPerSecAfter": 124611
+        },
+        {
+          "minute": 43.58,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 124931,
+          "dustPerSecAfter": 157637
+        },
+        {
+          "minute": 44.1,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 208965,
+          "dustPerSecAfter": 215645
+        },
+        {
+          "minute": 44.77,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 262197,
+          "dustPerSecAfter": 262464
+        },
+        {
+          "minute": 45.1,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 277721,
+          "dustPerSecAfter": 278790
+        },
+        {
+          "minute": 45.22,
+          "run": 2,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 282862,
+          "dustPerSecAfter": 282862
+        },
+        {
+          "minute": 47.32,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 484666,
+          "dustPerSecAfter": 491400
+        },
+        {
+          "minute": 49.45,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 781177,
+          "dustPerSecAfter": 931236
+        },
+        {
+          "minute": 49.6,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 931449,
+          "dustPerSecAfter": 1161908
+        },
+        {
+          "minute": 49.83,
+          "run": 2,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 266,
+          "dustPerSecBefore": 1210671,
+          "dustPerSecAfter": 1210671
+        },
+        {
+          "minute": 49.83,
+          "run": 2,
+          "kind": "tech",
+          "id": "r15",
+          "costDust": 0,
+          "costResearch": 350,
+          "dustPerSecBefore": 1210671,
+          "dustPerSecAfter": 1210671
+        },
+        {
+          "minute": 50.08,
+          "run": 2,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1289635,
+          "dustPerSecAfter": 2579270
+        },
+        {
+          "minute": 50.85,
+          "run": 3,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 50.85,
+          "run": 3,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 50.87,
+          "run": 3,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 50.87,
+          "run": 3,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 50.9,
+          "run": 3,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2,
+          "dustPerSecAfter": 4
+        },
+        {
+          "minute": 50.98,
+          "run": 3,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 20,
+          "dustPerSecAfter": 20
+        },
+        {
+          "minute": 51.12,
+          "run": 3,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 75,
+          "dustPerSecAfter": 75
+        },
+        {
+          "minute": 51.13,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 76,
+          "dustPerSecAfter": 91
+        },
+        {
+          "minute": 51.42,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 4324,
+          "dustPerSecAfter": 4380
+        },
+        {
+          "minute": 51.9,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 23268,
+          "dustPerSecAfter": 23552
+        },
+        {
+          "minute": 51.98,
+          "run": 3,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 25817,
+          "dustPerSecAfter": 51633
+        },
+        {
+          "minute": 52.22,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 119253,
+          "dustPerSecAfter": 119394
+        },
+        {
+          "minute": 52.35,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 123936,
+          "dustPerSecAfter": 164708
+        },
+        {
+          "minute": 52.62,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 253569,
+          "dustPerSecAfter": 256400
+        },
+        {
+          "minute": 52.78,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 287070,
+          "dustPerSecAfter": 287636
+        },
+        {
+          "minute": 53.12,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 644517,
+          "dustPerSecAfter": 839884
+        },
+        {
+          "minute": 53.28,
+          "run": 3,
+          "kind": "click",
+          "id": "c7",
+          "costDust": 100000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1044141,
+          "dustPerSecAfter": 1044141
+        },
+        {
+          "minute": 53.48,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 1279714,
+          "dustPerSecAfter": 1282545
+        },
+        {
+          "minute": 53.87,
+          "run": 3,
+          "kind": "mega",
+          "id": "m3",
+          "costDust": 200000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1707380,
+          "dustPerSecAfter": 2987914
+        },
+        {
+          "minute": 53.92,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 3014631,
+          "dustPerSecAfter": 3372738
+        },
+        {
+          "minute": 54.13,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b7_1",
+          "costDust": 200649766,
+          "costResearch": 0,
+          "dustPerSecBefore": 3983014,
+          "dustPerSecAfter": 5624341
+        },
+        {
+          "minute": 54.28,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 6967543,
+          "dustPerSecAfter": 6992412
+        },
+        {
+          "minute": 54.33,
+          "run": 3,
+          "kind": "click",
+          "id": "c8",
+          "costDust": 300000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 6998380,
+          "dustPerSecAfter": 6998380
+        },
+        {
+          "minute": 54.67,
+          "run": 3,
+          "kind": "tech",
+          "id": "r16",
+          "costDust": 0,
+          "costResearch": 490,
+          "dustPerSecBefore": 8255756,
+          "dustPerSecAfter": 8255756
+        },
+        {
+          "minute": 54.67,
+          "run": 3,
+          "kind": "tech",
+          "id": "r11",
+          "costDust": 0,
+          "costResearch": 560,
+          "dustPerSecBefore": 8255756,
+          "dustPerSecAfter": 8255756
+        },
+        {
+          "minute": 54.85,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_2",
+          "costDust": 157799163,
+          "costResearch": 0,
+          "dustPerSecBefore": 15004682,
+          "dustPerSecAfter": 16727090
+        }
+      ]
+    },
+    {
+      "cps": 3,
+      "minutes": 480,
+      "policy": "all",
+      "faction": "f2",
+      "stop": "prestige",
+      "landmarksMinutes": {
+        "首设施": 0.02,
+        "首科技": 0.35,
+        "首设施升级": 0.62,
+        "首星团": 1.58,
+        "视野II": 1.58,
+        "首星海": 26.5,
+        "首巨构": 32.17,
+        "可跃迁": 72.26,
+        "首星系": 98.16
+      },
+      "runs": [
+        {
+          "run": 1,
+          "minute": 72.26,
+          "durationMinutes": 72.26,
+          "observed": 184612366,
+          "bestObserved": 184612366,
+          "prodTotal": 600005201,
+          "dust": 9880041,
+          "coresPending": 1,
+          "research": 136,
+          "vision": 4,
+          "dustPerSec": 494254,
+          "megaMultiplier": 2,
+          "megas": {
+            "m1": 1,
+            "m2": 0,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 2,
+          "minute": 103.63,
+          "durationMinutes": 31.36,
+          "observed": 553144338,
+          "bestObserved": 553144338,
+          "prodTotal": 2400003790,
+          "dust": 27527263,
+          "coresPending": 1,
+          "research": 456,
+          "vision": 4,
+          "dustPerSec": 3120238,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 3,
+          "minute": 130.96,
+          "durationMinutes": 27.34,
+          "observed": 1322939605,
+          "bestObserved": 1322939605,
+          "prodTotal": 5400459140,
+          "dust": 19450743,
+          "coresPending": 1,
+          "research": 456,
+          "vision": 4,
+          "dustPerSec": 3145969,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        }
+      ],
+      "archived": 6,
+      "observed": 1322939605,
+      "bestObserved": 1322939605,
+      "prodTotal": 5400459140,
+      "dust": 19450743,
+      "coresPending": 1,
+      "research": 456,
+      "vision": 4,
+      "dustPerSec": 3145969,
+      "megaMultiplier": 4,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 0,
+        "m4": 0,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r13",
+        "r4",
+        "r5",
+        "r7",
+        "r14",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r15",
+        "r16"
+      ],
+      "facilityUpgrades": 14,
+      "buildings": {
+        "b1": 105,
+        "b2": 93,
+        "b3": 79,
+        "b4": 64,
+        "b5": 49,
+        "b6": 35,
+        "b7": 18,
+        "b8": 1,
+        "b9": 0,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 0.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.37,
+          "run": 1,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 16,
+          "dustPerSecAfter": 21
+        },
+        {
+          "minute": 1.58,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 56,
+          "dustPerSecAfter": 56
+        },
+        {
+          "minute": 3.33,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 96,
+          "dustPerSecAfter": 122
+        },
+        {
+          "minute": 3.77,
+          "run": 1,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 129,
+          "dustPerSecAfter": 129
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 139,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r13",
+          "costDust": 0,
+          "costResearch": 12,
+          "dustPerSecBefore": 174,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.48,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 181,
+          "dustPerSecAfter": 207
+        },
+        {
+          "minute": 11.45,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 660,
+          "dustPerSecAfter": 763
+        },
+        {
+          "minute": 11.67,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 763,
+          "dustPerSecAfter": 926
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 13.22,
+          "run": 1,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1018,
+          "dustPerSecAfter": 1018
+        },
+        {
+          "minute": 14.85,
+          "run": 1,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1090,
+          "dustPerSecAfter": 1090
+        },
+        {
+          "minute": 25.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5388,
+          "dustPerSecAfter": 5474
+        },
+        {
+          "minute": 26.5,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 27.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 6504,
+          "dustPerSecAfter": 7323
+        },
+        {
+          "minute": 27.87,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 7323,
+          "dustPerSecAfter": 7834
+        },
+        {
+          "minute": 32.17,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9548,
+          "dustPerSecAfter": 19095
+        },
+        {
+          "minute": 39.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50156,
+          "dustPerSecAfter": 50843
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r14",
+          "costDust": 0,
+          "costResearch": 55,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.65,
+          "run": 1,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 68061,
+          "dustPerSecAfter": 68061
+        },
+        {
+          "minute": 45.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 103412
+        },
+        {
+          "minute": 45.92,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 103545,
+          "dustPerSecAfter": 108849
+        },
+        {
+          "minute": 53.32,
+          "run": 1,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 143554,
+          "dustPerSecAfter": 143554
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 179930
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 224913
+        },
+        {
+          "minute": 63.08,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334803,
+          "dustPerSecAfter": 339163
+        },
+        {
+          "minute": 72.28,
+          "run": 2,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 72.3,
+          "run": 2,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 72.4,
+          "run": 2,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 72.55,
+          "run": 2,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 34,
+          "dustPerSecAfter": 34
+        },
+        {
+          "minute": 72.55,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 34,
+          "dustPerSecAfter": 40
+        },
+        {
+          "minute": 72.83,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 1904,
+          "dustPerSecAfter": 1929
+        },
+        {
+          "minute": 73.3,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 5945,
+          "dustPerSecAfter": 6070
+        },
+        {
+          "minute": 73.57,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 9051,
+          "dustPerSecAfter": 9083
+        },
+        {
+          "minute": 73.83,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 10272,
+          "dustPerSecAfter": 10896
+        },
+        {
+          "minute": 73.97,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 11552,
+          "dustPerSecAfter": 11676
+        },
+        {
+          "minute": 74.4,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 13427,
+          "dustPerSecAfter": 14050
+        },
+        {
+          "minute": 75.78,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 15267,
+          "dustPerSecAfter": 15427
+        },
+        {
+          "minute": 77.82,
+          "run": 2,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 18046,
+          "dustPerSecAfter": 36091
+        },
+        {
+          "minute": 80.82,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 94572,
+          "dustPerSecAfter": 95849
+        },
+        {
+          "minute": 82.73,
+          "run": 2,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 128384,
+          "dustPerSecAfter": 128384
+        },
+        {
+          "minute": 83.67,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 147796,
+          "dustPerSecAfter": 190890
+        },
+        {
+          "minute": 83.95,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 194491,
+          "dustPerSecAfter": 204217
+        },
+        {
+          "minute": 87.43,
+          "run": 2,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 268434,
+          "dustPerSecAfter": 268434
+        },
+        {
+          "minute": 92.08,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 497245,
+          "dustPerSecAfter": 503629
+        },
+        {
+          "minute": 97.42,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 729298,
+          "dustPerSecAfter": 944393
+        },
+        {
+          "minute": 97.55,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 944393,
+          "dustPerSecAfter": 1084448
+        },
+        {
+          "minute": 98.17,
+          "run": 2,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 380,
+          "dustPerSecBefore": 1137169,
+          "dustPerSecAfter": 1137169
+        },
+        {
+          "minute": 100.08,
+          "run": 2,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1221724,
+          "dustPerSecAfter": 2443448
+        },
+        {
+          "minute": 103.63,
+          "run": 3,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 103.63,
+          "run": 3,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 103.67,
+          "run": 3,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 103.68,
+          "run": 3,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 103.77,
+          "run": 3,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 7,
+          "dustPerSecAfter": 14
+        },
+        {
+          "minute": 103.92,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 54,
+          "dustPerSecAfter": 63
+        },
+        {
+          "minute": 104.2,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 3026,
+          "dustPerSecAfter": 3066
+        },
+        {
+          "minute": 104.37,
+          "run": 3,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 4656,
+          "dustPerSecAfter": 4656
+        },
+        {
+          "minute": 104.68,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 16288,
+          "dustPerSecAfter": 16486
+        },
+        {
+          "minute": 104.8,
+          "run": 3,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 24912,
+          "dustPerSecAfter": 24912
+        },
+        {
+          "minute": 105,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 41739,
+          "dustPerSecAfter": 41788
+        },
+        {
+          "minute": 105.13,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 43378,
+          "dustPerSecAfter": 57648
+        },
+        {
+          "minute": 105.4,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 88749,
+          "dustPerSecAfter": 89740
+        },
+        {
+          "minute": 105.57,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 100474,
+          "dustPerSecAfter": 100673
+        },
+        {
+          "minute": 106.13,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 180332,
+          "dustPerSecAfter": 181323
+        },
+        {
+          "minute": 106.67,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 217911,
+          "dustPerSecAfter": 222866
+        },
+        {
+          "minute": 107.32,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 246574,
+          "dustPerSecAfter": 246772
+        },
+        {
+          "minute": 107.63,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 251252,
+          "dustPerSecAfter": 252044
+        },
+        {
+          "minute": 113.9,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 395690,
+          "dustPerSecAfter": 400844
+        },
+        {
+          "minute": 119.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 579646,
+          "dustPerSecAfter": 690954
+        },
+        {
+          "minute": 120.17,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 690954,
+          "dustPerSecAfter": 861900
+        },
+        {
+          "minute": 122.92,
+          "run": 3,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 967262,
+          "dustPerSecAfter": 1934523
+        },
+        {
+          "minute": 128.03,
+          "run": 3,
+          "kind": "tech",
+          "id": "r15",
+          "costDust": 0,
+          "costResearch": 500,
+          "dustPerSecBefore": 2472750,
+          "dustPerSecAfter": 2472750
+        },
+        {
+          "minute": 128.03,
+          "run": 3,
+          "kind": "tech",
+          "id": "r16",
+          "costDust": 0,
+          "costResearch": 700,
+          "dustPerSecBefore": 2472750,
+          "dustPerSecAfter": 2472750
+        }
+      ]
+    },
+    {
+      "cps": 3,
+      "minutes": 480,
+      "policy": "all",
+      "faction": "f3",
+      "stop": "prestige",
+      "landmarksMinutes": {
+        "首设施": 0.02,
+        "首科技": 0.35,
+        "首设施升级": 0.62,
+        "首星团": 1.58,
+        "视野II": 1.58,
+        "首星海": 26.5,
+        "首巨构": 32.17,
+        "可跃迁": 72.26,
+        "首星系": 100.36
+      },
+      "runs": [
+        {
+          "run": 1,
+          "minute": 72.26,
+          "durationMinutes": 72.26,
+          "observed": 184612366,
+          "bestObserved": 184612366,
+          "prodTotal": 600005201,
+          "dust": 9880041,
+          "coresPending": 1,
+          "research": 136,
+          "vision": 4,
+          "dustPerSec": 494254,
+          "megaMultiplier": 2,
+          "megas": {
+            "m1": 1,
+            "m2": 0,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 2,
+          "minute": 104.97,
+          "durationMinutes": 32.71,
+          "observed": 553537723,
+          "bestObserved": 553537723,
+          "prodTotal": 2400318639,
+          "dust": 27842112,
+          "coresPending": 1,
+          "research": 456,
+          "vision": 4,
+          "dustPerSec": 4457483,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 3,
+          "minute": 141.1,
+          "durationMinutes": 36.12,
+          "observed": 1322611249,
+          "bestObserved": 1322611249,
+          "prodTotal": 5400077908,
+          "dust": 18754663,
+          "coresPending": 1,
+          "research": 456,
+          "vision": 4,
+          "dustPerSec": 4494241,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        }
+      ],
+      "archived": 6,
+      "observed": 1322611249,
+      "bestObserved": 1322611249,
+      "prodTotal": 5400077908,
+      "dust": 18754663,
+      "coresPending": 1,
+      "research": 456,
+      "vision": 4,
+      "dustPerSec": 4494241,
+      "megaMultiplier": 4,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 0,
+        "m4": 0,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r13",
+        "r4",
+        "r5",
+        "r7",
+        "r14",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r15",
+        "r16"
+      ],
+      "facilityUpgrades": 14,
+      "buildings": {
+        "b1": 105,
+        "b2": 93,
+        "b3": 79,
+        "b4": 64,
+        "b5": 49,
+        "b6": 35,
+        "b7": 18,
+        "b8": 1,
+        "b9": 0,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 0.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.37,
+          "run": 1,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 16,
+          "dustPerSecAfter": 21
+        },
+        {
+          "minute": 1.58,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 56,
+          "dustPerSecAfter": 56
+        },
+        {
+          "minute": 3.33,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 96,
+          "dustPerSecAfter": 122
+        },
+        {
+          "minute": 3.77,
+          "run": 1,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 129,
+          "dustPerSecAfter": 129
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 139,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r13",
+          "costDust": 0,
+          "costResearch": 12,
+          "dustPerSecBefore": 174,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.48,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 181,
+          "dustPerSecAfter": 207
+        },
+        {
+          "minute": 11.45,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 660,
+          "dustPerSecAfter": 763
+        },
+        {
+          "minute": 11.67,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 763,
+          "dustPerSecAfter": 926
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 13.22,
+          "run": 1,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1018,
+          "dustPerSecAfter": 1018
+        },
+        {
+          "minute": 14.85,
+          "run": 1,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1090,
+          "dustPerSecAfter": 1090
+        },
+        {
+          "minute": 25.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5388,
+          "dustPerSecAfter": 5474
+        },
+        {
+          "minute": 26.5,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 27.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 6504,
+          "dustPerSecAfter": 7323
+        },
+        {
+          "minute": 27.87,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 7323,
+          "dustPerSecAfter": 7834
+        },
+        {
+          "minute": 32.17,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9548,
+          "dustPerSecAfter": 19095
+        },
+        {
+          "minute": 39.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50156,
+          "dustPerSecAfter": 50843
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r14",
+          "costDust": 0,
+          "costResearch": 55,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.65,
+          "run": 1,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 68061,
+          "dustPerSecAfter": 68061
+        },
+        {
+          "minute": 45.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 103412
+        },
+        {
+          "minute": 45.92,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 103545,
+          "dustPerSecAfter": 108849
+        },
+        {
+          "minute": 53.32,
+          "run": 1,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 143554,
+          "dustPerSecAfter": 143554
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 179930
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 224913
+        },
+        {
+          "minute": 63.08,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334803,
+          "dustPerSecAfter": 339163
+        },
+        {
+          "minute": 72.33,
+          "run": 2,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 4,
+          "dustPerSecAfter": 4
+        },
+        {
+          "minute": 72.55,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 48,
+          "dustPerSecAfter": 57
+        },
+        {
+          "minute": 72.72,
+          "run": 2,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 110,
+          "dustPerSecAfter": 110
+        },
+        {
+          "minute": 72.93,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 203,
+          "dustPerSecAfter": 246
+        },
+        {
+          "minute": 73.38,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 524,
+          "dustPerSecAfter": 574
+        },
+        {
+          "minute": 76.2,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 1685,
+          "dustPerSecAfter": 2113
+        },
+        {
+          "minute": 76.43,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 2205,
+          "dustPerSecAfter": 2483
+        },
+        {
+          "minute": 76.95,
+          "run": 2,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2676,
+          "dustPerSecAfter": 2676
+        },
+        {
+          "minute": 77.63,
+          "run": 2,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2946,
+          "dustPerSecAfter": 2946
+        },
+        {
+          "minute": 81.73,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 14646,
+          "dustPerSecAfter": 14874
+        },
+        {
+          "minute": 82.2,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 17535,
+          "dustPerSecAfter": 18889
+        },
+        {
+          "minute": 82.55,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 18982,
+          "dustPerSecAfter": 21119
+        },
+        {
+          "minute": 83.95,
+          "run": 2,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 25772,
+          "dustPerSecAfter": 51544
+        },
+        {
+          "minute": 86.27,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 135074,
+          "dustPerSecAfter": 136870
+        },
+        {
+          "minute": 87.57,
+          "run": 2,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 183149,
+          "dustPerSecAfter": 183149
+        },
+        {
+          "minute": 88.52,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 211137,
+          "dustPerSecAfter": 272699
+        },
+        {
+          "minute": 88.6,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 272699,
+          "dustPerSecAfter": 286594
+        },
+        {
+          "minute": 91.22,
+          "run": 2,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 378332,
+          "dustPerSecAfter": 378332
+        },
+        {
+          "minute": 95,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 705205,
+          "dustPerSecAfter": 714326
+        },
+        {
+          "minute": 99.83,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1041911,
+          "dustPerSecAfter": 1241990
+        },
+        {
+          "minute": 99.98,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 1241990,
+          "dustPerSecAfter": 1549268
+        },
+        {
+          "minute": 100.37,
+          "run": 2,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 380,
+          "dustPerSecBefore": 1624527,
+          "dustPerSecAfter": 1624527
+        },
+        {
+          "minute": 102.13,
+          "run": 2,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1755634,
+          "dustPerSecAfter": 3511269
+        },
+        {
+          "minute": 104.98,
+          "run": 3,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 105.03,
+          "run": 3,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 2,
+          "dustPerSecAfter": 2
+        },
+        {
+          "minute": 105.27,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 38,
+          "dustPerSecAfter": 45
+        },
+        {
+          "minute": 105.28,
+          "run": 3,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 47,
+          "dustPerSecAfter": 47
+        },
+        {
+          "minute": 105.4,
+          "run": 3,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 84,
+          "dustPerSecAfter": 84
+        },
+        {
+          "minute": 105.52,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 123,
+          "dustPerSecAfter": 151
+        },
+        {
+          "minute": 105.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 3692,
+          "dustPerSecAfter": 3834
+        },
+        {
+          "minute": 106.22,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 6199,
+          "dustPerSecAfter": 6235
+        },
+        {
+          "minute": 106.55,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 8641,
+          "dustPerSecAfter": 8783
+        },
+        {
+          "minute": 108.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 13667,
+          "dustPerSecAfter": 13848
+        },
+        {
+          "minute": 109.42,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 13964,
+          "dustPerSecAfter": 15069
+        },
+        {
+          "minute": 109.82,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 15156,
+          "dustPerSecAfter": 16926
+        },
+        {
+          "minute": 111.45,
+          "run": 3,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 20488,
+          "dustPerSecAfter": 40976
+        },
+        {
+          "minute": 114.52,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 107384,
+          "dustPerSecAfter": 108833
+        },
+        {
+          "minute": 116.03,
+          "run": 3,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 145602,
+          "dustPerSecAfter": 145602
+        },
+        {
+          "minute": 117.23,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 167811,
+          "dustPerSecAfter": 216738
+        },
+        {
+          "minute": 117.33,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 216738,
+          "dustPerSecAfter": 227780
+        },
+        {
+          "minute": 120.88,
+          "run": 3,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 305333,
+          "dustPerSecAfter": 305333
+        },
+        {
+          "minute": 125.27,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 560459,
+          "dustPerSecAfter": 567707
+        },
+        {
+          "minute": 131.5,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 828066,
+          "dustPerSecAfter": 1072274
+        },
+        {
+          "minute": 131.85,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1076351,
+          "dustPerSecAfter": 1239440
+        },
+        {
+          "minute": 134.28,
+          "run": 3,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1389957,
+          "dustPerSecAfter": 2779914
+        },
+        {
+          "minute": 138.45,
+          "run": 3,
+          "kind": "tech",
+          "id": "r15",
+          "costDust": 0,
+          "costResearch": 500,
+          "dustPerSecBefore": 3625913,
+          "dustPerSecAfter": 3625913
+        },
+        {
+          "minute": 138.45,
+          "run": 3,
+          "kind": "tech",
+          "id": "r16",
+          "costDust": 0,
+          "costResearch": 700,
+          "dustPerSecBefore": 3625913,
+          "dustPerSecAfter": 3625913
+        }
+      ]
+    },
+    {
+      "cps": 3,
+      "minutes": 480,
+      "policy": "all",
+      "faction": "f1",
+      "stop": "full",
+      "landmarksMinutes": {
+        "首设施": 0.02,
+        "首科技": 0.35,
+        "首设施升级": 0.62,
+        "首星团": 1.58,
+        "视野II": 1.58,
+        "首星海": 26.5,
+        "首巨构": 32.17,
+        "可跃迁": 72.26,
+        "首星系": 73.22,
+        "全天星表": 183.04
+      },
+      "runs": [],
+      "archived": 1000,
+      "observed": 200000000000,
+      "bestObserved": 200000000000,
+      "prodTotal": 690293853694,
+      "dust": 5088437858,
+      "coresPending": 33,
+      "research": 1356,
+      "vision": 6,
+      "dustPerSec": 229346801,
+      "megaMultiplier": 14,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 1,
+        "m4": 1,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r13",
+        "r4",
+        "r5",
+        "r7",
+        "r14",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r15",
+        "r16",
+        "r11",
+        "r12"
+      ],
+      "facilityUpgrades": 23,
+      "buildings": {
+        "b1": 137,
+        "b2": 126,
+        "b3": 111,
+        "b4": 96,
+        "b5": 81,
+        "b6": 67,
+        "b7": 50,
+        "b8": 33,
+        "b9": 16,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 0.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.37,
+          "run": 1,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 16,
+          "dustPerSecAfter": 21
+        },
+        {
+          "minute": 1.58,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 56,
+          "dustPerSecAfter": 56
+        },
+        {
+          "minute": 3.33,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 96,
+          "dustPerSecAfter": 122
+        },
+        {
+          "minute": 3.77,
+          "run": 1,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 129,
+          "dustPerSecAfter": 129
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 139,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r13",
+          "costDust": 0,
+          "costResearch": 12,
+          "dustPerSecBefore": 174,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.48,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 181,
+          "dustPerSecAfter": 207
+        },
+        {
+          "minute": 11.45,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 660,
+          "dustPerSecAfter": 763
+        },
+        {
+          "minute": 11.67,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 763,
+          "dustPerSecAfter": 926
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 12.38,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 13.22,
+          "run": 1,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1018,
+          "dustPerSecAfter": 1018
+        },
+        {
+          "minute": 14.85,
+          "run": 1,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1090,
+          "dustPerSecAfter": 1090
+        },
+        {
+          "minute": 25.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5388,
+          "dustPerSecAfter": 5474
+        },
+        {
+          "minute": 26.5,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 27.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 6504,
+          "dustPerSecAfter": 7323
+        },
+        {
+          "minute": 27.87,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 7323,
+          "dustPerSecAfter": 7834
+        },
+        {
+          "minute": 32.17,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9548,
+          "dustPerSecAfter": 19095
+        },
+        {
+          "minute": 39.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50156,
+          "dustPerSecAfter": 50843
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r14",
+          "costDust": 0,
+          "costResearch": 55,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.17,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 42.65,
+          "run": 1,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 68061,
+          "dustPerSecAfter": 68061
+        },
+        {
+          "minute": 45.53,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 103412
+        },
+        {
+          "minute": 45.92,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 103545,
+          "dustPerSecAfter": 108849
+        },
+        {
+          "minute": 53.32,
+          "run": 1,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 143554,
+          "dustPerSecAfter": 143554
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 179930
+        },
+        {
+          "minute": 57.32,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 224913
+        },
+        {
+          "minute": 63.08,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334803,
+          "dustPerSecAfter": 339163
+        },
+        {
+          "minute": 72.37,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 494254,
+          "dustPerSecAfter": 640017
+        },
+        {
+          "minute": 72.93,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 642450,
+          "dustPerSecAfter": 739794
+        },
+        {
+          "minute": 73.23,
+          "run": 1,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 380,
+          "dustPerSecBefore": 770632,
+          "dustPerSecAfter": 770632
+        },
+        {
+          "minute": 76.72,
+          "run": 1,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 827940,
+          "dustPerSecAfter": 1655879
+        },
+        {
+          "minute": 91.15,
+          "run": 1,
+          "kind": "tech",
+          "id": "r15",
+          "costDust": 0,
+          "costResearch": 500,
+          "dustPerSecBefore": 2452483,
+          "dustPerSecAfter": 2452483
+        },
+        {
+          "minute": 91.15,
+          "run": 1,
+          "kind": "tech",
+          "id": "r16",
+          "costDust": 0,
+          "costResearch": 700,
+          "dustPerSecBefore": 2452483,
+          "dustPerSecAfter": 2452483
+        },
+        {
+          "minute": 91.48,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_3",
+          "costDust": 76226253,
+          "costResearch": 0,
+          "dustPerSecBefore": 2769554,
+          "dustPerSecAfter": 2813317
+        },
+        {
+          "minute": 95.58,
+          "run": 1,
+          "kind": "click",
+          "id": "c7",
+          "costDust": 100000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 3545599,
+          "dustPerSecAfter": 3545599
+        },
+        {
+          "minute": 103.2,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_2",
+          "costDust": 157799163,
+          "costResearch": 0,
+          "dustPerSecBefore": 4761447,
+          "dustPerSecAfter": 5708679
+        },
+        {
+          "minute": 106.83,
+          "run": 1,
+          "kind": "mega",
+          "id": "m3",
+          "costDust": 200000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 6201034,
+          "dustPerSecAfter": 10851809
+        },
+        {
+          "minute": 107.02,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b7_1",
+          "costDust": 200649766,
+          "costResearch": 0,
+          "dustPerSecBefore": 10892914,
+          "dustPerSecAfter": 13379774
+        },
+        {
+          "minute": 110.82,
+          "run": 1,
+          "kind": "click",
+          "id": "c8",
+          "costDust": 300000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 15696381,
+          "dustPerSecAfter": 15696381
+        },
+        {
+          "minute": 110.98,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_4",
+          "costDust": 302627169,
+          "costResearch": 0,
+          "dustPerSecBefore": 15696381,
+          "dustPerSecAfter": 15699154
+        },
+        {
+          "minute": 119.78,
+          "run": 1,
+          "kind": "tech",
+          "id": "r11",
+          "costDust": 0,
+          "costResearch": 800,
+          "dustPerSecBefore": 19841484,
+          "dustPerSecAfter": 19841484
+        },
+        {
+          "minute": 124.78,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_3",
+          "costDust": 825784408,
+          "costResearch": 0,
+          "dustPerSecBefore": 20988683,
+          "dustPerSecAfter": 22117265
+        },
+        {
+          "minute": 144.55,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_4",
+          "costDust": 2017514462,
+          "costResearch": 0,
+          "dustPerSecBefore": 40145941,
+          "dustPerSecAfter": 40157076
+        },
+        {
+          "minute": 148.08,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b7_2",
+          "costDust": 2254273764,
+          "costResearch": 0,
+          "dustPerSecBefore": 41022247,
+          "dustPerSecAfter": 49010227
+        },
+        {
+          "minute": 156.22,
+          "run": 1,
+          "kind": "click",
+          "id": "c9",
+          "costDust": 3000000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 56585253,
+          "dustPerSecAfter": 56585253
+        },
+        {
+          "minute": 156.65,
+          "run": 1,
+          "kind": "mega",
+          "id": "m4",
+          "costDust": 3000000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 56585253,
+          "dustPerSecAfter": 113170505
+        },
+        {
+          "minute": 157.88,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b8_1",
+          "costDust": 3310721138,
+          "costResearch": 0,
+          "dustPerSecBefore": 119069004,
+          "dustPerSecAfter": 145309764
+        },
+        {
+          "minute": 166.7,
+          "run": 1,
+          "kind": "tech",
+          "id": "r12",
+          "costDust": 0,
+          "costResearch": 2600,
+          "dustPerSecBefore": 174638769,
+          "dustPerSecAfter": 174638769
+        },
+        {
+          "minute": 174.63,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_3",
+          "costDust": 8893062852,
+          "costResearch": 0,
+          "dustPerSecBefore": 200440192,
+          "dustPerSecAfter": 211209933
+        }
+      ]
+    },
+    {
+      "cps": 3,
+      "minutes": 480,
+      "policy": "mainline",
+      "faction": "f1",
+      "stop": "prestige",
+      "landmarksMinutes": {
+        "首设施": 0.02,
+        "首科技": 0.35,
+        "首设施升级": 0.62,
+        "首星团": 1.58,
+        "视野II": 1.58,
+        "首星海": 26.76,
+        "首巨构": 32.53,
+        "可跃迁": 75.85,
+        "首星系": 95.32
+      },
+      "runs": [
+        {
+          "run": 1,
+          "minute": 75.85,
+          "durationMinutes": 75.85,
+          "observed": 184614947,
+          "bestObserved": 184614947,
+          "prodTotal": 600014435,
+          "dust": 9889275,
+          "coresPending": 1,
+          "research": 203,
+          "vision": 4,
+          "dustPerSec": 494254,
+          "megaMultiplier": 2,
+          "megas": {
+            "m1": 1,
+            "m2": 0,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 2,
+          "minute": 98.67,
+          "durationMinutes": 22.82,
+          "observed": 554051593,
+          "bestObserved": 554051593,
+          "prodTotal": 2400873675,
+          "dust": 24975567,
+          "coresPending": 1,
+          "research": 287,
+          "vision": 5,
+          "dustPerSec": 6789615,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        },
+        {
+          "run": 3,
+          "minute": 132.48,
+          "durationMinutes": 33.82,
+          "observed": 1322915719,
+          "bestObserved": 1322915719,
+          "prodTotal": 5401181935,
+          "dust": 19303654,
+          "coresPending": 1,
+          "research": 27,
+          "vision": 6,
+          "dustPerSec": 4511200,
+          "megaMultiplier": 4,
+          "megas": {
+            "m1": 1,
+            "m2": 1,
+            "m3": 0,
+            "m4": 0,
+            "m5": 0,
+            "m6": 0
+          }
+        }
+      ],
+      "archived": 6,
+      "observed": 1322915719,
+      "bestObserved": 1322915719,
+      "prodTotal": 5401181935,
+      "dust": 19303654,
+      "coresPending": 1,
+      "research": 27,
+      "vision": 6,
+      "dustPerSec": 4511200,
+      "megaMultiplier": 4,
+      "megas": {
+        "m1": 1,
+        "m2": 1,
+        "m3": 0,
+        "m4": 0,
+        "m5": 0,
+        "m6": 0
+      },
+      "researchBudget": {
+        "income": 6826,
+        "cost": 5470
+      },
+      "technologies": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r7",
+        "r6",
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "r12"
+      ],
+      "facilityUpgrades": 14,
+      "buildings": {
+        "b1": 105,
+        "b2": 93,
+        "b3": 79,
+        "b4": 64,
+        "b5": 49,
+        "b6": 35,
+        "b7": 18,
+        "b8": 1,
+        "b9": 0,
+        "b10": 0,
+        "b11": 0,
+        "b12": 0
+      },
+      "events": [
+        {
+          "minute": 0.35,
+          "run": 1,
+          "kind": "tech",
+          "id": "r1",
+          "costDust": 0,
+          "costResearch": 3,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.37,
+          "run": 1,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 9,
+          "dustPerSecAfter": 9
+        },
+        {
+          "minute": 0.62,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 16,
+          "dustPerSecAfter": 21
+        },
+        {
+          "minute": 1.58,
+          "run": 1,
+          "kind": "tech",
+          "id": "r2",
+          "costDust": 0,
+          "costResearch": 6,
+          "dustPerSecBefore": 56,
+          "dustPerSecAfter": 56
+        },
+        {
+          "minute": 3.33,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 96,
+          "dustPerSecAfter": 122
+        },
+        {
+          "minute": 3.77,
+          "run": 1,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 129,
+          "dustPerSecAfter": 129
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r3",
+          "costDust": 0,
+          "costResearch": 8,
+          "dustPerSecBefore": 139,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.25,
+          "run": 1,
+          "kind": "tech",
+          "id": "r4",
+          "costDust": 0,
+          "costResearch": 16,
+          "dustPerSecBefore": 174,
+          "dustPerSecAfter": 174
+        },
+        {
+          "minute": 4.38,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 175,
+          "dustPerSecAfter": 200
+        },
+        {
+          "minute": 11.35,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 663,
+          "dustPerSecAfter": 768
+        },
+        {
+          "minute": 11.55,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 768,
+          "dustPerSecAfter": 932
+        },
+        {
+          "minute": 12.08,
+          "run": 1,
+          "kind": "tech",
+          "id": "r5",
+          "costDust": 0,
+          "costResearch": 30,
+          "dustPerSecBefore": 966,
+          "dustPerSecAfter": 966
+        },
+        {
+          "minute": 13.15,
+          "run": 1,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1031,
+          "dustPerSecAfter": 1031
+        },
+        {
+          "minute": 14.67,
+          "run": 1,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1090,
+          "dustPerSecAfter": 1090
+        },
+        {
+          "minute": 25.8,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 5859,
+          "dustPerSecAfter": 5943
+        },
+        {
+          "minute": 26.77,
+          "run": 1,
+          "kind": "tech",
+          "id": "r7",
+          "costDust": 0,
+          "costResearch": 40,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 26.77,
+          "run": 1,
+          "kind": "tech",
+          "id": "r6",
+          "costDust": 0,
+          "costResearch": 60,
+          "dustPerSecBefore": 5991,
+          "dustPerSecAfter": 5991
+        },
+        {
+          "minute": 27.9,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 6504,
+          "dustPerSecAfter": 7323
+        },
+        {
+          "minute": 28.42,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 7336,
+          "dustPerSecAfter": 7860
+        },
+        {
+          "minute": 32.53,
+          "run": 1,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 9548,
+          "dustPerSecAfter": 19095
+        },
+        {
+          "minute": 40.03,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 50156,
+          "dustPerSecAfter": 50843
+        },
+        {
+          "minute": 42.73,
+          "run": 1,
+          "kind": "tech",
+          "id": "r8",
+          "costDust": 0,
+          "costResearch": 100,
+          "dustPerSecBefore": 67101,
+          "dustPerSecAfter": 67101
+        },
+        {
+          "minute": 43.45,
+          "run": 1,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 68194,
+          "dustPerSecAfter": 68194
+        },
+        {
+          "minute": 46.27,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 79544,
+          "dustPerSecAfter": 103412
+        },
+        {
+          "minute": 46.47,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 103412,
+          "dustPerSecAfter": 108583
+        },
+        {
+          "minute": 54.43,
+          "run": 1,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 143554,
+          "dustPerSecAfter": 143554
+        },
+        {
+          "minute": 58.88,
+          "run": 1,
+          "kind": "tech",
+          "id": "r9",
+          "costDust": 0,
+          "costResearch": 160,
+          "dustPerSecBefore": 179930,
+          "dustPerSecAfter": 224913
+        },
+        {
+          "minute": 65.13,
+          "run": 1,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 334776,
+          "dustPerSecAfter": 339136
+        },
+        {
+          "minute": 75.92,
+          "run": 2,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 5,
+          "dustPerSecAfter": 5
+        },
+        {
+          "minute": 76.13,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 72,
+          "dustPerSecAfter": 86
+        },
+        {
+          "minute": 76.25,
+          "run": 2,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 131,
+          "dustPerSecAfter": 131
+        },
+        {
+          "minute": 76.38,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 232,
+          "dustPerSecAfter": 286
+        },
+        {
+          "minute": 76.87,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 1013,
+          "dustPerSecAfter": 1079
+        },
+        {
+          "minute": 78.48,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 2651,
+          "dustPerSecAfter": 3057
+        },
+        {
+          "minute": 78.65,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 3083,
+          "dustPerSecAfter": 3725
+        },
+        {
+          "minute": 79.05,
+          "run": 2,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 4019,
+          "dustPerSecAfter": 4019
+        },
+        {
+          "minute": 79.47,
+          "run": 2,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 4548,
+          "dustPerSecAfter": 4548
+        },
+        {
+          "minute": 82,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 21889,
+          "dustPerSecAfter": 22226
+        },
+        {
+          "minute": 82.68,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 26511,
+          "dustPerSecAfter": 29851
+        },
+        {
+          "minute": 82.75,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 29851,
+          "dustPerSecAfter": 31936
+        },
+        {
+          "minute": 83.73,
+          "run": 2,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 38658,
+          "dustPerSecAfter": 77317
+        },
+        {
+          "minute": 85.12,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 197994,
+          "dustPerSecAfter": 200688
+        },
+        {
+          "minute": 86.2,
+          "run": 2,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 274809,
+          "dustPerSecAfter": 274809
+        },
+        {
+          "minute": 86.65,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 315872,
+          "dustPerSecAfter": 408216
+        },
+        {
+          "minute": 86.75,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 415911,
+          "dustPerSecAfter": 436218
+        },
+        {
+          "minute": 88.42,
+          "run": 2,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 548762,
+          "dustPerSecAfter": 548762
+        },
+        {
+          "minute": 91.7,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 1066593,
+          "dustPerSecAfter": 1080274
+        },
+        {
+          "minute": 94.78,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 1562354,
+          "dustPerSecAfter": 2023272
+        },
+        {
+          "minute": 94.88,
+          "run": 2,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 2023272,
+          "dustPerSecAfter": 2323389
+        },
+        {
+          "minute": 95.32,
+          "run": 2,
+          "kind": "tech",
+          "id": "r10",
+          "costDust": 0,
+          "costResearch": 266,
+          "dustPerSecBefore": 2436769,
+          "dustPerSecAfter": 2436769
+        },
+        {
+          "minute": 95.32,
+          "run": 2,
+          "kind": "tech",
+          "id": "r11",
+          "costDust": 0,
+          "costResearch": 560,
+          "dustPerSecBefore": 2436769,
+          "dustPerSecAfter": 2436769
+        },
+        {
+          "minute": 96.42,
+          "run": 2,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2617980,
+          "dustPerSecAfter": 5235961
+        },
+        {
+          "minute": 98.68,
+          "run": 3,
+          "kind": "click",
+          "id": "c1",
+          "costDust": 90,
+          "costResearch": 0,
+          "dustPerSecBefore": 0,
+          "dustPerSecAfter": 0
+        },
+        {
+          "minute": 98.7,
+          "run": 3,
+          "kind": "click",
+          "id": "c2",
+          "costDust": 1200,
+          "costResearch": 0,
+          "dustPerSecBefore": 1,
+          "dustPerSecAfter": 1
+        },
+        {
+          "minute": 98.73,
+          "run": 3,
+          "kind": "click",
+          "id": "c3",
+          "costDust": 15000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2,
+          "dustPerSecAfter": 2
+        },
+        {
+          "minute": 98.78,
+          "run": 3,
+          "kind": "click",
+          "id": "c4",
+          "costDust": 20000,
+          "costResearch": 0,
+          "dustPerSecBefore": 6,
+          "dustPerSecAfter": 6
+        },
+        {
+          "minute": 98.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_1",
+          "costDust": 150,
+          "costResearch": 0,
+          "dustPerSecBefore": 38,
+          "dustPerSecAfter": 45
+        },
+        {
+          "minute": 99.25,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_1",
+          "costDust": 1003,
+          "costResearch": 0,
+          "dustPerSecBefore": 2162,
+          "dustPerSecAfter": 2190
+        },
+        {
+          "minute": 99.38,
+          "run": 3,
+          "kind": "mega",
+          "id": "m1",
+          "costDust": 200000,
+          "costResearch": 0,
+          "dustPerSecBefore": 2305,
+          "dustPerSecAfter": 4610
+        },
+        {
+          "minute": 99.72,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_1",
+          "costDust": 11036,
+          "costResearch": 0,
+          "dustPerSecBefore": 13500,
+          "dustPerSecAfter": 13783
+        },
+        {
+          "minute": 99.98,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_2",
+          "costDust": 1691,
+          "costResearch": 0,
+          "dustPerSecBefore": 28283,
+          "dustPerSecAfter": 28354
+        },
+        {
+          "minute": 100.3,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_1",
+          "costDust": 120390,
+          "costResearch": 0,
+          "dustPerSecBefore": 44900,
+          "dustPerSecAfter": 46316
+        },
+        {
+          "minute": 100.45,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_2",
+          "costDust": 11271,
+          "costResearch": 0,
+          "dustPerSecBefore": 49844,
+          "dustPerSecAfter": 50127
+        },
+        {
+          "minute": 100.98,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_2",
+          "costDust": 123985,
+          "costResearch": 0,
+          "dustPerSecBefore": 91556,
+          "dustPerSecAfter": 92972
+        },
+        {
+          "minute": 101.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b1_3",
+          "costDust": 95283,
+          "costResearch": 0,
+          "dustPerSecBefore": 127974,
+          "dustPerSecAfter": 128257
+        },
+        {
+          "minute": 102.28,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b2_3",
+          "costDust": 635219,
+          "costResearch": 0,
+          "dustPerSecBefore": 129740,
+          "dustPerSecAfter": 130873
+        },
+        {
+          "minute": 104.5,
+          "run": 3,
+          "kind": "click",
+          "id": "c5",
+          "costDust": 1000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 145613,
+          "dustPerSecAfter": 145613
+        },
+        {
+          "minute": 105.3,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_1",
+          "costDust": 1304223,
+          "costResearch": 0,
+          "dustPerSecBefore": 157986,
+          "dustPerSecAfter": 206913
+        },
+        {
+          "minute": 105.82,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b4_2",
+          "costDust": 1352564,
+          "costResearch": 0,
+          "dustPerSecBefore": 221098,
+          "dustPerSecAfter": 232424
+        },
+        {
+          "minute": 109.08,
+          "run": 3,
+          "kind": "click",
+          "id": "c6",
+          "costDust": 3000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 304766,
+          "dustPerSecAfter": 304766
+        },
+        {
+          "minute": 114.88,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b3_3",
+          "costDust": 6987407,
+          "costResearch": 0,
+          "dustPerSecBefore": 565272,
+          "dustPerSecAfter": 572634
+        },
+        {
+          "minute": 120.97,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b6_1",
+          "costDust": 14045484,
+          "costResearch": 0,
+          "dustPerSecBefore": 828066,
+          "dustPerSecAfter": 1072274
+        },
+        {
+          "minute": 121.35,
+          "run": 3,
+          "kind": "facilityUpgrade",
+          "id": "f_b5_2",
+          "costDust": 14652779,
+          "costResearch": 0,
+          "dustPerSecBefore": 1076351,
+          "dustPerSecAfter": 1239440
+        },
+        {
+          "minute": 123.68,
+          "run": 3,
+          "kind": "mega",
+          "id": "m2",
+          "costDust": 20000000,
+          "costResearch": 0,
+          "dustPerSecBefore": 1381791,
+          "dustPerSecAfter": 2763582
+        },
+        {
+          "minute": 128.6,
+          "run": 3,
+          "kind": "tech",
+          "id": "r12",
+          "costDust": 0,
+          "costResearch": 1820,
+          "dustPerSecBefore": 3609627,
+          "dustPerSecAfter": 3609627
+        }
+      ]
+    }
+  ]
+}

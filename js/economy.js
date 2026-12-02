@@ -1,9 +1,10 @@
 (function(){
-const G = window.G, CFG = G.CFG, U = G.U, Uni = G.Universe, Bus = G.Bus;
+const G = window.G, CFG = G.CFG, U = G.U, Uni = G.Universe, Sky = G.Sky, Bus = G.Bus;
 
 const AVG_VALUE = 2.6;
 const PRESTIGE_AT = 4e9;
-const B_MILESTONES = [12,30,60,110,170,240,320];
+/* 跃迁资格常数由 CFG.PRESTIGE_K 统一提供 */
+const PRESTIGE_K = CFG.PRESTIGE_K || 3.2e6;
 
 const Econ = {
   buyQty: 1,
@@ -24,14 +25,40 @@ const Econ = {
 
   buffMult(){
     const now = Date.now();
-    let m = 1, click = 1;
     const S = G.S.data;
-    S.buffs = S.buffs.filter(b=>b.until > now);
+    S.buffs = (S.buffs || []).filter(b=>b && b.until > now);
+    const best = {};
     for(const b of S.buffs){
-      if(b.kind === 'mult') m *= b.value;
-      if(b.kind === 'click') click *= b.value;
+      const cur = best[b.kind];
+      if(!cur || b.value > cur.value) best[b.kind] = b;
     }
-    return {mult:m, click};
+    return {mult: best.mult ? best.mult.value : 1, click: best.click ? best.click.value : 1};
+  },
+
+  /* 同类只保留较高倍率，剩余时长取较大值，不乘法叠加。 */
+  addBuff({kind, value, duration, label}){
+    const S = G.S.data;
+    const now = Date.now();
+    S.buffs = (S.buffs || []).filter(b=>b && b.until > now);
+    const same = S.buffs.find(b=>b.kind === kind);
+    if(same){
+      if(value >= same.value){ same.value = value; if(label) same.label = label; }
+      same.until = Math.max(same.until, now + duration);
+      return same;
+    }
+    const b = {kind, value, until:now + duration, label};
+    S.buffs.push(b);
+    return b;
+  },
+
+  /* 指定时刻仍有效的设施增益。until 是真实截止时间，切后台不暂停。 */
+  facilityBuffAt(time){
+    const t = Number.isFinite(time) ? time : Date.now();
+    let value = 1;
+    for(const b of (G.S.data.buffs || [])){
+      if(b && b.kind === 'mult' && b.until > t && b.value > value) value = b.value;
+    }
+    return value;
   },
 
   collectionBonus(){
@@ -45,8 +72,7 @@ const Econ = {
     const S = G.S.data;
     let m = 1;
     for(const def of CFG.MEGAS){
-      const c = S.megas[def.id] || 0;
-      if(c) m *= Math.pow(def.mult, c);
+      if(S.megas[def.id] > 0) m *= def.mult;
     }
     return m;
   },
@@ -65,9 +91,38 @@ const Econ = {
     return CFG.CHAPTERS[this.chapterIndex()].name;
   },
 
-  recalc(){
+  facilityUpMult(id){
     const S = G.S.data;
-    const techMult = CFG.TECH.reduce((m,t)=> S.tech[t.id] ? m * (t.g||1) : m, 1);
+    let m = 1;
+    for(const up of (CFG.FACILITY_UP_BY[id] || [])) if(S.upgrades[up.id]) m *= up.mul;
+    return m;
+  },
+  facilityNextUp(id){
+    const S = G.S.data;
+    for(const up of (CFG.FACILITY_UP_BY[id] || [])) if(!S.upgrades[up.id]) return up;
+    return null;
+  },
+
+  techEffects(){
+    const S = G.S.data;
+    const fx = {global:1, value:1, click:1, offline:.5, hours:2, area:1, times:0, stars:0, combo:0};
+    for(const t of CFG.TECH){
+      if(!S.tech[t.id]) continue;
+      fx.global *= t.g || 1;
+      fx.value *= t.value || 1;
+      fx.click *= t.click || 1;
+      fx.offline = Math.max(fx.offline,t.offline || 0);
+      fx.hours = Math.max(fx.hours,t.hours || 0);
+      fx.area = Math.max(fx.area,t.area || 1);
+      fx.combo = Math.max(fx.combo,t.combo || 0);
+      if(t.bounce){ fx.times = Math.max(fx.times,t.bounce.times); fx.stars = Math.max(fx.stars,t.bounce.stars); }
+    }
+    return fx;
+  },
+
+  recalc(){
+    const S = G.S.data, fx = this.techEffects();
+    const techMult = fx.global;
     const fac = this.faction();
     let facMult = 1, clickFaction = 1, valueMult = 1, critBonus = 0, offlineEff = .5, offlineHours = 2;
     if(fac){
@@ -75,12 +130,14 @@ const Econ = {
       if(fac.id === 'f2'){ clickFaction *= 5; critBonus += .10; facMult *= .7; }
       if(fac.id === 'f3'){ offlineEff = 1; offlineHours = 24; clickFaction *= .5; }
     }
-    if(S.tech.t3) valueMult *= 2;
-    if(S.tech.t6){ offlineEff = .8; offlineHours = 8; }
+    valueMult *= fx.value;
+    offlineEff = Math.max(offlineEff,fx.offline);
+    offlineHours = Math.max(offlineHours,fx.hours);
     if(S.coreUpgrades.u9) offlineEff += .15;
     const buffs = this.buffMult();
+    const facilityBuff = buffs.mult;
     const coreRate = S.coreUpgrades.u4 ? .08 : .05;
-    const coreMult = 1 + (S.cores||0) * coreRate;
+    const coreMult = 1 + (S.coresTotal || 0) * coreRate;
     const dark = S.dark || {};
     const ratio = Uni.destroyedRatio();
     const backlashRed = dark.d2 ? .3 : 0;
@@ -89,22 +146,24 @@ const Econ = {
     const mv = S.mv || {};
     const mvMod = (mv.mod && typeof mv.mod === 'object') ? mv.mod : {};
     const mvMult = mv.mult || 1;
+    /* 临时设施增益不进入常驻全局，点击继承只读取未加速的 P。 */
     const global = techMult * facMult * coreMult * this.collectionBonus() * this.megaMult()
-      * buffs.mult * (1 - penalty) * darkGlobal * mvMult * (mvMod.global || 1);
+      * (1 - penalty) * darkGlobal * mvMult * (mvMod.global || 1)
+      * (S.coreUpgrades.u6 ? 1.1 : 1);
 
-    let dps = 0;
+    let baseDps = 0;
     const perBuilding = {};
     for(const def of CFG.BUILDINGS){
       const c = S.buildings[def.id] || 0;
       if(!c){ perBuilding[def.id] = 0; continue; }
-      let ms = 0;
-      for(const th of B_MILESTONES) if(c >= th) ms++;
-      const out = def.out * c * Math.pow(1.7, ms) * global;
+      const out = def.out * c * this.facilityUpMult(def.id) * global * facilityBuff;
       perBuilding[def.id] = out;
-      dps += out;
+      baseDps += def.out * c * this.facilityUpMult(def.id) * global;
     }
-    dps *= (mvMod.build || 1);
+    baseDps *= (mvMod.build || 1);
+    const dps = baseDps * facilityBuff;
 
+    // 基础点击 1 颗：没有升级时一次只点亮一颗星
     let clickMul = 1;
     let clickPct = 0;
     for(const up of CFG.CLICK_UPGRADES){
@@ -113,37 +172,33 @@ const Econ = {
       if(up.pct) clickPct += up.pct;
       if(up.crit) critBonus += up.crit;
     }
-    if(S.tech.t4) clickMul *= 5;
-    if(S.tech.t14) clickMul *= 1.5;
+    clickMul *= fx.click;
     if(S.coreUpgrades.u1) clickMul *= 10;
     clickMul *= clickFaction * buffs.click * (mvMod.click || 1);
     critBonus += (mvMod.crit || 0);
 
-    const clickStars = clickMul + clickPct * dps;
+    // 测试菜单的覆盖值：只为验手感，不进存档
+    const auto = clickMul + clickPct * baseDps;
+    const clickStars = this.clickOverride != null ? this.clickOverride : auto;
     const critChance = U.clamp(.02 + critBonus, 0, .85);
 
-    const areaStars = S.tech.t14 ? 5 : 1;
-    let bounceTimes = 0, bounceStars = 0;
-    if(S.tech.t16){ bounceTimes = 2; bounceStars = 6; }
-    else if(S.tech.t15){ bounceTimes = 1; bounceStars = 3; }
+    const areaStars = fx.area;
+    let bounceTimes = fx.times, bounceStars = fx.stars;
     if(dark.d5){ bounceTimes += 1; bounceStars += 3; }
-    const resonance = !!S.tech.t17;
     let chainMult = 1 + 0.06 * Math.max(0, areaStars - 1);
-    if(bounceTimes > 0){
-      if(resonance){
-        for(let i=0;i<bounceTimes;i++) chainMult *= (1 + 0.25 * bounceStars);
-      } else {
-        chainMult *= 1 + 0.18 * bounceStars * bounceTimes;
-      }
-    }
+    if(bounceTimes > 0) chainMult *= 1 + 0.18 * bounceStars * bounceTimes;
 
     const facCut = (fac && fac.id === 'f4') ? .5 : 1;
+    const dustMul = AVG_VALUE * valueMult * facCut;
+    const perBuildingDust = {};
+    for(const id in perBuilding) perBuildingDust[id] = perBuilding[id] * dustMul;
     this.derived = {
-      dps, dustPerSec: dps * AVG_VALUE * valueMult * facCut,
+      dps, baseDps, facilityBuff,
+      dustPerSec: dps * dustMul, baseDustPerSec: baseDps * dustMul, dustMul,
       global, techMult, coreMult, collection: this.collectionBonus(), mega: this.megaMult(),
-      visionScale: 1, clickMul, clickPct, clickStars, critChance,
-      valueMult, offlineEff, offlineHours, perBuilding, coreRate,
-      areaStars, bounceTimes, bounceStars, resonance, chainMult,
+      visionScale: 1, clickMul, clickPct, clickStars, clickAuto: auto, critChance,
+      valueMult, offlineEff, offlineHours, perBuilding, perBuildingDust, coreRate,
+      areaStars, bounceTimes, bounceStars, chainMult, comboTier:fx.combo,
       penalty, ratio, darkMatterMult: 5 * (dark.d7 ? 2 : 1) * (mvMod.dm || 1),
       dmEff: (dark.d3 ? 5 : 1) * (dark.d7 ? 3 : 1),
       darkGlobal, backlashRed,
@@ -193,17 +248,25 @@ const Econ = {
   buyUpgrade(def){
     const S = G.S.data;
     if(S.upgrades[def.id]) return false;
-    if(S.dust < def.cost) return false;
-    S.dust -= def.cost;
+    const cost = this.upgradeCost(def);
+    if(S.dust < cost) return false;
+    S.dust -= cost;
     S.upgrades[def.id] = true;
     this.recalc();
     Bus.emit('buy', {type:'upgrade', id:def.id});
     return true;
   },
+  isFacilityUp(def){ return !!(def && def.building); },
+  upgradeCost(def){
+    const S = G.S.data;
+    if(this.isFacilityUp(def)) return Math.ceil(def.cost * (S.coreUpgrades.u3 ? .85 : 1));
+    return def.cost;
+  },
 
   techAvailable(t){
     const S = G.S.data;
     if(S.tech[t.id]) return false;
+    if(t.need && Math.max(S.bestObserved || 0, S.observed || 0) < t.need) return false;
     if(t.req && t.req.some(r=>!S.tech[r])) return false;
     if(t.pres && S.stats.prestiges < t.pres) return false;
     return true;
@@ -219,8 +282,8 @@ const Econ = {
     if(S.research < cost) return false;
     S.research -= cost;
     S.tech[t.id] = true;
-    if(t.vis){
-      S.vision = Math.min(CFG.VISIONS.length, S.vision + t.vis);
+    if(t.vision){
+      S.vision = Math.min(CFG.VISIONS.length, Math.max(S.vision,t.vision));
       Uni.computeVisibleCap();
       Uni.incomplete = null;
       Bus.emit('visionUp', S.vision);
@@ -236,34 +299,44 @@ const Econ = {
     if(def.req && !(S.megas[def.req] > 0)) return false;
     return true;
   },
-  megaCost(def, count){ return def.cost * Math.pow(8, count); },
-  buyMega(def){
+  megaCost(def){ return def.cost; },
+  megaRequirements(def){
+    const S = G.S.data, missing = [];
+    if(def.tech && !S.tech[def.tech]) missing.push('科技「'+CFG.TECH.find(t=>t.id===def.tech).name+'」');
+    if(def.req && !S.megas[def.req]) missing.push('前置「'+CFG.MEGAS.find(m=>m.id===def.req).name+'」');
+    return missing.join('，');
+  },
+  installMega(def, gift=false){
     const S = G.S.data;
-    if(!this.megaUnlocked(def)) return false;
-    const c = S.megas[def.id] || 0;
-    if(c >= def.max) return false;
-    const cost = this.megaCost(def, c);
-    if(S.dust < cost) return false;
-    S.dust -= cost;
-    S.megas[def.id] = c + 1;
+    if(S.megas[def.id]) return null;
+    const home = G.World.clusterPos(0,306);
+    const pos = gift ? home : (Uni.randomLitStar(this.cameraX ?? home.x,this.cameraY ?? home.y,2) || home);
+    const anchor = {m:def.id, x:pos.x, y:pos.y, galaxy:S.galaxy, born:Date.now(), gift};
+    S.megas[def.id] = 1;
     S.stats.megasBuilt++;
-    const anchor = Uni.randomLitStar(this.cameraX || 0, this.cameraY || 0, 2) || {x:0,y:0};
-    S.anchors.push({m:def.id, x:anchor.x, y:anchor.y, born:Date.now()});
+    S.anchors.push(anchor);
+    return anchor;
+  },
+  buyMega(def){
+    def = CFG.MEGAS.find(m=>m.id===def.id);
+    if(!def) return false;
+    const S = G.S.data;
+    if(S.megas[def.id] || !this.megaUnlocked(def) || S.dust < def.cost) return false;
+    const before = this.d.dustPerSec;
+    S.dust -= def.cost;
+    const anchor = this.installMega(def);
     this.recalc();
-    Bus.emit('megaBuilt', {def, x:anchor.x, y:anchor.y});
+    Bus.emit('megaBuilt', {def, x:anchor.x, y:anchor.y, before, after:this.d.dustPerSec});
     return true;
   },
 
-  comboTier(){
-    const S = G.S.data;
-    return (S.tech && S.tech.t18 ? 1 : 0) + (S.tech && S.tech.t19 ? 1 : 0) + (S.tech && S.tech.t20 ? 1 : 0);
-  },
+  comboTier(){ return this.d.comboTier; },
   comboUpdate(){
     const S = G.S.data, C = CFG.COMBO, tier = this.comboTier();
     const now = U.now();
     const gap = S.comboT ? Math.max(1, now - S.comboT) : 0;
     const win = C.window[tier];
-    const maxStreak = (S.tech && S.tech.t21) ? 999999 : 999;
+    const maxStreak = 999;
     S.clickTimes = (S.clickTimes || []).filter(x => now - x < 1000);
     S.clickTimes.push(now);
     if(S.clickTimes.length > 48) S.clickTimes.shift();
@@ -287,11 +360,6 @@ const Econ = {
     } else {
       target = 2 + U.clamp((cps - 5) / Math.max(1, top - 5), 0, 1) * (C.cap - 2);
     }
-    if(S.tech && S.tech.t21 && cps > top){
-      const streak = Math.max(0, (S.combo || 1) - 800) / 800;
-      target = Math.min(99, target + (cps - top) / Math.max(1, top - 5) * (C.cap - 2)
-        + 3 * Math.log10(1 + streak));
-    }
     S.comboVal = Math.max(S.comboVal || 1, target);
     return S.comboVal;
   },
@@ -311,57 +379,92 @@ const Econ = {
     const comboMult = this.comboUpdate();
 
     const crit = Math.random() < d.critChance;
-    let stars = d.clickStars * comboMult * (crit ? 10 : 1) * d.chainMult;
+    const stars = d.clickStars * comboMult * (crit ? 10 : 1) * d.chainMult;
     if(crit) S.stats.crits++;
 
-    const sec = Uni.sectorAtWorld(wx, wy);
-    if(!Uni.isUnlocked(sec.x, sec.y)){
-      return {gain:0, crit, locked:true, combo:S.combo, comboMult, stars:0};
-    }
-    const layer = Uni.layerOf(G.Renderer ? G.Renderer.cam.zoom : .6);
-    if(layer.id === 'universe'){
-      return {gain:0, crit:false, readonly:true, layer:layer.id, combo:S.combo, comboMult,
-        stars:0, chain:[], chainMult:1, x:sec.x, y:sec.y};
-    }
-    const res = layer.id === 'const'
-      ? Uni.observeConstellation(sec.x, sec.y, stars)
-      : layer.id === 'galaxy'
-        ? Uni.observeArea(sec.x, sec.y, stars, 1)
-        : Uni.observeAt(sec.x, sec.y, stars);
-    if(res.added <= 0){
+    const layer = Uni.view.layer;
+    const res = Uni.record(wx, wy, stars);
+    if(res.miss || res.locked){
       this.recalc();
-      return {gain:0, crit, locked:false, capped:true, combo:S.combo, comboMult, stars:0, dust:0,
-        x:sec.x, y:sec.y, layer:layer.id, chain:[], chainMult:1};
+      return {gain:0, crit, locked:!!res.locked, miss:!!res.miss, layer,
+        combo:S.combo, comboMult, stars:0, dust:0, chain:[], chainMult:1, x:wx, y:wy};
     }
-    const dustGain = res.added * AVG_VALUE * d.valueMult * (this.faction() && this.faction().id === 'f4' ? .5 : 1);
+    // 空白天区不产星尘；已登记区域可以反复观测。
+    if(res.added <= 0 && !G.World.locate(wx, wy).liveGalaxy){
+      this.recalc();
+      return {gain:0, crit, miss:true, layer, combo:S.combo, comboMult, stars:0,
+        dust:0, chain:[], chainMult:1, x:wx, y:wy};
+    }
+
+    // 收入与本击的观测量挂钩，与“新增登记多少颗”无关：
+    // 星表满了仍能继续测星，只是不会再多出新的已记录恒星。
+    const dustGain = stars * AVG_VALUE * d.valueMult
+      * (this.faction() && this.faction().id === 'f4' ? .5 : 1);
     S.dust += dustGain;
-    if(res.completed) Bus.emit('sectorComplete', {x:sec.x, y:sec.y, research:CFG.sectorResearch(Uni.ring(sec.x,sec.y)), ring:Uni.ring(sec.x,sec.y)});
+    S.prodTotal += dustGain;
+    const capped = res.added <= 0;
+    if(capped){
+      this.recalc();
+      return {gain:0, crit, capped:true, layer, combo:S.combo, comboMult, stars:0,
+        dust:dustGain, chain:[], chainMult:1, x:wx, y:wy, hits:[]};
+    }
+    this.noteObserved();
 
     const chain = [];
-    const litCount = Math.min(14, d.areaStars * (crit ? 10 : 1)) * (layer.id === 'const' ? 2 : 1);
-    const radius = layer.id === 'const' ? 190 : (crit ? 88 : 62);
-    const area = Uni.lightNear(wx, wy, litCount, radius, 6, layer.id === 'const' ? 60 : 30, true);
-    for(const pt of area) chain.push({fx:wx, fy:wy, x:pt.x, y:pt.y, type:pt.type, delay:0, hop:0});
-    let wave = area;
-    for(let h=1; h<=d.bounceTimes; h++){
-      if(!wave.length) break;
-      const origins = wave.slice(0, 3);
-      const per = Math.max(1, Math.ceil(d.bounceStars / origins.length));
-      const next = [];
-      for(const o of origins){
-        const pts = Uni.lightNear(o.x, o.y, per, 92, 34, 62, false);
-        for(const pt of pts){
-          chain.push({fx:o.x, fy:o.y, x:pt.x, y:pt.y, type:pt.type, delay:130*h, hop:h});
-          next.push(pt);
-        }
+    const hits = res.hits || [];
+    if(res.whole && res.level !== 'cluster'){
+      // 星海/星系级：一束光砸在落点，铺开交给泛光
+      for(const h of hits){
+        if(h.x == null) continue;
+        chain.push({fx:wx, fy:wy, x:h.x, y:h.y, type:0, delay:0, hop:0});
       }
-      wave = next;
+      this.recalc();
+      return {gain:res.added, crit, locked:false, combo:S.combo, comboMult, stars:res.added,
+        dust:dustGain, x:wx, y:wy, layer, target:hits.length?{sea:hits[0].sea, cluster:hits[0].cluster}:null,
+        overflow:res.overflow||0, chain, chainMult:d.chainMult, hits,
+        whole:true, level:res.level, blocks:res.blocks||[]};
+    }
+    // 每束光都射向它要登记的那颗星；时间表由 blocks 里的逐星时刻负责
+    for(let i=0;i<hits.length && i<Sky.MAX_BEAMS;i++){
+      const h = hits[i];
+      if(h.x == null) continue;
+      const delay = h.delay || 0;
+      chain.push({fx:wx, fy:wy, x:h.x, y:h.y, type:h.type == null ? 0 : h.type, delay, hop:0});
+    }
+    const target = hits.length ? { sea:hits[0].sea, cluster:hits[0].cluster } : null;
+    // 弹射：纯视觉，从刚点亮的星点继续跳到附近的星点上
+    if(d.bounceTimes > 0 && hits.length && target){
+      const arr = Sky.stars(target.sea, target.cluster);
+      const base = G.World.clusterPos(target.sea, target.cluster);
+      const litIndices = arr.map((_,i)=>i).filter(i=>Sky.starLit(target.sea,target.cluster,i));
+      let wave = hits.slice(0, 3).map(h => h.i);
+      for(let h=1; h<=d.bounceTimes; h++){
+        if(!wave.length) break;
+        const next = [];
+        for(const oi of wave){
+          const a0 = arr[oi];
+          if(!a0) continue;
+          let n = 0;
+          for(let tries=0; tries<14 && n < Math.max(1, Math.ceil(d.bounceStars/3)); tries++){
+            const j = litIndices[(Math.random() * litIndices.length) | 0];
+            if(j === oi || !arr[j]) continue;
+            const b0 = arr[j];
+            chain.push({fx:base.x + a0.x, fy:base.y + a0.y,
+                        x:base.x + b0.x, y:base.y + b0.y,
+                        type:(j + h) % CFG.STAR_TYPES.length, delay:110*h + n*18, hop:h});
+            next.push(j);
+            n++;
+          }
+        }
+        wave = next;
+      }
     }
 
     this.recalc();
     return {gain:res.added, crit, locked:false, combo:S.combo, comboMult, stars:res.added, dust:dustGain,
-      x:sec.x, y:sec.y, layer:layer.id,
-      overflow:res.overflow||0, chain, chainMult:d.chainMult};
+      x:wx, y:wy, layer, target,
+      overflow:res.overflow||0, chain, chainMult:d.chainMult, hits,
+      whole:res.whole, level:res.level, blocks:res.blocks||[], value:res.value||0};
   },
 
   toggleMode(){
@@ -376,8 +479,6 @@ const Econ = {
   extinguishClick(wx, wy){
     const S = G.S.data, d = this.d;
     if(!S.dark.d1) return {locked:true};
-    const sec = Uni.sectorAtWorld(wx, wy);
-    if(!Uni.isUnlocked(sec.x, sec.y)) return {locked:true};
     S.stats.clicks++;
     const t = U.now();
     if(t - S.comboT < 420) S.combo = Math.min(300, (S.combo||0) + 1);
@@ -387,10 +488,12 @@ const Econ = {
     const comboBonus = 1 + Math.min(1, Math.floor(S.combo/10) * .05);
 
     const amount = d.clickStars * comboBonus * d.chainMult * d.dmEff;
-    const applied = Uni.extinguishAt(sec.x, sec.y, amount);
+    const hits = Uni.extinguishNear(wx, wy, amount);
+    let applied = 0;
+    for(const h of hits) applied += h.d;
     if(applied <= 0){
       this.recalc();
-      return {gain:0, full:true, combo:S.combo, stars:0};
+      return {gain:0, full:true, combo:S.combo, stars:0, chain:[]};
     }
     S.stats.extinguished = (S.stats.extinguished||0) + applied;
     const dm = applied * AVG_VALUE * d.darkMatterMult;
@@ -399,31 +502,15 @@ const Econ = {
     if(S.dark.d4){
       dustGain = applied * AVG_VALUE * d.valueMult;
       S.dust += dustGain;
+      S.prodTotal = (S.prodTotal || 0) + dustGain;
     }
-
-    const chain = [];
-    const area = Uni.extinguishNear(wx, wy, d.areaStars + 2, 62, 0, 26);
-    for(const pt of area) chain.push({fx:wx, fy:wy, x:pt.x, y:pt.y, type:pt.type, delay:0, hop:0, dead:true});
-    let wave = area;
-    for(let h=1; h<=d.bounceTimes; h++){
-      if(!wave.length) break;
-      const origins = wave.slice(0, 3);
-      const per = Math.max(1, Math.ceil(d.bounceStars / origins.length));
-      const next = [];
-      for(const o of origins){
-        const pts = Uni.extinguishNear(o.x, o.y, per, 96, 30, 60);
-        for(const pt of pts){
-          chain.push({fx:o.x, fy:o.y, x:pt.x, y:pt.y, type:pt.type, delay:130*h, hop:h, dead:true});
-          next.push(pt);
-        }
-      }
-      wave = next;
-    }
+    const chain = hits.map((h,i)=>({fx:wx, fy:wy, x:h.x, y:h.y, type:h.type, delay:i*22, hop:0, dead:true}));
+    if(S.dark.d6) this.noteObserved();
     this.checkMilestones();
     this.checkEndings();
     this.recalc();
     return {gain:applied, dm, dust:dustGain, combo:S.combo, stars:amount, chain,
-      chainMult:d.chainMult, x:sec.x, y:sec.y, extinguish:true};
+      chainMult:d.chainMult, x:wx, y:wy, extinguish:true, hits};
   },
 
   darkAvailable(def){
@@ -445,6 +532,7 @@ const Econ = {
     S.fragments -= c.frag||0;
     S.dark[def.id] = true;
     if(def.id === 'd9') Uni.reviveAll();
+    if(def.id === 'd6' || def.id === 'd9'){ Uni.syncObserved(); this.noteObserved(); }
     this.recalc();
     Bus.emit('buy', {type:'dark', id:def.id});
     return true;
@@ -474,6 +562,7 @@ const Econ = {
       if(!S.logs.includes(50)) S.logs.push(50);
       Bus.emit('trueEnding');
     }
+    this.collectLogs();
   },
 
   resolveFinal(extinguish){
@@ -485,6 +574,8 @@ const Econ = {
       Bus.emit('ending', {kind:'zero'});
     } else {
       S.endings.last = true;
+      S.mode = 'observe';
+      Bus.emit('modeChange',S.mode);
       if(!S.logs.includes(49)) S.logs.push(49);
       Bus.emit('ending', {kind:'last'});
     }
@@ -497,17 +588,19 @@ const Econ = {
     const now = Date.now();
     if(now < (S.vacuumAt || 0)) return false;
     S.vacuumAt = now + 300000;
-    let left = Uni.visibleCap * .05, hit = 0;
-    const R = Uni.visionRing();
-    for(let y=-Uni.maxR;y<Uni.maxR && left > 1e-6;y++){
-      for(let x=-Uni.maxR;x<Uni.maxR && left > 1e-6;x++){
-        if(Uni.ring(x,y) > R) continue;
-        const o = Uni.get(x,y);
-        if(o <= 0) continue;
-        const got = Uni.extinguishAt(x, y, Math.min(left, o));
-        left -= got;
-        hit += got;
-      }
+    const loc = G.World.locate(this.cameraX || 0, this.cameraY || 0);
+    if(!loc.liveGalaxy) return 0;
+    const pool = [];
+    for(let i=0;i<CFG.CLUSTERS_PER_SEA;i++){
+      if(Sky.clusterRemain(loc.si, i) < 0.5) pool.push(i);
+    }
+    if(!pool.length) return 0;
+    let hit = 0;
+    const take = Math.ceil(pool.length * .05);
+    for(let k=0;k<take;k++){
+      const i = pool[(Math.random()*pool.length)|0];
+      const per = Sky.clusterStars(loc.si, i);
+      hit += Uni.extinguishAt(loc.si, i, per);
     }
     S.stats.extinguished = (S.stats.extinguished||0) + hit;
     S.darkMatter += hit * AVG_VALUE * d.darkMatterMult;
@@ -519,12 +612,12 @@ const Econ = {
 
   tick(dt, camX, camY){
     const S = G.S.data;
+    this.cameraX = camX || 0; this.cameraY = camY || 0;
     this.tickCombo(dt);
     this.recalcT = (this.recalcT || 0) + dt;
     if(this.recalcT > .5){ this.recalcT = 0; this.recalc(); }
     const d = this.d;
-    const comboShare = 1 + ((S.comboVal || 1) - 1) * CFG.COMBO.dpsShare;
-    const dps = d.dps * comboShare;
+    const dps = d.dps;
     let added = 0, overflow = 0;
     if(dps > 0){
       const res = Uni.allocate(dps, dt, camX, camY);
@@ -534,7 +627,11 @@ const Econ = {
         Bus.emit('sectorComplete', {x:c.x, y:c.y, research:0, quiet:true});
       }
     }
-    S.dust += dps * dt * AVG_VALUE * d.valueMult * (this.faction() && this.faction().id === 'f4' ? .5 : 1);
+    // 星尘按生产结算，不受周围星区是否已满、全表是否完成影响
+    const earned = d.dustPerSec * dt;
+    S.dust += earned;
+    S.prodTotal += earned;
+    this.noteObserved();
     S.stats.playTime += dt;
     if(U.now() - this.lastMilestoneCheck > 400){
       this.lastMilestoneCheck = U.now();
@@ -550,13 +647,19 @@ const Econ = {
     if(this.autoTimer < 1.4) return;
     this.autoTimer = 0;
     const S = G.S.data;
+    // 优先买已达标的设施升级（×2 性价比极高）
+    for(const b of CFG.BUILDINGS){
+      const up = this.facilityNextUp(b.id);
+      if(!up || (S.buildings[b.id] || 0) < up.need) continue;
+      if(S.dust >= this.upgradeCost(up)){ this.buyUpgrade(up); return; }
+    }
     let best = null, bestScore = 0;
     for(const def of CFG.BUILDINGS){
       if(!this.buildingUnlocked(def)) continue;
       const owned = S.buildings[def.id] || 0;
       const price = this.price(def, owned, 1);
       if(S.dust < price) continue;
-      const score = def.out * Math.pow(1.7, B_MILESTONES.filter(t=>owned>=t).length) / price;
+      const score = def.out * this.facilityUpMult(def.id) / price;
       if(score > bestScore){ bestScore = score; best = def; }
     }
     if(best) this.buyBuilding(best, 1);
@@ -572,18 +675,60 @@ const Econ = {
       const hit = m.pct != null ? cov >= m.pct - 1e-9 : cur >= (m.n || 0);
       if(!hit) continue;
       S.milestones[m.id] = true;
-      if(m.r){
-        S.research += m.r;
-        S.stats.researchEarned += m.r;
-      }
       if(m.log && !S.logs.includes(m.log)) S.logs.push(m.log);
       Bus.emit('milestone', m);
       if(m.prestige) Bus.emit('prestigeUnlock', m);
     }
+    this.collectLogs();
+  },
+
+  collectLogs(){
+    const S=G.S.data;
+    for(const log of CFG.LOGS){
+      if(log.unlock && !S.logs.includes(log.id) && log.unlock(S)) S.logs.push(log.id);
+    }
+  },
+
+  /* 研究只在历史最高单轮登记首次突破时发放，跃迁不能重领 */
+  noteObserved(){
+    const S = G.S.data;
+    const cur = Uni.observedTotal();
+    if(cur > (S.bestObserved || 0)) S.bestObserved = cur;
+    this.checkObsMilestones();
+  },
+  checkObsMilestones(){
+    const S = G.S.data;
+    const best = S.bestObserved || 0;
+    S.obsMilestones = S.obsMilestones || {};
+    for(const m of CFG.OBS_MILESTONES){
+      if(S.obsMilestones[m.id] || best < m.n) continue;
+      S.obsMilestones[m.id] = true;
+      const mul = (this.derived ? this.derived.researchMul : 1) || 1;
+      S.researchCarry = (S.researchCarry || 0) + m.r * mul;
+      const gain = Math.floor(S.researchCarry + 1e-9);
+      S.researchCarry -= gain;
+      S.research += gain;
+      S.stats.researchEarned += gain;
+      Bus.emit('obsMilestone', {info:m, research:gain});
+    }
+  },
+
+  /* 跃迁：按历史累计生产计算尚未结算的星核 */
+  coresTotalFrom(prodTotal){
+    return Math.floor(Math.sqrt(Math.max(0, prodTotal || 0) / PRESTIGE_K));
+  },
+  coresPending(){
+    const S = G.S.data;
+    return Math.max(0, this.coresTotalFrom(S.prodTotal || 0) - (S.coresTotal || 0));
+  },
+  nextCoreAt(){
+    const S = G.S.data;
+    const n = (S.coresTotal || 0) + 1;
+    return n * n * PRESTIGE_K;
   },
 
   coresFor(n){
-    return Math.floor(7 + (n || 0) / 5e8);
+    return this.coresTotalFrom(n);
   },
   galaxiesArchived(){ return Uni.archivedCount(); },
   mvTarget(){
@@ -599,7 +744,7 @@ const Econ = {
     return U.clamp(G.S.data.observed / (CFG.UNIVERSE_STARS || 2e11), 0, 1);
   },
   prestigeReady(){
-    return Uni.galaxyFull();
+    return this.coresPending() >= 1;
   },
   rollMvMod(exclude){
     const mods = CFG.MV_MODS.filter(m=>!exclude || m.id !== exclude);
@@ -608,19 +753,20 @@ const Econ = {
   softReset(keepBuildings, advanceGalaxy){
     const S = G.S.data;
     const keepTech = S.tech || {}, keepVision = S.vision || 1;
-    if(advanceGalaxy !== false) Uni.archiveGalaxy();
+    if(advanceGalaxy !== false && Uni.galaxyFull()) Uni.archiveGalaxy();
     Uni.resetRun();
     S.tech = keepTech;
     S.vision = keepVision;
-    S.clickLit = {};
     S.dust = 0;
     S.research = 0;
     S.milestones = {};
     S.upgrades = {};
     S.buffs = [];
     S.anchors = [];
-    S.megaAnchors = [];
-    S.combo = 0; S.comboT = 0;
+    S.combo = 0; S.comboT = 0; S.comboVal = 1; S.comboSpan = 0; S.clickTimes = [];
+    S.passiveCarry = 0;
+    S.observatory.cooldown = Math.max(25,S.observatory.cooldown);
+    if(S.observatory.offer) delete S.observatory.offer.marker;
     S.dark = {};
     S.mode = 'observe';
     S.finalPending = false;
@@ -635,38 +781,37 @@ const Econ = {
     Uni.syncObserved();
     this.recalc();
   },
-  sealUniverse(){
+  /* 封存总表：只登记完成纪录，不再清空设施、不再单独发星核 */
+  recordSeal(){
     const S = G.S.data;
     if(!this.sealReady()) return null;
-    const mod = this.rollMvMod(S.mv.mod && S.mv.mod.id);
     S.mv.lit = (S.mv.lit || 0) + 1;
-    S.mv.life = (S.mv.life || 0) + 1;
-    S.mv.mult = (S.mv.mult || 1) * 1.15;
-    S.cores += 1;
-    this.softReset(false, false);
-    S.archived = [];
-    S.galaxy = 1;
-    Uni.syncObserved();
-    S.mv.mod = mod;
-    this.recalc();
-    Bus.emit('universeSeal', {lit:S.mv.lit, mod});
-    return {cores:1, mvMult:S.mv.mult, mod, lit:S.mv.lit, req:this.mvRequirement()};
+    S.mv.life = S.mv.lit;
+    S.stats.tablesCompleted = (S.stats.tablesCompleted || 0) + 1;
+    S.endings.door = true;
+    this.collectLogs();
+    Bus.emit('universeSeal', {lit:S.mv.lit});
+    return {lit:S.mv.lit, total:CFG.HIERARCHY.galaxiesPerUniverse};
   },
+  sealUniverse(){ return this.recordSeal(); },
 
   doPrestige(factionId){
     const S = G.S.data;
-    if(!this.prestigeReady()) return false;
-    const cores = this.coresFor(Uni.currentObserved());
+    const cores = this.coresPending();
+    if(cores < 1) return false;
     S.cores += cores;
+    S.coresTotal = (S.coresTotal || 0) + cores;
     S.stats.prestiges++;
     S.stats.runs++;
     if(factionId){ S.faction = factionId; S.stats.factionsUsed = S.stats.factionsUsed || {}; S.stats.factionsUsed[factionId] = true; }
     const keepLogs = S.logs, keepAch = S.achievements, keepStats = S.stats;
     const keepUpgrades = S.coreUpgrades, keepSettings = S.settings, keepFaction = S.faction;
     const keepTech = S.tech || {}, keepVision = S.vision || 1;
-    const keepResearch = keepUpgrades.u6 ? Math.floor(S.research * .25) : 0;
+    const keepResearch = S.research;
+    const keepBest = S.bestObserved || 0, keepObsMs = S.obsMilestones || {};
     const keepMv = S.mv || {};
-    this.softReset(false, true);
+    // 本轮未完成的星系不伪造归档
+    this.softReset(false, false);
     S.logs = keepLogs;
     S.achievements = keepAch;
     S.stats = keepStats;
@@ -674,13 +819,16 @@ const Econ = {
     S.settings = keepSettings;
     S.faction = keepFaction;
     S.tech = keepTech;
-    S.vision = Math.max(keepVision, keepUpgrades.u3 ? 2 : 1);
+    S.vision = keepVision;
     S.research = keepResearch;
+    S.bestObserved = keepBest;
+    S.obsMilestones = keepObsMs;
     S.mv = keepMv;
     S.mv.on = true;
-    if(!S.mv.mod) S.mv.mod = this.rollMvMod();
+    S.mv.mod = this.rollMvMod(S.mv.mod && S.mv.mod.id);
     if(keepUpgrades.u2){ S.buildings.b1 = 10; S.buildings.b2 = 5; }
-    if(keepUpgrades.u8){ S.megas.m1 = 1; S.anchors.push({m:'m1', x:0, y:0, born:Date.now()}); }
+    if(keepUpgrades.u8) this.installMega(CFG.MEGAS[0],true);
+    if(keepUpgrades.u10) S.buildings.b4 = 1;
     Uni.computeVisibleCap();
     Uni.rebuildIncomplete();
     Uni.syncObserved();
@@ -700,25 +848,57 @@ const Econ = {
     return true;
   },
 
-  offlineEarnings(seconds){
+  offlineEarnings(seconds, now){
+    this.recalc();
     const d = this.d;
     const cap = d.offlineHours * 3600;
-    const sec = Math.min(seconds, cap);
-    const stars = d.dps * sec * d.offlineEff;
-    const dust = stars * AVG_VALUE * d.valueMult;
-    return {seconds:sec, stars, dust, capped: seconds > cap};
+    const raw = Math.max(0, Number.isFinite(seconds) ? seconds : 0);
+    const sec = Math.min(raw, cap);
+    const tNow = Number.isFinite(now) ? now : Date.now();
+    /* 从离开时刻起只结算前 cap 秒，用离开时的设施配置；增益按真实截止时刻分段。 */
+    const start = tNow - raw * 1000;
+    const end = start + sec * 1000;
+    const points = [start, end];
+    for(const b of (G.S.data.buffs || [])){
+      if(b && b.kind === 'mult' && b.until > start && b.until < end) points.push(b.until);
+    }
+    points.sort((a,c)=>a-c);
+    let stars = 0, dust = 0;
+    for(let i=0;i<points.length-1;i++){
+      const t0 = points[i], t1 = points[i+1];
+      const dt = (t1 - t0) / 1000;
+      if(dt <= 0) continue;
+      const mul = this.facilityBuffAt(t0);
+      stars += d.baseDps * mul * d.offlineEff * dt;
+      dust += d.baseDustPerSec * mul * d.offlineEff * dt;
+    }
+    return {seconds:sec, stars, dust, capped: raw > cap, baseDustPerSec:d.baseDustPerSec, offlineEff:d.offlineEff};
   },
   applyOffline(seconds){
     const S = G.S.data;
     const e = this.offlineEarnings(seconds);
-    if(e.stars <= 0) return null;
-    let left = e.stars;
-    for(let i=0;i<48 && left > 1e-9;i++){
-      const res = Uni.allocate(left/8, 1, 0, 0);
-      left -= res.added;
-      if(res.added <= 0) break;
+    if(e.stars <= 0 && e.dust <= 0) return null;
+    const planned = e.stars;
+    const budget = planned + (S.passiveCarry || 0);
+    let left = Math.floor(budget + 1e-9), added = 0;
+    S.passiveCarry = Math.max(0,budget-left);
+    for(let i=0;i<CFG.GALAXIES_PER_UNIVERSE && left>0;i++){
+      if(Uni.archivedCount() >= CFG.GALAXIES_PER_UNIVERSE) break;
+      const p = G.World.clusterPos(0,0);
+      const res = Uni.record(p.x,p.y,Math.min(left,Uni.galaxyRemain()),{child:true,passive:true});
+      added += res.added; left -= res.added;
+      this.checkMilestones();
+      if(Uni.galaxyFull()){
+        if(G.Game && G.Game.started) G.Game.archiveGalaxy();
+        else { Uni.archiveGalaxy(); G.World.clear(); }
+      } else if(!res.added) break;
     }
+    // 收入不被星表容量截断；登记不到新星也照常到账。星尘沿用离开时分段结果，不用登录瞬间倍率重算。
+    e.stars = added;
     S.dust += e.dust;
+    S.prodTotal = (S.prodTotal || 0) + e.dust;
+    S.lastSeen = Date.now();
+    this.noteObserved();
     this.checkMilestones();
     this.recalc();
     return e;
